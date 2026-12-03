@@ -37,4 +37,5 @@ use the editor.
 - Course module pages (modulo*gc) use ssr: false; why: epubjs is browser-only.
 - Contact form keeps calling the existing external Supabase edge function `resend-email` via VITE_LEFUL_SUPABASE_PUBLISHABLE_KEY; why: preserve the existing email service.
 - The LeFul Design System lives at /design-system (src/legacy/pages/DesignSystem.jsx), built with Bootstrap classes and the brand colors from a11y-overrides.css; why: same styling stack as the rest of the site, copyable to other projects.
+- Brand graphics (textures, dividers, shapes, badges) are .lf-* classes in a11y-overrides.css; why: plain CSS reusable with Bootstrap in other projects.
 - a11y-overrides.css resets visibility on .navbar-collapse; why: Tailwind v4's .collapse utility (visibility: collapse) hid Bootstrap's navbar links.

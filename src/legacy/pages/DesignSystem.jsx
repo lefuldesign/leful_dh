@@ -19,6 +19,7 @@ const secoes = [
   ['cards', 'Cards'],
   ['formularios', 'Formulários'],
   ['alertas', 'Alertas'],
+  ['grafismos', 'Grafismos & Texturas'],
   ['acessibilidade', 'Princípios de acessibilidade'],
 ];
 
@@ -151,6 +152,40 @@ function DesignSystem() {
                 <div className="alert alert-warning" role="status"><strong>Atenção:</strong> revise os campos destacados.</div>
                 <div className="alert alert-danger mb-0" role="alert"><strong>Erro:</strong> não foi possível enviar. Tente novamente.</div>
                 <p className="small text-muted mt-3 mb-0">Nunca use só a cor: comece a mensagem com uma palavra como “Erro” ou “Sucesso”.</p>
+              </Exemplo>
+            </section>
+
+            <section id="grafismos" className="mb-5" aria-labelledby="graf-t">
+              <h2 id="graf-t" className="fw-bold mb-3">Grafismos &amp; Texturas</h2>
+              <p>Extensões visuais da marca. São decorativas: nunca carregam informação sozinhas e o texto sobre elas mantém contraste de 4.5:1.</p>
+              <Exemplo titulo="Texturas de fundo" codigo={`<section className="lf-grid">…</section>      /* grid técnico */\n<section className="lf-grid-dark">…</section> /* grid sobre grafite */\n<section className="lf-dots">…</section>      /* matriz de pontos */\n<section className="lf-grain">…</section>     /* granulação sutil */`}>
+                <div className="row g-3">
+                  {[['lf-grid', 'Grid técnico'], ['lf-grid-dark', 'Grid grafite'], ['lf-dots', 'Matriz de pontos'], ['lf-grain', 'Granulação']].map(([c, n]) => (
+                    <div key={c} className="col-6 col-md-3">
+                      <div className={`${c} rounded border p-3 d-flex align-items-end`} style={{ height: '120px' }}><strong>{n}</strong></div>
+                    </div>
+                  ))}
+                </div>
+              </Exemplo>
+              <Exemplo titulo="Divisores" codigo={`<div className="lf-divider" aria-hidden="true"></div>\n<div className="lf-divider-dots" aria-hidden="true"></div>`}>
+                <div className="lf-divider" aria-hidden="true"></div>
+                <div className="lf-divider-dots" aria-hidden="true"></div>
+              </Exemplo>
+              <Exemplo titulo="Formas de marca e destaque" codigo={`<div className="lf-corner card p-4">…</div>\n<span className="lf-highlight">palavra-chave</span>`}>
+                <div className="lf-corner lf-grain rounded p-4 p-md-5">
+                  <p className="h3 fw-bold mb-2" style={{ fontFamily: 'Montserrat, sans-serif' }}>Design que <span className="lf-highlight">inclui</span> todas as pessoas</p>
+                  <p className="mb-0" style={{ maxWidth: '36rem' }}>Círculo laranja e matriz azul nos cantos: assinatura geométrica da LeFul.</p>
+                </div>
+              </Exemplo>
+              <Exemplo titulo="Selos e moldura de mídia" codigo={`<span className="lf-badge">WCAG 2.2 AA</span>\n<span className="lf-badge lf-badge-blue">Novo</span>\n<div className="lf-frame"><img src="…" alt="Descrição" /></div>`}>
+                <div className="d-flex flex-wrap align-items-center gap-4">
+                  <span className="lf-badge">WCAG 2.2 AA</span>
+                  <span className="lf-badge lf-badge-blue">Novo</span>
+                  <div className="lf-frame ms-md-4">
+                    <div className="lf-dots border" style={{ width: '200px', height: '130px' }} role="img" aria-label="Exemplo de imagem com moldura deslocada laranja"></div>
+                  </div>
+                </div>
+                <p className="small text-muted mt-4 mb-0">Animações decorativas (classe <code>lf-float</code>) param automaticamente quando a pessoa ativa "reduzir movimento".</p>
               </Exemplo>
             </section>
 

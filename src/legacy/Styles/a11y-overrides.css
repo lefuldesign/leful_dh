@@ -24,3 +24,28 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px s
 
 /* Tailwind v4 also defines .collapse (visibility: collapse), which hid Bootstrap's navbar links */
 .navbar-collapse.collapse, .collapse.show { visibility: visible; }
+
+/* ===== Grafismos & Texturas LeFul (Design System) ===== */
+.lf-grid{background-color:#fff;background-image:linear-gradient(rgba(11,111,164,.10) 1px,transparent 1px),linear-gradient(90deg,rgba(11,111,164,.10) 1px,transparent 1px);background-size:24px 24px}
+.lf-grid-dark{background-color:#333;background-image:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px);background-size:24px 24px;color:#fff}
+.lf-dots{background-color:#F8F8F8;background-image:radial-gradient(rgba(235,95,44,.35) 1.5px,transparent 1.5px);background-size:18px 18px}
+.lf-grain{position:relative;background:#333;color:#fff;isolation:isolate}
+.lf-grain::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.18;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.lf-divider{display:flex;align-items:center;gap:8px;margin:1.5rem 0}
+.lf-divider::before{content:"";width:64px;height:4px;background:#EB5F2C;border-radius:2px}
+.lf-divider::after{content:"";flex:1;height:1px;background:#d0d4d8}
+.lf-divider-dots{height:8px;background-image:radial-gradient(#0B6FA4 2px,transparent 2px);background-size:16px 8px;margin:1.5rem 0}
+.lf-corner{position:relative;overflow:hidden}
+.lf-corner::after{content:"";position:absolute;top:-40px;right:-40px;width:120px;height:120px;border-radius:50%;border:16px solid #EB5F2C;opacity:.9;pointer-events:none}
+.lf-corner::before{content:"";position:absolute;bottom:16px;left:16px;width:48px;height:48px;background:radial-gradient(#0B6FA4 2px,transparent 2px);background-size:12px 12px;pointer-events:none}
+.lf-badge{display:inline-flex;align-items:center;gap:.5rem;padding:.35rem .85rem;border-radius:999px;font-weight:600;font-size:.875rem;background:#fff;color:#1a1a1a;border:2px solid #1a1a1a}
+.lf-badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#EB5F2C}
+.lf-badge-blue{background:#0B6FA4;color:#fff;border-color:#0B6FA4}
+.lf-badge-blue::before{background:#FFB020}
+.lf-frame{position:relative;display:inline-block}
+.lf-frame::before{content:"";position:absolute;inset:12px -12px -12px 12px;border:3px solid #EB5F2C;border-radius:8px;z-index:0}
+.lf-frame>*{position:relative;z-index:1;border-radius:8px;display:block}
+.lf-highlight{background:linear-gradient(transparent 62%,rgba(235,95,44,.35) 62%);padding:0 .1em}
+.lf-float{animation:lf-float 6s ease-in-out infinite}
+@keyframes lf-float{50%{transform:translateY(-8px)}}
+@media (prefers-reduced-motion:reduce){.lf-float{animation:none}}
