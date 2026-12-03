@@ -27,6 +27,7 @@ import { Route as AgendamentoConfirmadoRouteImport } from './routes/agendamento-
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as CursoacessibilidadeRouteImport } from './routes/cursoacessibilidade'
 import { Route as CursogcRouteImport } from './routes/cursogc'
+import { Route as DesignSystemRouteImport } from './routes/design-system'
 import { Route as ManifestoRouteImport } from './routes/manifesto'
 import { Route as Modulo1gcRouteImport } from './routes/modulo1gc'
 import { Route as Modulo2gcRouteImport } from './routes/modulo2gc'
@@ -132,6 +133,11 @@ const CursogcRoute = CursogcRouteImport.update({
   path: '/cursogc',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DesignSystemRoute = DesignSystemRouteImport.update({
+  id: '/design-system',
+  path: '/design-system',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ManifestoRoute = ManifestoRouteImport.update({
   id: '/manifesto',
   path: '/manifesto',
@@ -223,6 +229,7 @@ export interface FileRoutesByFullPath {
   '/contato': typeof ContatoRoute
   '/cursoacessibilidade': typeof CursoacessibilidadeRoute
   '/cursogc': typeof CursogcRoute
+  '/design-system': typeof DesignSystemRoute
   '/manifesto': typeof ManifestoRoute
   '/modulo1gc': typeof Modulo1gcRoute
   '/modulo2gc': typeof Modulo2gcRoute
@@ -257,6 +264,7 @@ export interface FileRoutesByTo {
   '/contato': typeof ContatoRoute
   '/cursoacessibilidade': typeof CursoacessibilidadeRoute
   '/cursogc': typeof CursogcRoute
+  '/design-system': typeof DesignSystemRoute
   '/manifesto': typeof ManifestoRoute
   '/modulo1gc': typeof Modulo1gcRoute
   '/modulo2gc': typeof Modulo2gcRoute
@@ -292,6 +300,7 @@ export interface FileRoutesById {
   '/contato': typeof ContatoRoute
   '/cursoacessibilidade': typeof CursoacessibilidadeRoute
   '/cursogc': typeof CursogcRoute
+  '/design-system': typeof DesignSystemRoute
   '/manifesto': typeof ManifestoRoute
   '/modulo1gc': typeof Modulo1gcRoute
   '/modulo2gc': typeof Modulo2gcRoute
@@ -328,6 +337,7 @@ export interface FileRouteTypes {
     | '/contato'
     | '/cursoacessibilidade'
     | '/cursogc'
+    | '/design-system'
     | '/manifesto'
     | '/modulo1gc'
     | '/modulo2gc'
@@ -362,6 +372,7 @@ export interface FileRouteTypes {
     | '/contato'
     | '/cursoacessibilidade'
     | '/cursogc'
+    | '/design-system'
     | '/manifesto'
     | '/modulo1gc'
     | '/modulo2gc'
@@ -396,6 +407,7 @@ export interface FileRouteTypes {
     | '/contato'
     | '/cursoacessibilidade'
     | '/cursogc'
+    | '/design-system'
     | '/manifesto'
     | '/modulo1gc'
     | '/modulo2gc'
@@ -431,6 +443,7 @@ export interface RootRouteChildren {
   ContatoRoute: typeof ContatoRoute
   CursoacessibilidadeRoute: typeof CursoacessibilidadeRoute
   CursogcRoute: typeof CursogcRoute
+  DesignSystemRoute: typeof DesignSystemRoute
   ManifestoRoute: typeof ManifestoRoute
   Modulo1gcRoute: typeof Modulo1gcRoute
   Modulo2gcRoute: typeof Modulo2gcRoute
@@ -575,6 +588,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CursogcRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/design-system': {
+      id: '/design-system'
+      path: '/design-system'
+      fullPath: '/design-system'
+      preLoaderRoute: typeof DesignSystemRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/manifesto': {
       id: '/manifesto'
       path: '/manifesto'
@@ -695,6 +715,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContatoRoute: ContatoRoute,
   CursoacessibilidadeRoute: CursoacessibilidadeRoute,
   CursogcRoute: CursogcRoute,
+  DesignSystemRoute: DesignSystemRoute,
   ManifestoRoute: ManifestoRoute,
   Modulo1gcRoute: Modulo1gcRoute,
   Modulo2gcRoute: Modulo2gcRoute,

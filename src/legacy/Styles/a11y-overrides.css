@@ -21,3 +21,6 @@ a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px s
 .skip-link{position:absolute;left:-9999px;top:0;z-index:2000;background:#0B6FA4;color:#fff;padding:12px 20px;font-weight:600;text-decoration:none}
 .skip-link:focus{left:8px;top:8px;outline:3px solid #FFD400}
 #conteudo:focus{outline:none}
+
+/* Tailwind v4 also defines .collapse (visibility: collapse), which hid Bootstrap's navbar links */
+.navbar-collapse.collapse, .collapse.show { visibility: visible; }
