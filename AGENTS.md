@@ -28,3 +28,11 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- The site is a 1:1 port of the original LeFul repo (CRA + Bootstrap 5); ported pages live in src/legacy as .jsx with original markup/inline styles — keep them identical, do not restyle with Tailwind.
+- Each legacy page is mounted by a thin route file in src/routes that only renders it; why: TanStack file routing with the legacy markup untouched.
+- Legacy pages import Link/useLocation from @/lib/legacy-router (react-router-style adapter over TanStack Router); why: react-router is not allowed on this stack.
+- Bootstrap CSS, legacy global.css and a11y-overrides.css load as <link>s in __root head; Bootstrap JS loads in a useEffect; why: SSR-safe.
+- Course module pages (modulo*gc) use ssr: false; why: epubjs is browser-only.
+- Contact form keeps calling the existing external Supabase edge function `resend-email` via VITE_LEFUL_SUPABASE_PUBLISHABLE_KEY; why: preserve the existing email service.

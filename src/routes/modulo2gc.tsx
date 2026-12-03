@@ -1,0 +1,21 @@
+import { createFileRoute } from "@tanstack/react-router";
+import Page from "@/legacy/pages/Academy/curso-gc/Modulo2GC.jsx";
+
+export const Route = createFileRoute("/modulo2gc")({
+  ssr: false,
+  head: () => ({
+    meta: [
+      { title: "Módulo 2 — Gestão do Conhecimento | LeFul" },
+      { name: "description", content: "Módulo 2 — Gestão do Conhecimento — LeFul: design, acessibilidade e gestão do conhecimento." },
+      { property: "og:title", content: "Módulo 2 — Gestão do Conhecimento | LeFul" },
+      { property: "og:description", content: "Módulo 2 — Gestão do Conhecimento — LeFul: design, acessibilidade e gestão do conhecimento." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: Modulo2Page,
+});
+
+function Modulo2Page() {
+  return <Page />;
+}

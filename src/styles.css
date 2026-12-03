@@ -7,6 +7,8 @@
  */
 @import "tailwindcss" source(none);
 @source "../src";
+/* Legacy Bootstrap pages: keep Tailwind from generating clashing utilities such as .collapse. */
+@source not "../src/legacy";
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));

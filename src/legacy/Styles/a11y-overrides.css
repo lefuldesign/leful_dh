@@ -1,0 +1,23 @@
+/* Ajustes de contraste (WCAG AA) e equilíbrio de cores — carregado por último */
+:root { --brand-blue: #0B6FA4; --brand-blue-dark: #0A5A85; --brand-orange: #EB5F2C; }
+/* Títulos em seções escuras ficavam azul-escuro sobre grafite */
+.text-white h1, .text-white h2, .text-white h3, .text-white h4,
+h1.text-white, h2.text-white, h3.text-white, .text-white { color: #fff; }
+.text-white .text-grey { color: #e6e6e6; }
+/* Destaques de texto em azul (antes laranja) — 5.5:1 sobre branco */
+.text-primary { color: var(--brand-blue) !important; }
+.bg-primary { background-color: var(--brand-blue) !important; }
+.btn-primary { background-color: var(--brand-blue); border-color: var(--brand-blue); }
+.btn-primary:hover, .btn-primary:focus { background-color: var(--brand-blue-dark); border-color: var(--brand-blue-dark); }
+.btn-outline-primary { color: var(--brand-blue); border-color: var(--brand-blue); }
+.btn-outline-primary:hover { background-color: var(--brand-blue); color: #fff; }
+.text-muted { color: #595f66 !important; }
+/* Foco visível para navegação por teclado */
+a:focus-visible, button:focus-visible, [tabindex]:focus-visible { outline: 3px solid #FFB020; outline-offset: 2px; }
+.slide-content h1, .slide-content h2 { color: #fff; }
+/* Fundos escuros com gradiente (Academy, Projetos): títulos herdavam azul-escuro */
+[class*="hero"] h1:not([class*="text-"]), [class*="hero"] h2:not([class*="text-"]) { color: inherit; }
+
+.skip-link{position:absolute;left:-9999px;top:0;z-index:2000;background:#0B6FA4;color:#fff;padding:12px 20px;font-weight:600;text-decoration:none}
+.skip-link:focus{left:8px;top:8px;outline:3px solid #FFD400}
+#conteudo:focus{outline:none}

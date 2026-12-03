@@ -11,6 +11,11 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
+import bootstrapCss from "bootstrap/dist/css/bootstrap.min.css?url";
+import globalCss from "../legacy/Styles/global.css?url";
+import a11yCss from "../legacy/Styles/a11y-overrides.css?url";
+import Navbar from "../legacy/components/Navbar.jsx";
+import Footer from "../legacy/components/Footer.jsx";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
 function NotFoundComponent() {
@@ -75,26 +80,26 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "LeFul — Design e Acessibilidade" },
+      { name: "description", content: "LeFul: design centrado no humano, acessibilidade digital e gestão do conhecimento." },
+      { name: "author", content: "LeFul" },
+      { property: "og:title", content: "LeFul — Design e Acessibilidade" },
+      { property: "og:description", content: "LeFul: design centrado no humano, acessibilidade digital e gestão do conhecimento." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
         rel: "stylesheet",
         href: appCss,
       },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans&family=Roboto:wght@700&family=Source+Sans+Pro&display=swap" },
+      { rel: "stylesheet", href: bootstrapCss },
+      { rel: "stylesheet", href: globalCss },
+      { rel: "stylesheet", href: a11yCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -106,7 +111,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="pt-BR">
       <head>
         <HeadContent />
       </head>
@@ -121,10 +126,22 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
 
+  useEffect(() => {
+    // Bootstrap's JS (navbar collapse, dropdowns) touches the DOM, so load it in the browser only.
+    void import("bootstrap/dist/js/bootstrap.bundle.min.js");
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      <div style={{ overflowX: "hidden" }}>
+        <a href="#conteudo" className="skip-link">Pular para o conteúdo principal</a>
+        <Navbar />
+        <div id="conteudo" tabIndex={-1}>
+          <Outlet />
+        </div>
+        <Footer />
+      </div>
     </QueryClientProvider>
   );
 }

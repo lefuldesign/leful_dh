@@ -10,33 +10,441 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SplatRouteImport } from './routes/$'
+import { Route as AgendamentoRouteImport } from './routes/Agendamento'
+import { Route as BrandingPageRouteImport } from './routes/BrandingPage'
+import { Route as CaseFotografiaEmpoderaRouteImport } from './routes/CaseFotografiaEmpodera'
+import { Route as CaseLivroRouteImport } from './routes/CaseLivro'
+import { Route as CasePlaceBeRouteImport } from './routes/CasePlaceBe'
+import { Route as DesignCentradoHumanoRouteImport } from './routes/DesignCentradoHumano'
+import { Route as DesignTransformadorRouteImport } from './routes/DesignTransformador'
+import { Route as EducacaoDesignPageRouteImport } from './routes/EducacaoDesignPage'
+import { Route as ExperienciasDigitaisRouteImport } from './routes/ExperienciasDigitais'
+import { Route as GestaoConhecimentoPageRouteImport } from './routes/GestaoConhecimentoPage'
+import { Route as InscricaoGCRouteImport } from './routes/InscricaoGC'
+import { Route as TreinamentosPageRouteImport } from './routes/TreinamentosPage'
+import { Route as AgendamentoConfirmadoRouteImport } from './routes/agendamento-confirmado'
+import { Route as ContatoRouteImport } from './routes/contato'
+import { Route as CursoacessibilidadeRouteImport } from './routes/cursoacessibilidade'
+import { Route as CursogcRouteImport } from './routes/cursogc'
+import { Route as ManifestoRouteImport } from './routes/manifesto'
+import { Route as Modulo1gcRouteImport } from './routes/modulo1gc'
+import { Route as Modulo2gcRouteImport } from './routes/modulo2gc'
+import { Route as Modulo3gcRouteImport } from './routes/modulo3gc'
+import { Route as Modulo4gcRouteImport } from './routes/modulo4gc'
+import { Route as Modulo5gcRouteImport } from './routes/modulo5gc'
+import { Route as PoliticaRouteImport } from './routes/politica'
+import { Route as ProjetosRouteImport } from './routes/projetos'
+import { Route as ServicosRouteImport } from './routes/servicos'
+import { Route as SobreRouteImport } from './routes/sobre'
+import { Route as Unidade1cursoRouteImport } from './routes/unidade1curso'
+import { Route as Unidade2cursoRouteImport } from './routes/unidade2curso'
+import { Route as AcademyIndexRouteImport } from './routes/academy.index'
+import { Route as AcademyArtigowebagenticaRouteImport } from './routes/academy.artigowebagentica'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SplatRoute = SplatRouteImport.update({
+  id: '/$',
+  path: '/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgendamentoRoute = AgendamentoRouteImport.update({
+  id: '/Agendamento',
+  path: '/Agendamento',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const BrandingPageRoute = BrandingPageRouteImport.update({
+  id: '/BrandingPage',
+  path: '/BrandingPage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CaseFotografiaEmpoderaRoute = CaseFotografiaEmpoderaRouteImport.update({
+  id: '/CaseFotografiaEmpodera',
+  path: '/CaseFotografiaEmpodera',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CaseLivroRoute = CaseLivroRouteImport.update({
+  id: '/CaseLivro',
+  path: '/CaseLivro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CasePlaceBeRoute = CasePlaceBeRouteImport.update({
+  id: '/CasePlaceBe',
+  path: '/CasePlaceBe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesignCentradoHumanoRoute = DesignCentradoHumanoRouteImport.update({
+  id: '/DesignCentradoHumano',
+  path: '/DesignCentradoHumano',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesignTransformadorRoute = DesignTransformadorRouteImport.update({
+  id: '/DesignTransformador',
+  path: '/DesignTransformador',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EducacaoDesignPageRoute = EducacaoDesignPageRouteImport.update({
+  id: '/EducacaoDesignPage',
+  path: '/EducacaoDesignPage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ExperienciasDigitaisRoute = ExperienciasDigitaisRouteImport.update({
+  id: '/ExperienciasDigitais',
+  path: '/ExperienciasDigitais',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GestaoConhecimentoPageRoute = GestaoConhecimentoPageRouteImport.update({
+  id: '/GestaoConhecimentoPage',
+  path: '/GestaoConhecimentoPage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InscricaoGCRoute = InscricaoGCRouteImport.update({
+  id: '/InscricaoGC',
+  path: '/InscricaoGC',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TreinamentosPageRoute = TreinamentosPageRouteImport.update({
+  id: '/TreinamentosPage',
+  path: '/TreinamentosPage',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AgendamentoConfirmadoRoute = AgendamentoConfirmadoRouteImport.update({
+  id: '/agendamento-confirmado',
+  path: '/agendamento-confirmado',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContatoRoute = ContatoRouteImport.update({
+  id: '/contato',
+  path: '/contato',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CursoacessibilidadeRoute = CursoacessibilidadeRouteImport.update({
+  id: '/cursoacessibilidade',
+  path: '/cursoacessibilidade',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CursogcRoute = CursogcRouteImport.update({
+  id: '/cursogc',
+  path: '/cursogc',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ManifestoRoute = ManifestoRouteImport.update({
+  id: '/manifesto',
+  path: '/manifesto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Modulo1gcRoute = Modulo1gcRouteImport.update({
+  id: '/modulo1gc',
+  path: '/modulo1gc',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Modulo2gcRoute = Modulo2gcRouteImport.update({
+  id: '/modulo2gc',
+  path: '/modulo2gc',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Modulo3gcRoute = Modulo3gcRouteImport.update({
+  id: '/modulo3gc',
+  path: '/modulo3gc',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Modulo4gcRoute = Modulo4gcRouteImport.update({
+  id: '/modulo4gc',
+  path: '/modulo4gc',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Modulo5gcRoute = Modulo5gcRouteImport.update({
+  id: '/modulo5gc',
+  path: '/modulo5gc',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoliticaRoute = PoliticaRouteImport.update({
+  id: '/politica',
+  path: '/politica',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProjetosRoute = ProjetosRouteImport.update({
+  id: '/projetos',
+  path: '/projetos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicosRoute = ServicosRouteImport.update({
+  id: '/servicos',
+  path: '/servicos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SobreRoute = SobreRouteImport.update({
+  id: '/sobre',
+  path: '/sobre',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Unidade1cursoRoute = Unidade1cursoRouteImport.update({
+  id: '/unidade1curso',
+  path: '/unidade1curso',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Unidade2cursoRoute = Unidade2cursoRouteImport.update({
+  id: '/unidade2curso',
+  path: '/unidade2curso',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcademyIndexRoute = AcademyIndexRouteImport.update({
+  id: '/academy/',
+  path: '/academy/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcademyArtigowebagenticaRoute =
+  AcademyArtigowebagenticaRouteImport.update({
+    id: '/academy/artigowebagentica',
+    path: '/academy/artigowebagentica',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
+  '/Agendamento': typeof AgendamentoRoute
+  '/BrandingPage': typeof BrandingPageRoute
+  '/CaseFotografiaEmpodera': typeof CaseFotografiaEmpoderaRoute
+  '/CaseLivro': typeof CaseLivroRoute
+  '/CasePlaceBe': typeof CasePlaceBeRoute
+  '/DesignCentradoHumano': typeof DesignCentradoHumanoRoute
+  '/DesignTransformador': typeof DesignTransformadorRoute
+  '/EducacaoDesignPage': typeof EducacaoDesignPageRoute
+  '/ExperienciasDigitais': typeof ExperienciasDigitaisRoute
+  '/GestaoConhecimentoPage': typeof GestaoConhecimentoPageRoute
+  '/InscricaoGC': typeof InscricaoGCRoute
+  '/TreinamentosPage': typeof TreinamentosPageRoute
+  '/agendamento-confirmado': typeof AgendamentoConfirmadoRoute
+  '/contato': typeof ContatoRoute
+  '/cursoacessibilidade': typeof CursoacessibilidadeRoute
+  '/cursogc': typeof CursogcRoute
+  '/manifesto': typeof ManifestoRoute
+  '/modulo1gc': typeof Modulo1gcRoute
+  '/modulo2gc': typeof Modulo2gcRoute
+  '/modulo3gc': typeof Modulo3gcRoute
+  '/modulo4gc': typeof Modulo4gcRoute
+  '/modulo5gc': typeof Modulo5gcRoute
+  '/politica': typeof PoliticaRoute
+  '/projetos': typeof ProjetosRoute
+  '/servicos': typeof ServicosRoute
+  '/sobre': typeof SobreRoute
+  '/unidade1curso': typeof Unidade1cursoRoute
+  '/unidade2curso': typeof Unidade2cursoRoute
+  '/academy/artigowebagentica': typeof AcademyArtigowebagenticaRoute
+  '/academy/': typeof AcademyIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
+  '/Agendamento': typeof AgendamentoRoute
+  '/BrandingPage': typeof BrandingPageRoute
+  '/CaseFotografiaEmpodera': typeof CaseFotografiaEmpoderaRoute
+  '/CaseLivro': typeof CaseLivroRoute
+  '/CasePlaceBe': typeof CasePlaceBeRoute
+  '/DesignCentradoHumano': typeof DesignCentradoHumanoRoute
+  '/DesignTransformador': typeof DesignTransformadorRoute
+  '/EducacaoDesignPage': typeof EducacaoDesignPageRoute
+  '/ExperienciasDigitais': typeof ExperienciasDigitaisRoute
+  '/GestaoConhecimentoPage': typeof GestaoConhecimentoPageRoute
+  '/InscricaoGC': typeof InscricaoGCRoute
+  '/TreinamentosPage': typeof TreinamentosPageRoute
+  '/agendamento-confirmado': typeof AgendamentoConfirmadoRoute
+  '/contato': typeof ContatoRoute
+  '/cursoacessibilidade': typeof CursoacessibilidadeRoute
+  '/cursogc': typeof CursogcRoute
+  '/manifesto': typeof ManifestoRoute
+  '/modulo1gc': typeof Modulo1gcRoute
+  '/modulo2gc': typeof Modulo2gcRoute
+  '/modulo3gc': typeof Modulo3gcRoute
+  '/modulo4gc': typeof Modulo4gcRoute
+  '/modulo5gc': typeof Modulo5gcRoute
+  '/politica': typeof PoliticaRoute
+  '/projetos': typeof ProjetosRoute
+  '/servicos': typeof ServicosRoute
+  '/sobre': typeof SobreRoute
+  '/unidade1curso': typeof Unidade1cursoRoute
+  '/unidade2curso': typeof Unidade2cursoRoute
+  '/academy/artigowebagentica': typeof AcademyArtigowebagenticaRoute
+  '/academy': typeof AcademyIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$': typeof SplatRoute
+  '/Agendamento': typeof AgendamentoRoute
+  '/BrandingPage': typeof BrandingPageRoute
+  '/CaseFotografiaEmpodera': typeof CaseFotografiaEmpoderaRoute
+  '/CaseLivro': typeof CaseLivroRoute
+  '/CasePlaceBe': typeof CasePlaceBeRoute
+  '/DesignCentradoHumano': typeof DesignCentradoHumanoRoute
+  '/DesignTransformador': typeof DesignTransformadorRoute
+  '/EducacaoDesignPage': typeof EducacaoDesignPageRoute
+  '/ExperienciasDigitais': typeof ExperienciasDigitaisRoute
+  '/GestaoConhecimentoPage': typeof GestaoConhecimentoPageRoute
+  '/InscricaoGC': typeof InscricaoGCRoute
+  '/TreinamentosPage': typeof TreinamentosPageRoute
+  '/agendamento-confirmado': typeof AgendamentoConfirmadoRoute
+  '/contato': typeof ContatoRoute
+  '/cursoacessibilidade': typeof CursoacessibilidadeRoute
+  '/cursogc': typeof CursogcRoute
+  '/manifesto': typeof ManifestoRoute
+  '/modulo1gc': typeof Modulo1gcRoute
+  '/modulo2gc': typeof Modulo2gcRoute
+  '/modulo3gc': typeof Modulo3gcRoute
+  '/modulo4gc': typeof Modulo4gcRoute
+  '/modulo5gc': typeof Modulo5gcRoute
+  '/politica': typeof PoliticaRoute
+  '/projetos': typeof ProjetosRoute
+  '/servicos': typeof ServicosRoute
+  '/sobre': typeof SobreRoute
+  '/unidade1curso': typeof Unidade1cursoRoute
+  '/unidade2curso': typeof Unidade2cursoRoute
+  '/academy/artigowebagentica': typeof AcademyArtigowebagenticaRoute
+  '/academy/': typeof AcademyIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/$'
+    | '/Agendamento'
+    | '/BrandingPage'
+    | '/CaseFotografiaEmpodera'
+    | '/CaseLivro'
+    | '/CasePlaceBe'
+    | '/DesignCentradoHumano'
+    | '/DesignTransformador'
+    | '/EducacaoDesignPage'
+    | '/ExperienciasDigitais'
+    | '/GestaoConhecimentoPage'
+    | '/InscricaoGC'
+    | '/TreinamentosPage'
+    | '/agendamento-confirmado'
+    | '/contato'
+    | '/cursoacessibilidade'
+    | '/cursogc'
+    | '/manifesto'
+    | '/modulo1gc'
+    | '/modulo2gc'
+    | '/modulo3gc'
+    | '/modulo4gc'
+    | '/modulo5gc'
+    | '/politica'
+    | '/projetos'
+    | '/servicos'
+    | '/sobre'
+    | '/unidade1curso'
+    | '/unidade2curso'
+    | '/academy/artigowebagentica'
+    | '/academy/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/$'
+    | '/Agendamento'
+    | '/BrandingPage'
+    | '/CaseFotografiaEmpodera'
+    | '/CaseLivro'
+    | '/CasePlaceBe'
+    | '/DesignCentradoHumano'
+    | '/DesignTransformador'
+    | '/EducacaoDesignPage'
+    | '/ExperienciasDigitais'
+    | '/GestaoConhecimentoPage'
+    | '/InscricaoGC'
+    | '/TreinamentosPage'
+    | '/agendamento-confirmado'
+    | '/contato'
+    | '/cursoacessibilidade'
+    | '/cursogc'
+    | '/manifesto'
+    | '/modulo1gc'
+    | '/modulo2gc'
+    | '/modulo3gc'
+    | '/modulo4gc'
+    | '/modulo5gc'
+    | '/politica'
+    | '/projetos'
+    | '/servicos'
+    | '/sobre'
+    | '/unidade1curso'
+    | '/unidade2curso'
+    | '/academy/artigowebagentica'
+    | '/academy'
+  id:
+    | '__root__'
+    | '/'
+    | '/$'
+    | '/Agendamento'
+    | '/BrandingPage'
+    | '/CaseFotografiaEmpodera'
+    | '/CaseLivro'
+    | '/CasePlaceBe'
+    | '/DesignCentradoHumano'
+    | '/DesignTransformador'
+    | '/EducacaoDesignPage'
+    | '/ExperienciasDigitais'
+    | '/GestaoConhecimentoPage'
+    | '/InscricaoGC'
+    | '/TreinamentosPage'
+    | '/agendamento-confirmado'
+    | '/contato'
+    | '/cursoacessibilidade'
+    | '/cursogc'
+    | '/manifesto'
+    | '/modulo1gc'
+    | '/modulo2gc'
+    | '/modulo3gc'
+    | '/modulo4gc'
+    | '/modulo5gc'
+    | '/politica'
+    | '/projetos'
+    | '/servicos'
+    | '/sobre'
+    | '/unidade1curso'
+    | '/unidade2curso'
+    | '/academy/artigowebagentica'
+    | '/academy/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SplatRoute: typeof SplatRoute
+  AgendamentoRoute: typeof AgendamentoRoute
+  BrandingPageRoute: typeof BrandingPageRoute
+  CaseFotografiaEmpoderaRoute: typeof CaseFotografiaEmpoderaRoute
+  CaseLivroRoute: typeof CaseLivroRoute
+  CasePlaceBeRoute: typeof CasePlaceBeRoute
+  DesignCentradoHumanoRoute: typeof DesignCentradoHumanoRoute
+  DesignTransformadorRoute: typeof DesignTransformadorRoute
+  EducacaoDesignPageRoute: typeof EducacaoDesignPageRoute
+  ExperienciasDigitaisRoute: typeof ExperienciasDigitaisRoute
+  GestaoConhecimentoPageRoute: typeof GestaoConhecimentoPageRoute
+  InscricaoGCRoute: typeof InscricaoGCRoute
+  TreinamentosPageRoute: typeof TreinamentosPageRoute
+  AgendamentoConfirmadoRoute: typeof AgendamentoConfirmadoRoute
+  ContatoRoute: typeof ContatoRoute
+  CursoacessibilidadeRoute: typeof CursoacessibilidadeRoute
+  CursogcRoute: typeof CursogcRoute
+  ManifestoRoute: typeof ManifestoRoute
+  Modulo1gcRoute: typeof Modulo1gcRoute
+  Modulo2gcRoute: typeof Modulo2gcRoute
+  Modulo3gcRoute: typeof Modulo3gcRoute
+  Modulo4gcRoute: typeof Modulo4gcRoute
+  Modulo5gcRoute: typeof Modulo5gcRoute
+  PoliticaRoute: typeof PoliticaRoute
+  ProjetosRoute: typeof ProjetosRoute
+  ServicosRoute: typeof ServicosRoute
+  SobreRoute: typeof SobreRoute
+  Unidade1cursoRoute: typeof Unidade1cursoRoute
+  Unidade2cursoRoute: typeof Unidade2cursoRoute
+  AcademyArtigowebagenticaRoute: typeof AcademyArtigowebagenticaRoute
+  AcademyIndexRoute: typeof AcademyIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +456,259 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$': {
+      id: '/$'
+      path: '/$'
+      fullPath: '/$'
+      preLoaderRoute: typeof SplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/Agendamento': {
+      id: '/Agendamento'
+      path: '/Agendamento'
+      fullPath: '/Agendamento'
+      preLoaderRoute: typeof AgendamentoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/BrandingPage': {
+      id: '/BrandingPage'
+      path: '/BrandingPage'
+      fullPath: '/BrandingPage'
+      preLoaderRoute: typeof BrandingPageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/CaseFotografiaEmpodera': {
+      id: '/CaseFotografiaEmpodera'
+      path: '/CaseFotografiaEmpodera'
+      fullPath: '/CaseFotografiaEmpodera'
+      preLoaderRoute: typeof CaseFotografiaEmpoderaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/CaseLivro': {
+      id: '/CaseLivro'
+      path: '/CaseLivro'
+      fullPath: '/CaseLivro'
+      preLoaderRoute: typeof CaseLivroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/CasePlaceBe': {
+      id: '/CasePlaceBe'
+      path: '/CasePlaceBe'
+      fullPath: '/CasePlaceBe'
+      preLoaderRoute: typeof CasePlaceBeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/DesignCentradoHumano': {
+      id: '/DesignCentradoHumano'
+      path: '/DesignCentradoHumano'
+      fullPath: '/DesignCentradoHumano'
+      preLoaderRoute: typeof DesignCentradoHumanoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/DesignTransformador': {
+      id: '/DesignTransformador'
+      path: '/DesignTransformador'
+      fullPath: '/DesignTransformador'
+      preLoaderRoute: typeof DesignTransformadorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/EducacaoDesignPage': {
+      id: '/EducacaoDesignPage'
+      path: '/EducacaoDesignPage'
+      fullPath: '/EducacaoDesignPage'
+      preLoaderRoute: typeof EducacaoDesignPageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ExperienciasDigitais': {
+      id: '/ExperienciasDigitais'
+      path: '/ExperienciasDigitais'
+      fullPath: '/ExperienciasDigitais'
+      preLoaderRoute: typeof ExperienciasDigitaisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/GestaoConhecimentoPage': {
+      id: '/GestaoConhecimentoPage'
+      path: '/GestaoConhecimentoPage'
+      fullPath: '/GestaoConhecimentoPage'
+      preLoaderRoute: typeof GestaoConhecimentoPageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/InscricaoGC': {
+      id: '/InscricaoGC'
+      path: '/InscricaoGC'
+      fullPath: '/InscricaoGC'
+      preLoaderRoute: typeof InscricaoGCRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/TreinamentosPage': {
+      id: '/TreinamentosPage'
+      path: '/TreinamentosPage'
+      fullPath: '/TreinamentosPage'
+      preLoaderRoute: typeof TreinamentosPageRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/agendamento-confirmado': {
+      id: '/agendamento-confirmado'
+      path: '/agendamento-confirmado'
+      fullPath: '/agendamento-confirmado'
+      preLoaderRoute: typeof AgendamentoConfirmadoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contato': {
+      id: '/contato'
+      path: '/contato'
+      fullPath: '/contato'
+      preLoaderRoute: typeof ContatoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cursoacessibilidade': {
+      id: '/cursoacessibilidade'
+      path: '/cursoacessibilidade'
+      fullPath: '/cursoacessibilidade'
+      preLoaderRoute: typeof CursoacessibilidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cursogc': {
+      id: '/cursogc'
+      path: '/cursogc'
+      fullPath: '/cursogc'
+      preLoaderRoute: typeof CursogcRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/manifesto': {
+      id: '/manifesto'
+      path: '/manifesto'
+      fullPath: '/manifesto'
+      preLoaderRoute: typeof ManifestoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/modulo1gc': {
+      id: '/modulo1gc'
+      path: '/modulo1gc'
+      fullPath: '/modulo1gc'
+      preLoaderRoute: typeof Modulo1gcRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/modulo2gc': {
+      id: '/modulo2gc'
+      path: '/modulo2gc'
+      fullPath: '/modulo2gc'
+      preLoaderRoute: typeof Modulo2gcRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/modulo3gc': {
+      id: '/modulo3gc'
+      path: '/modulo3gc'
+      fullPath: '/modulo3gc'
+      preLoaderRoute: typeof Modulo3gcRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/modulo4gc': {
+      id: '/modulo4gc'
+      path: '/modulo4gc'
+      fullPath: '/modulo4gc'
+      preLoaderRoute: typeof Modulo4gcRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/modulo5gc': {
+      id: '/modulo5gc'
+      path: '/modulo5gc'
+      fullPath: '/modulo5gc'
+      preLoaderRoute: typeof Modulo5gcRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/politica': {
+      id: '/politica'
+      path: '/politica'
+      fullPath: '/politica'
+      preLoaderRoute: typeof PoliticaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/projetos': {
+      id: '/projetos'
+      path: '/projetos'
+      fullPath: '/projetos'
+      preLoaderRoute: typeof ProjetosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicos': {
+      id: '/servicos'
+      path: '/servicos'
+      fullPath: '/servicos'
+      preLoaderRoute: typeof ServicosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sobre': {
+      id: '/sobre'
+      path: '/sobre'
+      fullPath: '/sobre'
+      preLoaderRoute: typeof SobreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unidade1curso': {
+      id: '/unidade1curso'
+      path: '/unidade1curso'
+      fullPath: '/unidade1curso'
+      preLoaderRoute: typeof Unidade1cursoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/unidade2curso': {
+      id: '/unidade2curso'
+      path: '/unidade2curso'
+      fullPath: '/unidade2curso'
+      preLoaderRoute: typeof Unidade2cursoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/academy/': {
+      id: '/academy/'
+      path: '/academy'
+      fullPath: '/academy/'
+      preLoaderRoute: typeof AcademyIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/academy/artigowebagentica': {
+      id: '/academy/artigowebagentica'
+      path: '/academy/artigowebagentica'
+      fullPath: '/academy/artigowebagentica'
+      preLoaderRoute: typeof AcademyArtigowebagenticaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SplatRoute: SplatRoute,
+  AgendamentoRoute: AgendamentoRoute,
+  BrandingPageRoute: BrandingPageRoute,
+  CaseFotografiaEmpoderaRoute: CaseFotografiaEmpoderaRoute,
+  CaseLivroRoute: CaseLivroRoute,
+  CasePlaceBeRoute: CasePlaceBeRoute,
+  DesignCentradoHumanoRoute: DesignCentradoHumanoRoute,
+  DesignTransformadorRoute: DesignTransformadorRoute,
+  EducacaoDesignPageRoute: EducacaoDesignPageRoute,
+  ExperienciasDigitaisRoute: ExperienciasDigitaisRoute,
+  GestaoConhecimentoPageRoute: GestaoConhecimentoPageRoute,
+  InscricaoGCRoute: InscricaoGCRoute,
+  TreinamentosPageRoute: TreinamentosPageRoute,
+  AgendamentoConfirmadoRoute: AgendamentoConfirmadoRoute,
+  ContatoRoute: ContatoRoute,
+  CursoacessibilidadeRoute: CursoacessibilidadeRoute,
+  CursogcRoute: CursogcRoute,
+  ManifestoRoute: ManifestoRoute,
+  Modulo1gcRoute: Modulo1gcRoute,
+  Modulo2gcRoute: Modulo2gcRoute,
+  Modulo3gcRoute: Modulo3gcRoute,
+  Modulo4gcRoute: Modulo4gcRoute,
+  Modulo5gcRoute: Modulo5gcRoute,
+  PoliticaRoute: PoliticaRoute,
+  ProjetosRoute: ProjetosRoute,
+  ServicosRoute: ServicosRoute,
+  SobreRoute: SobreRoute,
+  Unidade1cursoRoute: Unidade1cursoRoute,
+  Unidade2cursoRoute: Unidade2cursoRoute,
+  AcademyArtigowebagenticaRoute: AcademyArtigowebagenticaRoute,
+  AcademyIndexRoute: AcademyIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

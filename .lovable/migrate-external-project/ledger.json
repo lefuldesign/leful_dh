@@ -1,0 +1,7 @@
+[
+ {"capability":"code, pages and styles","source":"Vite + react-router + Bootstrap","outcome":"ported to TanStack Start, legacy markup kept","status":"verified","next_action":""},
+ {"capability":"images","source":"external Supabase storage URLs","outcome":"kept as-is","status":"verified","next_action":""},
+ {"capability":"contact form email","source":"external Supabase edge function resend-email","outcome":"preserved","status":"pending","next_action":"publishable key VITE_LEFUL_SUPABASE_PUBLISHABLE_KEY was empty in source too"},
+ {"capability":"course ebook (epub)","source":"asset from previous Lovable project","outcome":"reference kept","status":"pending","next_action":"epubjs 0.4.2 lacks renderTo (also broken in source); epub file lives in old project"},
+ {"capability":"database/users","source":"none","outcome":"not used","status":"verified","next_action":""}
+]
