@@ -14,7 +14,9 @@ import appCss from "../styles.css?url";
 import bootstrapCss from "bootstrap/dist/css/bootstrap.min.css?url";
 import globalCss from "../legacy/Styles/global.css?url";
 import a11yCss from "../legacy/Styles/a11y-overrides.css?url";
+import adminCss from "../legacy/Styles/Admin.css?url";
 import Navbar from "../legacy/components/Navbar.jsx";
+import { AuthProvider } from "../lib/auth-context";
 import Footer from "../legacy/components/Footer.jsx";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -100,6 +102,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "stylesheet", href: bootstrapCss },
       { rel: "stylesheet", href: globalCss },
       { rel: "stylesheet", href: a11yCss },
+      { rel: "stylesheet", href: adminCss },
       { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
     ],
   }),
@@ -133,15 +136,17 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <div style={{ overflowX: "hidden" }}>
-        <a href="#conteudo" className="skip-link">Pular para o conteúdo principal</a>
-        <Navbar />
-        <div id="conteudo" tabIndex={-1}>
-          <Outlet />
+      <AuthProvider>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <div style={{ overflowX: "hidden" }}>
+          <a href="#conteudo" className="skip-link">Pular para o conteúdo principal</a>
+          <Navbar />
+          <div id="conteudo" tabIndex={-1}>
+            <Outlet />
+          </div>
+          <Footer />
         </div>
-        <Footer />
-      </div>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

@@ -1,11 +1,12 @@
 import { Link } from '@/lib/legacy-router';
+import { useAuth } from '@/lib/auth-context';
 
 function Navbar() {
-  const user = null;
+  const { user, loading, signOut } = useAuth();
 
   const handleLogout = async () => {
     try {
-      
+      await signOut();
     } catch (error) {
       console.error('Erro ao fazer logout:', error);
     }
@@ -50,7 +51,7 @@ function Navbar() {
           </ul>
 
           <ul className="d-flex navbar-nav">
-            {user ? (
+            {!loading && (user ? (
               <>
                 <li className="nav-item">
                   <Link 
@@ -62,18 +63,16 @@ function Navbar() {
                     Meu Perfil
                   </Link>
                 </li>
-                {user.email === 'superadmin@example.com' && (
-                  <li className="nav-item">
-                    <Link 
-                      className="nav-link active me-2" 
-                      style={{ color: '#FFFFFF' }} 
-                      to="/admin"
-                      title="Área administrativa"
-                    >
-                      Admin
-                    </Link>
-                  </li>
-                )}
+                <li className="nav-item">
+                  <Link 
+                    className="nav-link active me-2" 
+                    style={{ color: '#FFFFFF' }} 
+                    to="/admin"
+                    title="Área administrativa"
+                  >
+                    Admin
+                  </Link>
+                </li>
                 <li className="nav-item">
                   <button 
                     className="nav-link active" 
@@ -90,13 +89,13 @@ function Navbar() {
                 <Link 
                   className="nav-link active" 
                   style={{ color: '#FFFFFF' }} 
-                  to="/login" 
-                  title="Acessar minha conta"
+                  to="/auth" 
+                  title="Acessar área administrativa"
                 >
                   Login
                 </Link>
               </li>
-            )}
+            ))}
           </ul>
         </div>
       </div>

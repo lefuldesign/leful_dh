@@ -23,11 +23,12 @@ import { Route as ExperienciasDigitaisRouteImport } from './routes/ExperienciasD
 import { Route as GestaoConhecimentoPageRouteImport } from './routes/GestaoConhecimentoPage'
 import { Route as InscricaoGCRouteImport } from './routes/InscricaoGC'
 import { Route as TreinamentosPageRouteImport } from './routes/TreinamentosPage'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AgendamentoConfirmadoRouteImport } from './routes/agendamento-confirmado'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as CursoacessibilidadeRouteImport } from './routes/cursoacessibilidade'
 import { Route as CursogcRouteImport } from './routes/cursogc'
-import { Route as DesignSystemRouteImport } from './routes/design-system'
 import { Route as ManifestoRouteImport } from './routes/manifesto'
 import { Route as Modulo1gcRouteImport } from './routes/modulo1gc'
 import { Route as Modulo2gcRouteImport } from './routes/modulo2gc'
@@ -36,12 +37,18 @@ import { Route as Modulo4gcRouteImport } from './routes/modulo4gc'
 import { Route as Modulo5gcRouteImport } from './routes/modulo5gc'
 import { Route as PoliticaRouteImport } from './routes/politica'
 import { Route as ProjetosRouteImport } from './routes/projetos'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ServicosRouteImport } from './routes/servicos'
 import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as Unidade1cursoRouteImport } from './routes/unidade1curso'
 import { Route as Unidade2cursoRouteImport } from './routes/unidade2curso'
+import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated/perfil'
 import { Route as AcademyIndexRouteImport } from './routes/academy.index'
 import { Route as AcademyArtigowebagenticaRouteImport } from './routes/academy.artigowebagentica'
+import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminDesignSystemRouteImport } from './routes/_authenticated/admin.design-system'
+import { Route as AuthenticatedAdminIdentidadeVisualRouteImport } from './routes/_authenticated/admin.identidade-visual'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -113,9 +120,18 @@ const TreinamentosPageRoute = TreinamentosPageRouteImport.update({
   path: '/TreinamentosPage',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AgendamentoConfirmadoRoute = AgendamentoConfirmadoRouteImport.update({
   id: '/agendamento-confirmado',
   path: '/agendamento-confirmado',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContatoRoute = ContatoRouteImport.update({
@@ -131,11 +147,6 @@ const CursoacessibilidadeRoute = CursoacessibilidadeRouteImport.update({
 const CursogcRoute = CursogcRouteImport.update({
   id: '/cursogc',
   path: '/cursogc',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DesignSystemRoute = DesignSystemRouteImport.update({
-  id: '/design-system',
-  path: '/design-system',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ManifestoRoute = ManifestoRouteImport.update({
@@ -178,6 +189,11 @@ const ProjetosRoute = ProjetosRouteImport.update({
   path: '/projetos',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ServicosRoute = ServicosRouteImport.update({
   id: '/servicos',
   path: '/servicos',
@@ -198,6 +214,16 @@ const Unidade2cursoRoute = Unidade2cursoRouteImport.update({
   path: '/unidade2curso',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedPerfilRoute = AuthenticatedPerfilRouteImport.update({
+  id: '/perfil',
+  path: '/perfil',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AcademyIndexRoute = AcademyIndexRouteImport.update({
   id: '/academy/',
   path: '/academy/',
@@ -208,6 +234,23 @@ const AcademyArtigowebagenticaRoute =
     id: '/academy/artigowebagentica',
     path: '/academy/artigowebagentica',
     getParentRoute: () => rootRouteImport,
+  } as any)
+const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
+const AuthenticatedAdminDesignSystemRoute =
+  AuthenticatedAdminDesignSystemRouteImport.update({
+    id: '/design-system',
+    path: '/design-system',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminIdentidadeVisualRoute =
+  AuthenticatedAdminIdentidadeVisualRouteImport.update({
+    id: '/identidade-visual',
+    path: '/identidade-visual',
+    getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 
 export interface FileRoutesByFullPath {
@@ -226,10 +269,10 @@ export interface FileRoutesByFullPath {
   '/InscricaoGC': typeof InscricaoGCRoute
   '/TreinamentosPage': typeof TreinamentosPageRoute
   '/agendamento-confirmado': typeof AgendamentoConfirmadoRoute
+  '/auth': typeof AuthRoute
   '/contato': typeof ContatoRoute
   '/cursoacessibilidade': typeof CursoacessibilidadeRoute
   '/cursogc': typeof CursogcRoute
-  '/design-system': typeof DesignSystemRoute
   '/manifesto': typeof ManifestoRoute
   '/modulo1gc': typeof Modulo1gcRoute
   '/modulo2gc': typeof Modulo2gcRoute
@@ -238,12 +281,18 @@ export interface FileRoutesByFullPath {
   '/modulo5gc': typeof Modulo5gcRoute
   '/politica': typeof PoliticaRoute
   '/projetos': typeof ProjetosRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/servicos': typeof ServicosRoute
   '/sobre': typeof SobreRoute
   '/unidade1curso': typeof Unidade1cursoRoute
   '/unidade2curso': typeof Unidade2cursoRoute
+  '/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/perfil': typeof AuthenticatedPerfilRoute
   '/academy/artigowebagentica': typeof AcademyArtigowebagenticaRoute
   '/academy/': typeof AcademyIndexRoute
+  '/admin/design-system': typeof AuthenticatedAdminDesignSystemRoute
+  '/admin/identidade-visual': typeof AuthenticatedAdminIdentidadeVisualRoute
+  '/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -261,10 +310,10 @@ export interface FileRoutesByTo {
   '/InscricaoGC': typeof InscricaoGCRoute
   '/TreinamentosPage': typeof TreinamentosPageRoute
   '/agendamento-confirmado': typeof AgendamentoConfirmadoRoute
+  '/auth': typeof AuthRoute
   '/contato': typeof ContatoRoute
   '/cursoacessibilidade': typeof CursoacessibilidadeRoute
   '/cursogc': typeof CursogcRoute
-  '/design-system': typeof DesignSystemRoute
   '/manifesto': typeof ManifestoRoute
   '/modulo1gc': typeof Modulo1gcRoute
   '/modulo2gc': typeof Modulo2gcRoute
@@ -273,16 +322,22 @@ export interface FileRoutesByTo {
   '/modulo5gc': typeof Modulo5gcRoute
   '/politica': typeof PoliticaRoute
   '/projetos': typeof ProjetosRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/servicos': typeof ServicosRoute
   '/sobre': typeof SobreRoute
   '/unidade1curso': typeof Unidade1cursoRoute
   '/unidade2curso': typeof Unidade2cursoRoute
+  '/perfil': typeof AuthenticatedPerfilRoute
   '/academy/artigowebagentica': typeof AcademyArtigowebagenticaRoute
   '/academy': typeof AcademyIndexRoute
+  '/admin/design-system': typeof AuthenticatedAdminDesignSystemRoute
+  '/admin/identidade-visual': typeof AuthenticatedAdminIdentidadeVisualRoute
+  '/admin': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/$': typeof SplatRoute
   '/Agendamento': typeof AgendamentoRoute
   '/BrandingPage': typeof BrandingPageRoute
@@ -297,10 +352,10 @@ export interface FileRoutesById {
   '/InscricaoGC': typeof InscricaoGCRoute
   '/TreinamentosPage': typeof TreinamentosPageRoute
   '/agendamento-confirmado': typeof AgendamentoConfirmadoRoute
+  '/auth': typeof AuthRoute
   '/contato': typeof ContatoRoute
   '/cursoacessibilidade': typeof CursoacessibilidadeRoute
   '/cursogc': typeof CursogcRoute
-  '/design-system': typeof DesignSystemRoute
   '/manifesto': typeof ManifestoRoute
   '/modulo1gc': typeof Modulo1gcRoute
   '/modulo2gc': typeof Modulo2gcRoute
@@ -309,12 +364,18 @@ export interface FileRoutesById {
   '/modulo5gc': typeof Modulo5gcRoute
   '/politica': typeof PoliticaRoute
   '/projetos': typeof ProjetosRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/servicos': typeof ServicosRoute
   '/sobre': typeof SobreRoute
   '/unidade1curso': typeof Unidade1cursoRoute
   '/unidade2curso': typeof Unidade2cursoRoute
+  '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
   '/academy/artigowebagentica': typeof AcademyArtigowebagenticaRoute
   '/academy/': typeof AcademyIndexRoute
+  '/_authenticated/admin/design-system': typeof AuthenticatedAdminDesignSystemRoute
+  '/_authenticated/admin/identidade-visual': typeof AuthenticatedAdminIdentidadeVisualRoute
+  '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -334,10 +395,10 @@ export interface FileRouteTypes {
     | '/InscricaoGC'
     | '/TreinamentosPage'
     | '/agendamento-confirmado'
+    | '/auth'
     | '/contato'
     | '/cursoacessibilidade'
     | '/cursogc'
-    | '/design-system'
     | '/manifesto'
     | '/modulo1gc'
     | '/modulo2gc'
@@ -346,12 +407,18 @@ export interface FileRouteTypes {
     | '/modulo5gc'
     | '/politica'
     | '/projetos'
+    | '/reset-password'
     | '/servicos'
     | '/sobre'
     | '/unidade1curso'
     | '/unidade2curso'
+    | '/admin'
+    | '/perfil'
     | '/academy/artigowebagentica'
     | '/academy/'
+    | '/admin/design-system'
+    | '/admin/identidade-visual'
+    | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -369,10 +436,10 @@ export interface FileRouteTypes {
     | '/InscricaoGC'
     | '/TreinamentosPage'
     | '/agendamento-confirmado'
+    | '/auth'
     | '/contato'
     | '/cursoacessibilidade'
     | '/cursogc'
-    | '/design-system'
     | '/manifesto'
     | '/modulo1gc'
     | '/modulo2gc'
@@ -381,15 +448,21 @@ export interface FileRouteTypes {
     | '/modulo5gc'
     | '/politica'
     | '/projetos'
+    | '/reset-password'
     | '/servicos'
     | '/sobre'
     | '/unidade1curso'
     | '/unidade2curso'
+    | '/perfil'
     | '/academy/artigowebagentica'
     | '/academy'
+    | '/admin/design-system'
+    | '/admin/identidade-visual'
+    | '/admin'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/$'
     | '/Agendamento'
     | '/BrandingPage'
@@ -404,10 +477,10 @@ export interface FileRouteTypes {
     | '/InscricaoGC'
     | '/TreinamentosPage'
     | '/agendamento-confirmado'
+    | '/auth'
     | '/contato'
     | '/cursoacessibilidade'
     | '/cursogc'
-    | '/design-system'
     | '/manifesto'
     | '/modulo1gc'
     | '/modulo2gc'
@@ -416,16 +489,23 @@ export interface FileRouteTypes {
     | '/modulo5gc'
     | '/politica'
     | '/projetos'
+    | '/reset-password'
     | '/servicos'
     | '/sobre'
     | '/unidade1curso'
     | '/unidade2curso'
+    | '/_authenticated/admin'
+    | '/_authenticated/perfil'
     | '/academy/artigowebagentica'
     | '/academy/'
+    | '/_authenticated/admin/design-system'
+    | '/_authenticated/admin/identidade-visual'
+    | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   SplatRoute: typeof SplatRoute
   AgendamentoRoute: typeof AgendamentoRoute
   BrandingPageRoute: typeof BrandingPageRoute
@@ -440,10 +520,10 @@ export interface RootRouteChildren {
   InscricaoGCRoute: typeof InscricaoGCRoute
   TreinamentosPageRoute: typeof TreinamentosPageRoute
   AgendamentoConfirmadoRoute: typeof AgendamentoConfirmadoRoute
+  AuthRoute: typeof AuthRoute
   ContatoRoute: typeof ContatoRoute
   CursoacessibilidadeRoute: typeof CursoacessibilidadeRoute
   CursogcRoute: typeof CursogcRoute
-  DesignSystemRoute: typeof DesignSystemRoute
   ManifestoRoute: typeof ManifestoRoute
   Modulo1gcRoute: typeof Modulo1gcRoute
   Modulo2gcRoute: typeof Modulo2gcRoute
@@ -452,6 +532,7 @@ export interface RootRouteChildren {
   Modulo5gcRoute: typeof Modulo5gcRoute
   PoliticaRoute: typeof PoliticaRoute
   ProjetosRoute: typeof ProjetosRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ServicosRoute: typeof ServicosRoute
   SobreRoute: typeof SobreRoute
   Unidade1cursoRoute: typeof Unidade1cursoRoute
@@ -560,11 +641,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TreinamentosPageRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/agendamento-confirmado': {
       id: '/agendamento-confirmado'
       path: '/agendamento-confirmado'
       fullPath: '/agendamento-confirmado'
       preLoaderRoute: typeof AgendamentoConfirmadoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/contato': {
@@ -586,13 +681,6 @@ declare module '@tanstack/react-router' {
       path: '/cursogc'
       fullPath: '/cursogc'
       preLoaderRoute: typeof CursogcRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/design-system': {
-      id: '/design-system'
-      path: '/design-system'
-      fullPath: '/design-system'
-      preLoaderRoute: typeof DesignSystemRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/manifesto': {
@@ -651,6 +739,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjetosRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/servicos': {
       id: '/servicos'
       path: '/servicos'
@@ -679,6 +774,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof Unidade2cursoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin': {
+      id: '/_authenticated/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AuthenticatedAdminRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/perfil': {
+      id: '/_authenticated/perfil'
+      path: '/perfil'
+      fullPath: '/perfil'
+      preLoaderRoute: typeof AuthenticatedPerfilRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/academy/': {
       id: '/academy/'
       path: '/academy'
@@ -693,11 +802,62 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AcademyArtigowebagenticaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/admin/': {
+      id: '/_authenticated/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/design-system': {
+      id: '/_authenticated/admin/design-system'
+      path: '/design-system'
+      fullPath: '/admin/design-system'
+      preLoaderRoute: typeof AuthenticatedAdminDesignSystemRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/identidade-visual': {
+      id: '/_authenticated/admin/identidade-visual'
+      path: '/identidade-visual'
+      fullPath: '/admin/identidade-visual'
+      preLoaderRoute: typeof AuthenticatedAdminIdentidadeVisualRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
   }
 }
 
+interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminDesignSystemRoute: typeof AuthenticatedAdminDesignSystemRoute
+  AuthenticatedAdminIdentidadeVisualRoute: typeof AuthenticatedAdminIdentidadeVisualRoute
+  AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
+}
+
+const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminDesignSystemRoute: AuthenticatedAdminDesignSystemRoute,
+  AuthenticatedAdminIdentidadeVisualRoute:
+    AuthenticatedAdminIdentidadeVisualRoute,
+  AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
+}
+
+const AuthenticatedAdminRouteWithChildren =
+  AuthenticatedAdminRoute._addFileChildren(AuthenticatedAdminRouteChildren)
+
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
+  AuthenticatedPerfilRoute: typeof AuthenticatedPerfilRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
+  AuthenticatedPerfilRoute: AuthenticatedPerfilRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   SplatRoute: SplatRoute,
   AgendamentoRoute: AgendamentoRoute,
   BrandingPageRoute: BrandingPageRoute,
@@ -712,10 +872,10 @@ const rootRouteChildren: RootRouteChildren = {
   InscricaoGCRoute: InscricaoGCRoute,
   TreinamentosPageRoute: TreinamentosPageRoute,
   AgendamentoConfirmadoRoute: AgendamentoConfirmadoRoute,
+  AuthRoute: AuthRoute,
   ContatoRoute: ContatoRoute,
   CursoacessibilidadeRoute: CursoacessibilidadeRoute,
   CursogcRoute: CursogcRoute,
-  DesignSystemRoute: DesignSystemRoute,
   ManifestoRoute: ManifestoRoute,
   Modulo1gcRoute: Modulo1gcRoute,
   Modulo2gcRoute: Modulo2gcRoute,
@@ -724,6 +884,7 @@ const rootRouteChildren: RootRouteChildren = {
   Modulo5gcRoute: Modulo5gcRoute,
   PoliticaRoute: PoliticaRoute,
   ProjetosRoute: ProjetosRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ServicosRoute: ServicosRoute,
   SobreRoute: SobreRoute,
   Unidade1cursoRoute: Unidade1cursoRoute,

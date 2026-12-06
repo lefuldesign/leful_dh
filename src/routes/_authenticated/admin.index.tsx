@@ -1,0 +1,82 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+
+import { useAuth } from "@/lib/auth-context";
+
+export const Route = createFileRoute("/_authenticated/admin/")({
+  head: () => ({
+    meta: [
+      { title: "Administração | LeFul" },
+      { name: "description", content: "Painel restrito dos manuais e recursos de marca da LeFul Design House." },
+      { property: "og:title", content: "Administração | LeFul" },
+      { property: "og:description", content: "Painel restrito dos manuais e recursos de marca da LeFul Design House." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
+      { name: "robots", content: "noindex, nofollow" },
+    ],
+  }),
+  component: AdminDashboard,
+});
+
+function AdminDashboard() {
+  const { user } = useAuth();
+
+  return (
+    <main>
+      <section className="lf-admin-hero lf-grid-dark" aria-labelledby="admin-title">
+        <div className="container-fluid px-lg-5">
+          <span className="lf-badge mb-3">Centro da marca</span>
+          <h1 id="admin-title" className="display-6 fw-bold mt-3">Área administrativa</h1>
+          <p className="lead col-lg-8">Consulte os padrões que mantêm a identidade LeFul consistente, acessível e reconhecível em cada projeto.</p>
+          <p className="small mb-0">Acesso: {user?.email}</p>
+        </div>
+      </section>
+
+      <section className="container-fluid px-lg-5 py-5" aria-labelledby="resources-title">
+        <div className="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+          <div>
+            <p className="text-primary text-uppercase small fw-bold mb-1">Documentação interna</p>
+            <h2 id="resources-title" className="h3 fw-bold mb-0">O que você quer consultar?</h2>
+          </div>
+          <Link to="/perfil" className="btn btn-outline-primary">Editar meu perfil</Link>
+        </div>
+
+        <div className="row g-4">
+          <div className="col-lg-6">
+            <article className="card h-100 shadow-sm lf-admin-card lf-corner">
+              <div className="card-body p-4 p-xl-5 d-flex flex-column">
+                <span className="lf-badge lf-badge-blue align-self-start mb-4">Componentes</span>
+                <h3 className="h4 card-title fw-bold">Design System</h3>
+                <p className="card-text">Cores, tipografia, botões, cards, formulários, alertas, grafismos e critérios de acessibilidade com exemplos prontos para copiar.</p>
+                <ul className="small text-muted mb-4">
+                  <li>Demonstrações visuais e código reutilizável</li>
+                  <li>Contraste e foco de teclado documentados</li>
+                  <li>Texturas e elementos gráficos da marca</li>
+                </ul>
+                <Link to="/admin/design-system" className="btn btn-primary btn-lg mt-auto align-self-start">Abrir Design System</Link>
+              </div>
+            </article>
+          </div>
+          <div className="col-lg-6">
+            <article className="card h-100 shadow-sm lf-admin-card lf-admin-card-orange">
+              <div className="card-body p-4 p-xl-5 d-flex flex-column">
+                <span className="lf-badge align-self-start mb-4">Marca</span>
+                <h3 className="h4 card-title fw-bold">Identidade Visual</h3>
+                <p className="card-text">Manual de aplicação da marca: uso do logotipo, paleta, tipografia, personalidade, grafismos, exemplos e cuidados.</p>
+                <ul className="small text-muted mb-4">
+                  <li>Regras de proteção e tamanho do logotipo</li>
+                  <li>Aplicações corretas e usos que devem ser evitados</li>
+                  <li>Arquivo oficial da marca para download</li>
+                </ul>
+                <Link to="/admin/identidade-visual" className="btn btn-dark btn-lg mt-auto align-self-start">Abrir manual da marca</Link>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <div className="alert alert-primary mt-5 mb-0 d-flex align-items-start gap-3" role="note">
+          <strong>Dica:</strong> comece pela Identidade Visual para entender a marca; use o Design System para aplicá-la em interfaces digitais.
+        </div>
+      </section>
+    </main>
+  );
+}
