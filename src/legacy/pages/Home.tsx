@@ -2,6 +2,51 @@ import { Link } from '@/lib/legacy-router';
 import type { MouseEvent } from 'react';
 import '../Styles/global.css';
 
+function HeroCard() {
+  return (
+    <svg viewBox="0 0 880 470" className="w-100 h-auto" role="img" aria-labelledby="hero-card-title">
+      <title id="hero-card-title">Nós criamos soluções em design, tecnologia e educação</title>
+      <defs>
+        <radialGradient id="hero-card-shadow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#000" stopOpacity="0.45" />
+          <stop offset="100%" stopColor="#000" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <line x1="0" y1="2" x2="880" y2="2" stroke="#E0592A" strokeWidth="2" />
+      <ellipse cx="440" cy="440" rx="420" ry="16" fill="url(#hero-card-shadow)" />
+      <rect x="0" y="12" width="880" height="420" fill="#DE5522" />
+      <g fill="none" stroke="#fff" strokeWidth="1.5" opacity="0.9">
+        <polygon points="680,42 680,402 368,222" />
+        <circle cx="704" cy="340" r="66" />
+      </g>
+      <g fill="#fff" fontFamily="Oswald, 'Arial Narrow', sans-serif" fontSize="28" letterSpacing="2">
+        <text x="440" y="196"><tspan fontWeight="300">NÓS </tspan><tspan fontWeight="700">CRIAMOS</tspan></text>
+        <text x="440" y="232" fontWeight="300">SOLUÇÕES EM</text>
+        <text x="440" y="268" fontWeight="700">DESIGN, TECNOLOGIA</text>
+        <text x="440" y="304"><tspan fontWeight="300">E </tspan><tspan fontWeight="700">EDUCAÇÃO</tspan></text>
+      </g>
+    </svg>
+  );
+}
+
+function ShapesArt() {
+  return (
+    <svg viewBox="0 0 456 300" className="w-100 h-auto" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="shapes-shadow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="#000" stopOpacity="0.35" />
+          <stop offset="100%" stopColor="#000" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <ellipse cx="185" cy="266" rx="170" ry="6" fill="url(#shapes-shadow)" />
+      <ellipse cx="372" cy="158" rx="70" ry="5" fill="url(#shapes-shadow)" />
+      <polygon points="186,0 346,262 26,262" fill="#D8D8D8" />
+      <polygon points="309,160 434,160 371,262" fill="#29A6EC" />
+      <circle cx="371" cy="112" r="16" fill="#29A6EC" />
+    </svg>
+  );
+}
+
 function Home() {
   return (
     <main>
@@ -15,33 +60,18 @@ function Home() {
         >
           <div className="container container-fluid">
             <div className="row">
-              {/* Imagem Desktop (esquerda) */}
-              <div className="col-12 col-md-7 col-lg-8 mt-md-5 d-none d-md-block">
-                <img
-                  src='https://uycxgjzhawzvblaqlpdc.supabase.co/storage/v1/object/public/img/banner_home.png'
-                  className="img-fluid"
-                  alt="LeFul Design House - Consultoria Especializada em Acessibilidade Digital e UX"
-                  loading="lazy"
-                />
+              {/* Card da marca recriado em SVG (escala vetorial) */}
+              <div className="col-12 col-md-7 col-lg-8 mt-md-5 d-flex align-items-center">
+                <HeroCard />
               </div>
-              
-              {/* Imagem Mobile (full width) */}
-              <div className="col-12 d-md-none">
-                <img
-                  src='https://uycxgjzhawzvblaqlpdc.supabase.co/storage/v1/object/public/img/banner_home_mob.png'
-                  className="img-fluid"
-                  alt="LeFul Design House - Consultoria Especializada em Acessibilidade Digital e UX"
-                  loading="lazy"
-                />
-              </div>
-              
+
               {/* Texto (direita) */}
               <div className="col-12 col-md-5 col-lg-4 mt-md-5 ps-lg-5">
                 <br /><br />
                 <h1 id="inicio-heading" className="text-start mt-4" style={{ fontSize: '1.75rem' }}>
                   A <span style={{ color: '#EB5F2C' }}>LeFul Design House</span>
                   <br />
-                  projeta <span style={{ color: '#EB5F2C' }}>acessibilidade digital para experiência inclusiva.</span>
+                  é uma casa de projetos em <span style={{ color: '#EB5F2C' }}>design, tecnologia e educação.</span>
                 </h1>
                 
                 <div 
@@ -57,16 +87,16 @@ function Home() {
                 ></div>
                 
                 <p className="text-start text-grey mt-3" style={{ fontSize: '1.05rem', lineHeight: '1.5' }}>
-                  Unimos <strong className="fw-bold">pesquisa aplicada (UFSC)</strong>, 
-                  conhecimento técnico da <strong className="fw-bold">ABNT NBR 17225</strong> e 
-                  <strong className="fw-bold"> engenharia prescritiva</strong> para proteger produtos digitais 
-                  contra riscos legais e transformá-los em experiências inclusivas.
+                  Criamos <strong className="fw-bold">produtos digitais, identidades e experiências</strong>, 
+                  desenvolvemos <strong className="fw-bold">tecnologia com propósito</strong> e 
+                  transformamos <strong className="fw-bold">pesquisa em educação</strong> — com a acessibilidade 
+                  e a inclusão presentes em cada projeto.
                 </p>
                 
                 <br />
                 
-                <div className="row">
-                  <div className="col mt-3 text-md-start text-center">
+                <div className="mt-3 text-center text-md-start">
+                  <div className="d-inline-flex flex-column align-items-center">
                     <Link 
                       to="/manifesto" 
                       className="shadow" 
@@ -80,22 +110,18 @@ function Home() {
                         display: 'inline-block',
                         fontWeight: '600'
                       }}
-                      aria-label="Leia nosso manifesto de design e engenharia da mediação"
+                      aria-label="Leia o manifesto da LeFul: design, tecnologia e educação"
                     >
                       Manifesto Metodológico
                     </Link>
-                  </div>
-                  
-                  <div className="row">
-                    <div className="col pe-md-5 pt-4 text-center">
-                      <img
-                        src='https://uycxgjzhawzvblaqlpdc.supabase.co/storage/v1/object/public/img/vector_home.png'
-                        alt="Seta indicativa para scroll"
-                        width="34"
-                        height="49"
-                        aria-hidden="true"
-                      />
-                    </div>
+                    <img
+                      className="mt-4"
+                      src='https://uycxgjzhawzvblaqlpdc.supabase.co/storage/v1/object/public/img/vector_home.png'
+                      alt=""
+                      width="34"
+                      height="49"
+                      aria-hidden="true"
+                    />
                   </div>
                 </div>
               </div>
@@ -114,17 +140,12 @@ function Home() {
             <div className="text-white">
               <div className="row">
                 <div className="col-12 col-md-4 mb-5 me-md-4">
-                  <img
-                    src='https://uycxgjzhawzvblaqlpdc.supabase.co/storage/v1/object/public/img/secao2.png'
-                    className="img-fluid"
-                    alt="Estrutura e foco em conformidade e validação"
-                    loading="lazy"
-                  />
+                  <ShapesArt />
                 </div>
                 
                 <div className="col-12 col-md-7 col-lg-6">
                   <h2 id="fundamental-heading" className="text-start" style={{ fontSize: '1.75rem' }}>
-                    CONFORMIDADE LEGAL & EXPERIÊNCIA DE USO
+                    DESIGN & TECNOLOGIA SOB MEDIDA
                   </h2>
                   
                   <div 
@@ -140,13 +161,12 @@ function Home() {
                   ></div>
                   
                   <p className="text-start text-grey mt-3" style={{ fontSize: '1.05rem', lineHeight: '1.6' }}>
-                    Com a vigência obrigatória da <strong className="fw-bold">ABNT NBR 17225:2025</strong> e a aplicação 
-                    do <strong className="fw-bold">Artigo 63 da Lei Brasileira de Inclusão (LBI)</strong>, interfaces inacessíveis 
-                    representam passivos jurídicos e perdas imediatas no funil de conversão.
+                    Do conceito ao código, projetamos <strong className="fw-bold">interfaces, sites, plataformas e design systems</strong>{' '}
+                    que unem estética, usabilidade e engenharia front-end de qualidade.
                   </p>
                   <p className="text-start text-grey" style={{ fontSize: '1.05rem', lineHeight: '1.6' }}>
-                    Nossa atuação conta com <strong className="fw-bold">auditorias periciais</strong>, 
-                    laudos com fundamentação técnica e entrega de correções em código HTML5 e WAI-ARIA para times de engenharia.
+                    Cada entrega nasce acessível e em conformidade com a <strong className="fw-bold">ABNT NBR 17225</strong> e as{' '}
+                    <strong className="fw-bold">WCAG 2.2</strong> — porque um bom projeto funciona para todas as pessoas.
                   </p>
                   
                   <div className="col mt-4 text-center text-md-start">
@@ -163,9 +183,9 @@ function Home() {
                         display: 'inline-block',
                         fontWeight: '600'
                       }}
-                      aria-label="Conheça nossas soluções em auditoria e produtos proprietários"
+                      aria-label="Conheça os projetos da LeFul"
                     >
-                      Auditoria NBR 17225 & Soluções
+                      Conheça Nossos Projetos
                     </Link>
                   </div>
                 </div>
@@ -180,20 +200,15 @@ function Home() {
           style={{ padding: '8rem 0' }}
           aria-labelledby="clareza-heading"
         >
-          <div className="offset-md-1 container container-fluid">
-            <div className="row align-items-center">
+          <div className="container container-fluid">
+            <div className="row align-items-center justify-content-center">
               <div className="col-12 col-md-4 mx-md-4 d-md-none">
-                <img
-                  src='https://uycxgjzhawzvblaqlpdc.supabase.co/storage/v1/object/public/img/secao2.png'
-                  className="img-fluid"
-                  alt="Alvo simbolizando foco e precisão"
-                  loading="lazy"
-                />
+                <ShapesArt />
               </div>
               
               <div className="col-12 col-md-6 col-lg-5">
                 <h2 id="clareza-heading" className="text-start text-md-start" style={{ fontSize: '1.75rem' }}>
-                  RIGOR METODOLÓGICO & INOVAÇÃO
+                  EDUCAÇÃO, PESQUISA & INOVAÇÃO
                 </h2>
                 
                 <div 
@@ -209,12 +224,12 @@ function Home() {
                 ></div>
                 
                 <p className="text-start text-md-start text-grey mt-3" style={{ fontSize: '1.05rem', lineHeight: '1.6' }}>
-                  Desenvolvemos e aplicamos frameworks próprios validados por <strong className="fw-bold">Design Science Research (PPGEGC/UFSC)</strong> e 
+                  Transformamos pesquisa em conhecimento aplicado: frameworks próprios validados por <strong className="fw-bold">Design Science Research (PPGEGC/UFSC)</strong> e 
                   registrados no INPI, como o método <strong className="fw-bold">CADUX</strong> e o simulador interativo <strong className="fw-bold">Jornada da Acessibilidade</strong>.
                 </p>
                 <p className="text-start text-md-start text-grey" style={{ fontSize: '1.05rem', lineHeight: '1.6' }}>
-                  Realizamos pesquisas sobre <strong className="fw-bold">Web Agêntica e Inteligência Artificial</strong>, integrando a acessibilidade 
-                  como critério de inteligência e usabilidade em sistemas complexos, AVEAs e plataformas B2B.
+                  Pela <strong className="fw-bold">LeFul Academy</strong>, oferecemos cursos, workshops e materiais educacionais, e pesquisamos{' '}
+                  <strong className="fw-bold">Web Agêntica e Inteligência Artificial</strong> para ambientes de aprendizagem e plataformas digitais.
                 </p>
                 
                 <div className="col mt-4 text-center text-md-start">
@@ -231,9 +246,9 @@ function Home() {
                       display: 'inline-block',
                       fontWeight: '600'
                     }}
-                    aria-label="Conheça nossas metodologias e pesquisa aplicada"
+                    aria-label="Conheça a LeFul Academy, metodologias e pesquisas"
                   >
-                    Metodologia CADUX & Pesquisas
+                    LeFul Academy & Pesquisas
                   </Link>
                 </div>
               </div>
@@ -272,12 +287,12 @@ function Home() {
                 ></div>
                 
                 <h3 id="inclusao-heading" className="fs-2 mb-3 fw-bold">
-                  Acessibilidade é mais que conformidade técnica: é a medida de inteligência da sua interface.
+                  Design, tecnologia e educação: três frentes, um mesmo compromisso com a inclusão.
                 </h3>
                 
                 <p className="fs-5 text-grey">
-                  Consultoria técnica liderada por quem integrou o <strong>Comitê ABNT/CB-040</strong>, 
-                  estruturando produtos em conformidade com as <strong>WCAG 2.2</strong> e a <strong>ABNT NBR 17225:2025</strong>.
+                  Uma casa de projetos liderada por quem integrou o <strong>Comitê ABNT/CB-040</strong> e une 
+                  prática de mercado à pesquisa acadêmica (<strong>PPGEGC/UFSC</strong>).
                 </p>
                 <div 
                   role="separator" 
@@ -343,7 +358,7 @@ function Home() {
                 marginBottom: '1.5rem',
                 color: '#1a1a1a'
               }}>
-                Engenharia da Mediação: <span style={{ color: '#B93A10' }}>da conformidade à experiência</span>.
+                Uma casa de projetos: <span style={{ color: '#B93A10' }}>do conceito à experiência</span>.
               </h2>
               
               <div 
@@ -363,8 +378,8 @@ function Home() {
                 marginBottom: '1.5rem',
                 color: '#333'
               }}>
-                Somos uma <strong style={{ fontWeight: 'bold' }}>consultoria especializada em Design Inclusivo, Acessibilidade Digital e UX</strong>. 
-                Atuamos na capacitação de equipes e adequação técnica de produtos em quatro frentes principais:
+                Somos uma <strong style={{ fontWeight: 'bold' }}>casa de projetos que integra Design, Tecnologia e Educação</strong>. 
+                Atuamos em quatro frentes principais:
               </p>
               
               <ul style={{
@@ -373,16 +388,16 @@ function Home() {
                 listStyleType: 'none'
               }} aria-label="Nossos serviços especializados">
                 <li style={{ marginBottom: '0.8rem', fontSize: '1.05rem', color: '#1a1a1a' }}>
-                  • <strong>Auditoria Express & Laudos Técnicos:</strong> Varredura pericial de conformidade ABNT NBR 17225 e Art. 63 LBI com matriz de severidade em código.
+                  • <strong>Design de Produtos & Identidade:</strong> UX, interfaces, identidade visual e design systems inclusivos.
                 </li>
                 <li style={{ marginBottom: '0.8rem', fontSize: '1.05rem', color: '#1a1a1a' }}>
-                  • <strong>Workshops Corporativos CADUX:</strong> Capacitação prática in-company para times de Produto, Design e Engenharia.
+                  • <strong>Tecnologia & Desenvolvimento:</strong> Sites, plataformas e soluções com IA, construídos com código acessível.
                 </li>
                 <li style={{ marginBottom: '0.8rem', fontSize: '1.05rem', color: '#1a1a1a' }}>
-                  • <strong>Design Systems Inclusivos:</strong> Arquitetura e padronização de bibliotecas de componentes semânticos, acessíveis e escaláveis.
+                  • <strong>Educação & Capacitação:</strong> Cursos, workshops CADUX e recursos educacionais digitais.
                 </li>
                 <li style={{ marginBottom: '0.8rem', fontSize: '1.05rem', color: '#1a1a1a' }}>
-                  • <strong>Recursos Educacionais Digitais (RDA):</strong> Modelagem e validação de ambientes virtuais e plataformas de ensino acessíveis.
+                  • <strong>Acessibilidade & Conformidade:</strong> Auditorias e laudos ABNT NBR 17225 e LBI para produtos existentes.
                 </li>
               </ul>
               
@@ -438,12 +453,12 @@ function Home() {
             <div className="mx-auto text-center" style={{ maxWidth: '850px' }}>
               <div className="mb-6" data-aos="fade-up">
                 <h3 id="cta-heading" className="fs-1 fw-bold mb-4">
-                  Elimine riscos legais e impulsione a <span className="text-primary">experiência do seu produto</span>.
+                  Vamos tirar o seu <span className="text-primary">próximo projeto</span> do papel?
                 </h3>
                 
                 <p className="fs-5 text-muted mb-5">
-                  Agende uma conversa técnica com nossos especialistas e descubra como adequar suas interfaces 
-                  às normas vigentes com agilidade e alto impacto de negócio.
+                  Conte sua ideia: projetamos, desenvolvemos e capacitamos equipes para criar 
+                  experiências digitais inclusivas e de alto impacto.
                 </p>
               </div>
 
@@ -457,7 +472,7 @@ function Home() {
                 <Link 
                   to="/contato" 
                   className="btn btn-primary fs-6 px-4 py-3 shadow-lg-hover fw-bold"
-                  aria-label="Fale conosco sobre auditoria ou consultoria técnica"
+                  aria-label="Fale com a LeFul sobre o seu projeto"
                   style={{
                     transition: 'all 0.3s ease',
                     transform: 'translateY(0)'
@@ -465,7 +480,7 @@ function Home() {
                   onMouseOver={(e: MouseEvent<HTMLAnchorElement>) => e.currentTarget.style.transform = 'translateY(-3px)'}
                   onMouseOut={(e: MouseEvent<HTMLAnchorElement>) => e.currentTarget.style.transform = 'translateY(0)'}
                 >
-                  <i className="bi bi-chat-left-text me-2"></i> Solicitar Diagnóstico de Conformidade
+                  <i className="bi bi-chat-left-text me-2"></i> Iniciar um Projeto
                 </Link>
                 
                 <a 
