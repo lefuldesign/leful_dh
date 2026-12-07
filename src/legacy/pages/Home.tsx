@@ -1,4 +1,5 @@
 import { Link } from '@/lib/legacy-router';
+import type { MouseEvent } from 'react';
 import '../Styles/global.css';
 
 function Home() {
@@ -461,8 +462,8 @@ function Home() {
                     transition: 'all 0.3s ease',
                     transform: 'translateY(0)'
                   }}
-                  onMouseOver={(e) => e.currentTarget.style.transform = 'translateY(-3px)'}
-                  onMouseOut={(e) => e.currentTarget.style.transform = 'translateY(0)'}
+                  onMouseOver={(e: MouseEvent<HTMLAnchorElement>) => e.currentTarget.style.transform = 'translateY(-3px)'}
+                  onMouseOut={(e: MouseEvent<HTMLAnchorElement>) => e.currentTarget.style.transform = 'translateY(0)'}
                 >
                   <i className="bi bi-chat-left-text me-2"></i> Solicitar Diagnóstico de Conformidade
                 </Link>

@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import Page from "@/legacy/pages/Home.jsx";
+import Page from "@/legacy/pages/Home";
 
 export const Route = createFileRoute("/")({
   head: () => ({
