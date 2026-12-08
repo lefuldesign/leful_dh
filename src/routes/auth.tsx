@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 
 import { supabase } from "@/integrations/supabase/client";
+import identityAsset from "@/assets/leful-official-identity.png.asset.json";
 import { getSafeRedirect } from "@/lib/auth";
 
 type AuthSearch = { redirect?: string };
@@ -77,18 +78,18 @@ function AuthPage() {
     <main className="lf-auth-page lf-grid">
       <div className="container py-5">
         <div className="row justify-content-center">
-          <div className="col-md-8 col-lg-6 col-xl-5">
+          <div className="col-md-9 col-lg-8 col-xl-7">
             <section className="card border-0 shadow-lg lf-auth-card" aria-labelledby="auth-title">
-              <div className="card-body p-4 p-md-5">
-                <img
-                  src="https://uycxgjzhawzvblaqlpdc.supabase.co/storage/v1/object/public/img/Marca_LeFul0.png"
-                  alt=""
-                  width="64"
-                  height="64"
-                  className="mb-4"
-                />
-                <span className="lf-badge lf-badge-blue mb-3">Área restrita</span>
-                <h1 id="auth-title" className="h2 fw-bold mt-3">{recovery ? "Recuperar senha" : "Acesso administrativo"}</h1>
+              <aside className="lf-auth-brand" aria-label="LeFul Design House">
+                <img src={identityAsset.url} alt="LeFul" width="1227" height="1227" fetchPriority="high" />
+                <p className="lf-auth-brand-name">Design House</p>
+                <p className="lf-auth-brand-pillars">Design · Tecnologia · Educação</p>
+                <div className="lf-divider" aria-hidden="true" />
+                <p className="lf-auth-brand-note">Identidade, métodos e ferramentas<br />da nossa casa de projetos.</p>
+              </aside>
+              <div className="card-body p-4 p-md-5 lf-auth-form">
+                <span className="lf-auth-eyebrow">Área restrita</span>
+                <h1 id="auth-title" className="h2 fw-bold mt-3 lf-auth-heading">{recovery ? "Recuperar senha" : "Acesso administrativo"}</h1>
                 <p className="text-muted mb-4">
                   {recovery
                     ? "Informe seu e-mail para receber um link seguro de recuperação."

@@ -40,3 +40,6 @@ use the editor.
 - Lovable Cloud owns email/password auth and private profiles; protected pages live under src/routes/_authenticated and profile reads/writes use requireSupabaseAuth server functions; why: route guards alone do not protect data.
 - Brand graphics (textures, dividers, shapes, badges) are .lf-* classes in a11y-overrides.css; why: plain CSS reusable with Bootstrap in other projects.
 - a11y-overrides.css resets visibility on .navbar-collapse; why: Tailwind v4's .collapse utility (visibility: collapse) hid Bootstrap's navbar links.
+
+- Scope page-family Bootstrap visual extensions in BrandPages.css via pageAppearance on the root content wrapper; why: personalise legacy pages without altering their business logic or leaking generic selectors.
+- Keep supplied brand media as descriptive CDN asset pointers in src/assets; use the official identity pointer for the Home brand showcase and derive the favicon from it; why: preserve reusable originals without large repo binaries.

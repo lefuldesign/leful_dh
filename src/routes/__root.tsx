@@ -4,6 +4,7 @@ import {
   Link,
   createRootRouteWithContext,
   useRouter,
+  useRouterState,
   HeadContent,
   Scripts,
   type ErrorComponentProps,
@@ -14,6 +15,8 @@ import appCss from "../styles.css?url";
 import bootstrapCss from "bootstrap/dist/css/bootstrap.min.css?url";
 import globalCss from "../legacy/Styles/global.css?url";
 import a11yCss from "../legacy/Styles/a11y-overrides.css?url";
+import brandPagesCss from "../legacy/Styles/BrandPages.css?url";
+import { pageAppearance } from "../lib/page-appearance";
 import adminCss from "../legacy/Styles/Admin.css?url";
 import Navbar from "../legacy/components/Navbar.jsx";
 import { AuthProvider } from "../lib/auth-context";
@@ -98,12 +101,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans&family=Roboto:wght@700&family=Source+Sans+Pro&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;700&family=Montserrat:wght@700&family=Open+Sans&family=Roboto:wght@700&family=Source+Sans+Pro&display=swap" },
       { rel: "stylesheet", href: bootstrapCss },
       { rel: "stylesheet", href: globalCss },
       { rel: "stylesheet", href: a11yCss },
       { rel: "stylesheet", href: adminCss },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "stylesheet", href: brandPagesCss },
+      { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
   }),
   shellComponent: RootShell,
@@ -128,6 +132,7 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const pathname = useRouterState({ select: (state) => state.location.pathname });
 
   useEffect(() => {
     // Bootstrap's JS (navbar collapse, dropdowns) touches the DOM, so load it in the browser only.
@@ -141,7 +146,7 @@ function RootComponent() {
         <div style={{ overflowX: "hidden" }}>
           <a href="#conteudo" className="skip-link">Pular para o conteúdo principal</a>
           <Navbar />
-          <div id="conteudo" tabIndex={-1}>
+          <div id="conteudo" className={pageAppearance(pathname)} tabIndex={-1}>
             <Outlet />
           </div>
           <Footer />

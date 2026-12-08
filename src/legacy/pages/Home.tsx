@@ -1,31 +1,32 @@
 import { Link } from '@/lib/legacy-router';
 import type { MouseEvent } from 'react';
 import '../Styles/global.css';
+import identityAsset from '@/assets/leful-official-identity.png.asset.json';
 
 function HeroCard() {
   return (
-    <svg viewBox="0 0 880 470" className="w-100 h-auto" role="img" aria-labelledby="hero-card-title">
-      <title id="hero-card-title">Nós criamos soluções em design, tecnologia e educação</title>
-      <defs>
-        <radialGradient id="hero-card-shadow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stopColor="#000" stopOpacity="0.45" />
-          <stop offset="100%" stopColor="#000" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <line x1="0" y1="2" x2="880" y2="2" stroke="#E0592A" strokeWidth="2" />
-      <ellipse cx="440" cy="440" rx="420" ry="16" fill="url(#hero-card-shadow)" />
-      <rect x="0" y="12" width="880" height="420" fill="#DE5522" />
-      <g fill="none" stroke="#fff" strokeWidth="1.5" opacity="0.9">
-        <polygon points="680,42 680,402 368,222" />
-        <circle cx="704" cy="340" r="66" />
-      </g>
-      <g fill="#fff" fontFamily="Oswald, 'Arial Narrow', sans-serif" fontSize="28" letterSpacing="2">
-        <text x="440" y="196"><tspan fontWeight="300">NÓS </tspan><tspan fontWeight="700">CRIAMOS</tspan></text>
-        <text x="440" y="232" fontWeight="300">SOLUÇÕES EM</text>
-        <text x="440" y="268" fontWeight="700">DESIGN, TECNOLOGIA</text>
-        <text x="440" y="304"><tspan fontWeight="300">E </tspan><tspan fontWeight="700">EDUCAÇÃO</tspan></text>
-      </g>
-    </svg>
+    <div className="lf-home-brand-card" role="img" aria-label="Nós criamos soluções design">
+      <svg viewBox="0 0 880 470" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="hero-card-shadow">
+            <stop offset="0%" stopColor="var(--lf-ink)" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="var(--lf-ink)" stopOpacity="0" />
+          </radialGradient>
+        </defs>
+        <line x1="0" y1="2" x2="880" y2="2" stroke="var(--brand-orange)" strokeWidth="2" />
+        <ellipse cx="440" cy="440" rx="420" ry="16" fill="url(#hero-card-shadow)" />
+        <rect x="0" y="12" width="880" height="420" fill="var(--lf-card-orange)" />
+        <g fill="none" stroke="var(--lf-paper)" strokeWidth="1.5" opacity="0.9">
+          <polygon points="680,42 680,402 368,222" />
+          <circle cx="704" cy="340" r="66" />
+        </g>
+      </svg>
+      <div className="lf-home-brand-words" aria-hidden="true">
+        <span>NÓS <strong>CRIAMOS</strong></span>
+        <span>SOLUÇÕES</span>
+        <strong>DESIGN</strong>
+      </div>
+    </div>
   );
 }
 
@@ -59,19 +60,17 @@ function Home() {
           aria-labelledby="inicio-heading"
         >
           <div className="container container-fluid">
-            <div className="row">
+            <div className="row align-items-center lf-home-intro">
               {/* Card da marca recriado em SVG (escala vetorial) */}
-              <div className="col-12 col-md-7 col-lg-8 mt-md-5 d-flex align-items-center">
+              <div className="col-12 col-md-7 col-lg-8 d-flex align-items-center">
                 <HeroCard />
               </div>
 
               {/* Texto (direita) */}
-              <div className="col-12 col-md-5 col-lg-4 mt-md-5 ps-lg-5">
-                <br /><br />
-                <h1 id="inicio-heading" className="text-start mt-4" style={{ fontSize: '1.75rem' }}>
+              <div className="col-12 col-md-5 col-lg-4 lf-home-intro-copy">
+                <h1 id="inicio-heading" className="text-start lf-home-intro-title">
                   A <span style={{ color: '#EB5F2C' }}>LeFul Design House</span>
-                  <br />
-                  é uma casa de projetos em <span style={{ color: '#EB5F2C' }}>design, tecnologia e educação.</span>
+                   é uma casa de projetos em <span style={{ color: '#EB5F2C' }}>design, tecnologia e educação.</span>
                 </h1>
                 
                 <div 
@@ -86,14 +85,13 @@ function Home() {
                   }}
                 ></div>
                 
-                <p className="text-start text-grey mt-3" style={{ fontSize: '1.05rem', lineHeight: '1.5' }}>
+                <p className="text-grey mt-3 lf-home-intro-description">
                   Criamos <strong className="fw-bold">produtos digitais, identidades e experiências</strong>, 
                   desenvolvemos <strong className="fw-bold">tecnologia com propósito</strong> e 
                   transformamos <strong className="fw-bold">pesquisa em educação</strong> — com a acessibilidade 
                   e a inclusão presentes em cada projeto.
                 </p>
                 
-                <br />
                 
                 <div className="mt-3 text-center text-md-start">
                   <div className="d-inline-flex flex-column align-items-center">
@@ -333,7 +331,9 @@ function Home() {
               minWidth: '250px'
             }}>
               <img
-                src='https://uycxgjzhawzvblaqlpdc.supabase.co/storage/v1/object/public/img/android-chrome-512x512.png'
+                src={identityAsset.url}
+                width="1227"
+                height="1227"
                 alt="Identidade Visual da LeFul Design House"
                 style={{
                   width: '100%',
@@ -492,17 +492,7 @@ function Home() {
                 </a>
               </div>
 
-              {/* Selos / Ecossistema Institucional */}
-              <div className="mt-8 text-center" style={{ padding: '2rem 0' }}>
-                <p className="small text-muted mb-3 letter-spacing-1">ECOSSISTEMA DE PESQUISA, DESENVOLVIMENTO E PARCERIAS</p>
-                <div className="d-flex justify-content-center align-items-center gap-4 opacity-75 flex-wrap">
-                  <span className="badge bg-light text-dark px-3 py-2 border">PPGEGC / UFSC</span>
-                  <span className="badge bg-light text-dark px-3 py-2 border">LaMiD</span>
-                  <span className="badge bg-light text-dark px-3 py-2 border">ABNT CB-040</span>
-                  <span className="badge bg-light text-dark px-3 py-2 border">SINOVA</span>
-                  <span className="badge bg-light text-dark px-3 py-2 border">Projeto CADUX</span>
-                </div>
-              </div>
+
             </div>
           </div>
         </section>

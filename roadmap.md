@@ -1,9 +1,6 @@
-# Tarefas
+# Tarefas atuais
 
-- [x] Ativar login por e-mail e senha, sem inscrição pública.
-- [x] Criar perfis com nome e foto, protegidos para acesso somente pelo próprio usuário.
-- [x] Criar login, recuperação de senha e rotas protegidas.
-- [x] Criar painel administrativo com Design System e Manual de Identidade Visual.
-- [x] Criar página de perfil e atualizar navegação conforme a sessão.
-- [x] Testar acesso, login, perfil e páginas administrativas.
-- [x] Converter a página Início para TypeScript, preservando visual e comportamento.
+- [ ] Conferir topo da Home no computador e celular, texto e retirada das parcerias.
+- [ ] Conferir login e aplicação visual por família em todas as páginas.
+- [x] Preservar as oito imagens enviadas e aplicar identidade oficial na Home.
+- [ ] Cadastro de suporte@leful.com.br: aguarda criação segura pelo proprietário em Mais → Usuários → Adicionar usuário. Não guardar senha do chat.

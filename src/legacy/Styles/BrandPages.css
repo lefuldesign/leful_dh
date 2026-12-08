@@ -1,0 +1,67 @@
+/* LeFul: scoped Bootstrap extensions. Content and application behaviour stay unchanged. */
+:root {
+  --lf-ink: #1e2229;
+  --lf-paper: #fff;
+  --lf-surface: #f6f6f3;
+  --lf-line: #d0d4d8;
+  --lf-card-orange: #de5522;
+  --lf-copy: #333;
+  --lf-grid-line: rgba(11,111,164,.08);
+}
+.lf-page { --lf-page-accent: var(--brand-blue); }
+.lf-page--services { --lf-page-accent: var(--brand-orange); }
+.lf-page--education { --lf-page-accent: var(--brand-blue); }
+.lf-page--portfolio { --lf-page-accent: var(--brand-orange); }
+.lf-page--editorial { --lf-page-accent: var(--brand-blue-dark); }
+.lf-page--contact { --lf-page-accent: var(--brand-blue); }
+.lf-page:not(.lf-page--home):not(.lf-page--access) h1 {
+  text-wrap: balance;
+  letter-spacing: -.025em;
+  line-height: 1.2;
+}
+.lf-page:not(.lf-page--home):not(.lf-page--access) h1::after {
+  content: ''; display: block; width: 72px; height: 4px;
+  margin: 1.3rem auto 0; background: var(--lf-page-accent);
+}
+.lf-page:not(.lf-page--home) h2 { text-wrap: balance; }
+.lf-page .btn { border-radius: .4rem; }
+.lf-page--institutional .sobre-hero-section {
+  background-image: linear-gradient(var(--lf-grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--lf-grid-line) 1px,transparent 1px),linear-gradient(135deg,var(--lf-ink),var(--brand-blue-dark)) !important;
+  background-size: 40px 40px,40px 40px,100% 100%;
+}
+.lf-page--institutional .card { border-radius: .75rem; border-bottom: 3px solid var(--brand-blue); }
+.lf-page--services .card { border-radius: .3rem; border-top: 3px solid var(--brand-orange); box-shadow: 0 8px 28px rgba(30,34,41,.07); }
+.lf-page--services .split-section { border-bottom: 4px solid var(--brand-orange); }
+.lf-page--portfolio .projetos-hero { border-bottom: 4px solid var(--brand-orange); }
+.lf-page--portfolio .card { border-radius: .75rem; overflow: hidden; border-bottom: 3px solid var(--brand-orange); }
+.lf-page--portfolio main img { border-radius: .5rem; }
+.lf-page--education #academy-hero { border-bottom: 4px solid var(--brand-blue); }
+.lf-page--education .card { border-radius: .8rem; border-left: 4px solid var(--brand-blue); }
+.lf-page--education main > section:first-of-type { background-image: radial-gradient(var(--lf-grid-line) 1.5px,transparent 1.5px); background-size: 22px 22px; }
+.lf-page--education main article { max-width: 78ch; margin-inline: auto; }
+.lf-page--editorial main { background-color: var(--lf-surface); }
+.lf-page--editorial main p, .lf-page--editorial main li { line-height: 1.8; }
+.lf-page--editorial main .card { border-radius: .5rem; border-left: 4px solid var(--brand-blue-dark); }
+.lf-page--editorial main > section { border-bottom: 1px solid var(--lf-line); }
+.lf-page--contact main { background-image: linear-gradient(var(--lf-grid-line) 1px,transparent 1px),linear-gradient(90deg,var(--lf-grid-line) 1px,transparent 1px); background-size: 40px 40px; }
+.lf-page--contact form, .lf-page--contact .confirmacao-container { background: var(--lf-paper); border-radius: 1rem; border-top: 4px solid var(--brand-blue); padding: clamp(1rem,3vw,2rem); box-shadow: 0 12px 35px rgba(30,34,41,.08); }
+.lf-page--admin .lf-admin-hero { border-bottom: 4px solid var(--brand-orange); }
+.lf-page--admin .lf-admin-card { border-radius: .7rem; }
+/* Home: larger geometric card, preserved copy, balanced editorial column. */
+.lf-home-brand-card { position: relative; width: 100%; aspect-ratio: 880/470; }
+.lf-home-brand-card svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.lf-home-brand-words { position: absolute; left: 55%; top: 28%; width: 42%; color: var(--lf-paper); font-family: 'Oswald','Arial Narrow',sans-serif; font-size: clamp(22px,2.4vw,34px); font-weight: 300; line-height: 1.4; letter-spacing: .06em; }
+.lf-home-brand-words span, .lf-home-brand-words > strong { display: block; }
+.lf-home-brand-words strong { font-weight: 700; }
+.lf-home-intro { padding-top: 5rem; }
+.lf-home-intro-copy { padding-left: clamp(1rem,2.2vw,2rem); }
+.lf-home-intro-title { font-size: clamp(1.5rem,2.1vw,1.85rem); line-height: 1.45; text-wrap: balance; margin-top: 0; }
+.lf-home-intro-description { font-size: 1.05rem; line-height: 1.7; text-align: justify; hyphens: auto; }
+@media(max-width:767.98px) {
+  .lf-home-intro { padding-top: 3.5rem; gap: 2rem; }
+  .lf-home-brand-card { aspect-ratio: 1; }
+  .lf-home-brand-words { left: 31%; top: 27%; width: 66%; font-size: clamp(32px,9vw,64px); line-height: 1.45; letter-spacing: .035em; }
+  .lf-home-intro-copy { padding-inline: 1rem; }
+  .lf-home-intro-title { font-size: 1.8rem; line-height: 1.4; }
+  .lf-home-intro-description { font-size: 1.08rem; }
+}
