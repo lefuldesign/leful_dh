@@ -146,7 +146,7 @@ function RootComponent() {
         <div style={{ overflowX: "hidden" }}>
           <a href="#conteudo" className="skip-link">Pular para o conteúdo principal</a>
           <Navbar />
-          <div id="conteudo" className={pageAppearance(pathname)} tabIndex={-1}>
+          <div id="conteudo" className={pageAppearance(pathname)} data-page={pathname} tabIndex={-1}>
             <Outlet />
           </div>
           <Footer />

@@ -56,12 +56,27 @@
 .lf-home-intro { padding-top: 5rem; }
 .lf-home-intro-copy { padding-left: clamp(1rem,2.2vw,2rem); }
 .lf-home-intro-title { font-size: clamp(1.5rem,2.1vw,1.85rem); line-height: 1.45; text-wrap: balance; margin-top: 0; }
-.lf-home-intro-description { font-size: 1.05rem; line-height: 1.7; text-align: justify; hyphens: auto; }
+.lf-home-intro-description { font-size: 1.05rem; line-height: 1.7; text-align: left; text-wrap: pretty; hyphens: auto; }
 @media(max-width:767.98px) {
   .lf-home-intro { padding-top: 3.5rem; gap: 2rem; }
   .lf-home-brand-card { aspect-ratio: 1; background: var(--lf-card-orange); }
-  .lf-home-brand-words { left: 24%; top: 20%; width: 72%; font-size: clamp(30px,8.7vw,60px); line-height: 1.25; letter-spacing: .035em; }
+  .lf-home-brand-card svg ellipse { display: none; }
+  .lf-home-brand-words span:first-child strong { display: block; }
+  .lf-home-brand-words { left: 22%; top: 16%; width: 76%; font-size: clamp(32px,11vw,72px); line-height: 1.25; letter-spacing: .035em; }
   .lf-home-intro-copy { padding-inline: 1rem; }
   .lf-home-intro-title { font-size: 1.8rem; line-height: 1.4; }
   .lf-home-intro-description { font-size: 1.08rem; }
 }
+
+/* Individual page treatments build on their family's visual vocabulary. */
+.lf-page[data-page="/sobre"] .sobre-hero-section { border-bottom-color: var(--brand-orange) !important; }
+.lf-page[data-page="/servicos"] .especialidade-card, .lf-page[data-page="/servicos"] .solucao-card { border-top: 3px solid var(--brand-orange) !important; border-radius: .6rem; }
+.lf-page[data-page="/projetos"] .project-card-box { border-radius: .75rem; border-bottom: 3px solid var(--brand-orange) !important; }
+.lf-page[data-page="/contato"] .contato-hero { border-bottom: 4px solid var(--brand-blue); }
+.lf-page[data-page="/manifesto"] h2 { border-left: 4px solid var(--brand-orange); padding-left: 1rem; }
+.lf-page[data-page="/politica"] h2 { letter-spacing: -.02em; }
+.lf-page--services .split-container { border-left: 4px solid var(--brand-orange); padding-left: clamp(1rem,3vw,2rem); }
+.lf-page--education .module-header { border-bottom: 4px solid var(--brand-blue); }
+.lf-page--education .module-sidebar { border-top: 4px solid var(--brand-blue); border-radius: .6rem; }
+.lf-page--education .module-content > section { border-bottom: 1px solid var(--lf-line); }
+.lf-page--access .lf-auth-card--reset { display: block; max-width: 600px; border-top: 4px solid var(--brand-orange) !important; }

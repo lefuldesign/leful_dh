@@ -68,7 +68,7 @@ function ResetPasswordPage() {
   return (
     <main className="lf-auth-page lf-grid">
       <div className="container py-5">
-        <section className="card border-0 shadow-lg lf-auth-card mx-auto" aria-labelledby="reset-title">
+        <section className="card border-0 shadow-lg lf-auth-card lf-auth-card--reset mx-auto" aria-labelledby="reset-title">
           <div className="card-body p-4 p-md-5">
             <span className="lf-badge lf-badge-blue mb-3">Recuperação de acesso</span>
             <h1 id="reset-title" className="h2 fw-bold mt-3">Definir nova senha</h1>
