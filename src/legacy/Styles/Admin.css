@@ -12,7 +12,7 @@
 .lf-auth-form .form-control{font-size:1rem;border-color:var(--lf-line);background:var(--lf-surface);min-height:48px;border-radius:.4rem}
 .lf-auth-form .form-control:focus{border-color:var(--brand-blue);box-shadow:0 0 0 3px var(--lf-grid-line)}
 .lf-auth-form .btn-primary{font-size:1rem;font-weight:600;min-height:48px}
-@media(max-width:767.98px){.lf-auth-card{grid-template-columns:1fr}.lf-auth-brand{padding:1.5rem;display:block;border-right:0;border-bottom:1px solid var(--lf-line);text-align:center}.lf-auth-brand img{width:80px}.lf-auth-brand-name{display:inline-block;margin:0 0 0 1rem;vertical-align:middle}.lf-auth-brand-note,.lf-auth-brand .lf-divider{display:none}.lf-auth-brand-pillars{margin:1rem 0 0}.lf-auth-heading{font-size:1.8rem}}
+@media(max-width:767.98px){.lf-auth-card{grid-template-columns:1fr}.lf-auth-brand{padding:1.5rem;display:block;border-right:0;border-bottom:1px solid var(--lf-line);text-align:center}.lf-auth-brand img{width:72px;height:72px;vertical-align:middle}.lf-auth-brand-name{display:inline-block;margin:0 0 0 1rem;vertical-align:middle}.lf-auth-brand-note,.lf-auth-brand .lf-divider{display:none}.lf-auth-brand-pillars{margin:1rem 0 0}.lf-auth-heading{font-size:1.8rem}}
 .lf-admin-layout{display:grid;grid-template-columns:280px minmax(0,1fr);min-height:100vh;padding-top:76px;background:#fff}
 .lf-admin-sidebar{background:#f8f8f8;border-right:1px solid #d0d4d8;color:#333}
 .lf-admin-sidebar-inner{position:sticky;top:100px;padding:2rem 1.5rem}

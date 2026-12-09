@@ -69,8 +69,8 @@ function Home() {
               {/* Texto (direita) */}
               <div className="col-12 col-md-5 col-lg-4 lf-home-intro-copy">
                 <h1 id="inicio-heading" className="text-start lf-home-intro-title">
-                  A <span style={{ color: '#EB5F2C' }}>LeFul Design House</span>
-                   é uma casa de projetos em <span style={{ color: '#EB5F2C' }}>design, tecnologia e educação.</span>
+                  A <span style={{ color: '#EB5F2C' }}>LeFul Design House</span>{' '}
+                  é uma casa de projetos em <span style={{ color: '#EB5F2C' }}>design, tecnologia e educação.</span>
                 </h1>
                 
                 <div 

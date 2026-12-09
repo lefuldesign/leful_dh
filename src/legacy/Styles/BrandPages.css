@@ -59,8 +59,8 @@
 .lf-home-intro-description { font-size: 1.05rem; line-height: 1.7; text-align: justify; hyphens: auto; }
 @media(max-width:767.98px) {
   .lf-home-intro { padding-top: 3.5rem; gap: 2rem; }
-  .lf-home-brand-card { aspect-ratio: 1; }
-  .lf-home-brand-words { left: 31%; top: 27%; width: 66%; font-size: clamp(32px,9vw,64px); line-height: 1.45; letter-spacing: .035em; }
+  .lf-home-brand-card { aspect-ratio: 1; background: var(--lf-card-orange); }
+  .lf-home-brand-words { left: 24%; top: 20%; width: 72%; font-size: clamp(30px,8.7vw,60px); line-height: 1.25; letter-spacing: .035em; }
   .lf-home-intro-copy { padding-inline: 1rem; }
   .lf-home-intro-title { font-size: 1.8rem; line-height: 1.4; }
   .lf-home-intro-description { font-size: 1.08rem; }
