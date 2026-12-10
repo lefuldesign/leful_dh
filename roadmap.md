@@ -1,8 +1,12 @@
 # Tarefas atuais
 
-- [x] Conferir topo da Home no computador e celular, texto e retirada das parcerias.
-- [x] Conferir login e aplicação visual por família em todas as páginas.
-- [x] Preservar as oito imagens enviadas e aplicar identidade oficial na Home.
-- [ ] Cadastro de suporte@leful.com.br: aguarda criação segura pelo proprietário em Mais → Usuários → Adicionar usuário. Não guardar senha do chat.
-
-- [ ] Leitor EPUB dos módulos 4 e 5: avisos encontrados durante a conferência; leitura completa não validada. Ajuste funcional fora deste pedido visual.
+- [x] Remover hifenização automática e registrar a regra no Design System.
+- [x] Criar Identidade Visual pública com link no rodapé e no painel; manter manual administrativo.
+- [x] Refinar cartão de login sem alterar autenticação nem criar visitantes.
+- [x] Atualizar introduções e apresentação de Sobre, Serviços, Projetos e Academy.
+- [x] Planejar evolução por página e futura separação entre visitantes e administração em .lovable/plan.md.
+- [ ] Cadastro do proprietário: aguarda criação segura de conta e nova senha pelo proprietário.
+- [ ] Manual: medidas propostas aguardam validação do proprietário com o manual oficial.
+- [ ] Revisão editorial aprofundada: escopos reais, comprovação de métricas e vínculos aguardam informações do proprietário.
+- [ ] Contas de visitantes: etapa futura solicitada; aguarda definição de quem aprova acesso e quais conteúdos serão privados. Não abrir cadastro antes de implementar autorização administrativa.
+- [ ] Leitor EPUB dos módulos 4 e 5: materiais e leitura completa ainda não validados; aguarda arquivos oficiais e etapa funcional específica.

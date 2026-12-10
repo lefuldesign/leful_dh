@@ -11,6 +11,7 @@ function Footer() {
             <li className="nav-item"><Link to="/projetos" className="nav-link px-2 text-white">Projetos</Link></li>
             <li className="nav-item"><Link to="/academy" className="nav-link px-2 text-white">Pesquisas</Link></li>
             <li className="nav-item"><Link to="/contato" className="nav-link px-2 text-white">Contato</Link></li>
+            <li className="nav-item"><Link to="/identidade-visual" className="nav-link px-2 text-white">Identidade Visual</Link></li>
           </ul>
           <p className="text-center text-white">© 2019
             <a href="https://www.leful.com.br" className="text-center text-white" style={{ textDecoration: 'none' }}>

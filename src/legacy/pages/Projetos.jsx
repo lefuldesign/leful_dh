@@ -195,19 +195,19 @@ export default function Projetos() {
           <div className="hero-badge-pill">
             <span className="hero-badge-dot"></span>
             <span className="hero-badge-text">
-              Ativos Tecnológicos & Inovação Científica
+              Projetos de Design, Tecnologia e Educação
             </span>
           </div>
 
           <h1 id="projetos-heading" className="display-5 fw-bold mb-2">
-            Projetos, Metodologias & <span style={{ color: '#009FE3' }}>Propriedade Intelectual</span>
+            Projetos que conectam <span style={{ color: '#009FE3' }}>ideias e experiências</span>
           </h1>
 
           <div className="hero-divider-bar"></div>
 
           <p className="lead text-light opacity-90 mx-auto mb-3" style={{ fontSize: '1.05rem', lineHeight: '1.6' }}>
-            Frameworks registrados no INPI, plataformas de auditoria inteligente, normas técnicas oficiais 
-            e soluções de experiência inclusiva desenvolvidas pelo <strong>Dr. Renan de Paula Binda</strong> e pela <strong>LeFul Design House</strong>.
+            Conheça projetos e iniciativas da <strong>LeFul Design House</strong> em design, tecnologia, acessibilidade e educação.
+            Explore os contextos, os métodos e os materiais disponíveis em cada projeto.
           </p>
 
           {/* Botões de Filtro Reduzidos e Padronizados */}

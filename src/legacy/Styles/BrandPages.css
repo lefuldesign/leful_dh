@@ -56,7 +56,7 @@
 .lf-home-intro { padding-top: 5rem; }
 .lf-home-intro-copy { padding-left: clamp(1rem,2.2vw,2rem); }
 .lf-home-intro-title { font-size: clamp(1.5rem,2.1vw,1.85rem); line-height: 1.45; text-wrap: balance; margin-top: 0; }
-.lf-home-intro-description { font-size: 1.05rem; line-height: 1.7; text-align: left; text-wrap: pretty; hyphens: auto; }
+.lf-home-intro-description { font-size: 1.05rem; line-height: 1.7; text-align: left; text-wrap: pretty; }
 @media(max-width:767.98px) {
   .lf-home-intro { padding-top: 3.5rem; gap: 2rem; }
   .lf-home-brand-card { aspect-ratio: 1; background: var(--lf-card-orange); }
@@ -80,3 +80,33 @@
 .lf-page--education .module-sidebar { border-top: 4px solid var(--brand-blue); border-radius: .6rem; }
 .lf-page--education .module-content > section { border-bottom: 1px solid var(--lf-line); }
 .lf-page--access .lf-auth-card--reset { display: block; max-width: 600px; border-top: 4px solid var(--brand-orange) !important; }
+
+/* Whole words throughout the site; technical strings may wrap without hyphens. */
+body, body * { hyphens: none !important; word-break: normal; }
+.lf-page p, .lf-page li { text-wrap: pretty; }
+.lf-page--institutional .sobre-hero-section .lead,
+.lf-page--portfolio .projetos-hero .lead { max-width: 65ch !important; line-height: 1.75 !important; }
+.lf-page[data-page="/sobre"] .card { padding: .35rem; }
+.lf-page[data-page="/servicos"] .especialidades-section { background: var(--lf-surface); }
+.lf-page[data-page="/servicos"] .especialidade-card { box-shadow: 0 8px 28px var(--lf-grid-line) !important; }
+.lf-page[data-page="/projetos"] .project-body-content { padding: 1.5rem; }
+.lf-page[data-page="/projetos"] .project-title-text { font-size: 1.2rem; line-height: 1.4; }
+.lf-page[data-page="/academy"] .card { box-shadow: 0 8px 28px var(--lf-grid-line); }
+.lf-page--services .card p, .lf-page--portfolio .project-body-content p,
+.lf-page--education .card p, .lf-page--institutional .card p { line-height: 1.7; }
+.lf-identity-public > .lf-admin-hero { padding-top: 8rem; border-bottom: 4px solid var(--brand-orange); }
+.lf-identity-public > .container-fluid { max-width: 1440px; }
+.lf-identity-public .lf-manual-nav { padding-top: .5rem; }
+.lf-identity-public .lf-logo-showcase { background-color: var(--lf-surface); }
+.lf-identity-public .lf-logo-clearspace img { max-width: 100%; height: auto; }
+.lf-identity-stamp { background: var(--lf-paper); border-radius: .3rem; }
+@media(max-width:767.98px) {
+  .lf-page .hero-badge-pill { max-width:100%; }
+  .lf-page .hero-badge-text { font-size: .7rem; letter-spacing: .06em; }
+  .lf-page--portfolio .projetos-hero h1 { font-size: 2rem; }
+  .lf-identity-public > .lf-admin-hero { padding: 7rem 1rem 3rem; }
+  .lf-page--education main article { max-width:100%; }
+}
+@media(max-width:767.98px){
+  .lf-page[data-page="/academy"] #academy-heading > span:last-child{font-size:1.65rem!important;line-height:1.35;display:inline-block;margin-top:.75rem}
+}

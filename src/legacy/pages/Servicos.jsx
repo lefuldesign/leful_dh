@@ -359,9 +359,9 @@ export default function Servicos() {
       <div className="container mt-5 mb-5">
         <div className="section-header text-center mb-5">
           <span className="text-uppercase fw-bold text-primary small letter-spacing-1">Nossas Frentes de Atuação</span>
-          <h2 className="display-5 fw-bold mb-3 mt-2">Consultoria de <span className="text-primary">Alto Valor e Impacto</span></h2>
+          <h2 className="display-5 fw-bold mb-3 mt-2">Design, Tecnologia <span className="text-primary">e Educação</span></h2>
           <p className="lead text-muted mx-auto" style={{ maxWidth: '820px' }}>
-            Na LeFul Design House, unimos o rigor normativo da ABNT, a fundamentação científica da UFSC e a engenharia prescritiva para entregar conformidade e usabilidade de alta conversão.
+            Na LeFul Design House, conectamos criação, desenvolvimento e aprendizagem. Nossas frentes de atuação integram pesquisa aplicada, experiências digitais, acessibilidade e formação de equipes.
           </p>
         </div>
         

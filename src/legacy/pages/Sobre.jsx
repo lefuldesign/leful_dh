@@ -117,7 +117,7 @@ export default function Sobre() {
             color: '#70D0FB', 
             textTransform: 'uppercase' 
           }}>
-            Consultoria e Auditoria Especializada B2B
+            LeFul Design House · Design, Tecnologia e Educação
           </span>
         </div>
 
@@ -128,8 +128,9 @@ export default function Sobre() {
               maxWidth: '920px', 
               lineHeight: '1.2' 
             }}>
-          Onde o <span style={{ color: '#009FE3' }}>Rigor Normativo</span> Encontra a{' '}
-          <span style={{ color: '#EB5F2C' }}>Experiência Inclusiva</span>
+          Uma casa de projetos que conecta{' '}
+          <span style={{ color: '#009FE3' }}>Design, Tecnologia</span> e{' '}
+          <span style={{ color: '#EB5F2C' }}>Educação</span>
         </h1>
 
         {/* Linha Fina Separadora */}
@@ -153,10 +154,9 @@ export default function Sobre() {
              lineHeight: '1.65',
              color: '#E2E8F0'
            }}>
-          A <strong style={{ color: '#FFF', fontWeight: '600' }}>LeFul Design House</strong> une pesquisa aplicada (PPGEGC/UFSC), 
-          expertise na elaboração da <strong style={{ color: '#70D0FB', fontWeight: '600' }}>ABNT NBR 17225:2025</strong> e 
-          engenharia de software para a <strong style={{ color: '#FFF', fontWeight: '600' }}>Web Agêntica</strong>, entregando 
-          soluções prescritivas de código, laudos técnicos e mitigação de passivos regulatórios.
+          A <strong>LeFul Design House</strong> articula Design, Tecnologia e Educação em projetos de pesquisa aplicada,
+          acessibilidade digital, experiência inclusiva e aprendizagem. Conectamos ideias, métodos e pessoas
+          para transformar conceitos em experiências.
         </p>
 
         {/* Botões de Ação */}

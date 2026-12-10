@@ -43,3 +43,5 @@ use the editor.
 
 - Scope page-family Bootstrap visual extensions in BrandPages.css via pageAppearance on the root content wrapper; why: personalise legacy pages without altering their business logic or leaking generic selectors.
 - Keep supplied brand media as descriptive CDN asset pointers in src/assets; use the official identity pointer for the Home brand showcase and derive the favicon from it; why: preserve reusable originals without large repo binaries.
+- Share IdentityManual between public /identidade-visual and the administrative manual, omitting internal links with publicView; why: one source of brand guidelines without exposing administrative navigation.
+- Never use automatic word hyphenation in site copy; adjust line width and layout instead; why: preserve the owner's whole-word editorial requirement.

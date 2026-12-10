@@ -1,6 +1,8 @@
 import { Link } from "@tanstack/react-router";
 
-const logoUrl = "https://uycxgjzhawzvblaqlpdc.supabase.co/storage/v1/object/public/img/Marca_LeFul0.png";
+import identityAsset from "@/assets/leful-official-identity.png.asset.json";
+
+const logoUrl = identityAsset.url;
 
 const sections = [
   ["essencia", "Essência da marca"],
@@ -20,15 +22,15 @@ const colors = [
   { name: "Amarelo foco", hex: "#FFB020", text: "#1A1A1A", use: "Foco de teclado e pequenos pontos de atenção" },
 ];
 
-export default function IdentityManual() {
+export default function IdentityManual({ publicView = false }: { publicView?: boolean }) {
   return (
-    <main>
+    <main className={publicView ? "lf-identity-public" : "lf-identity-manual"}>
       <section className="lf-admin-hero lf-grid-dark" aria-labelledby="identity-title">
         <div className="container-fluid px-lg-5">
-          <span className="lf-badge mb-3">Manual de aplicação · Versão 1.0</span>
+          <span className="lf-badge mb-3">Design · Tecnologia · Educação</span>
           <h1 id="identity-title" className="display-6 fw-bold mt-3">Identidade Visual LeFul</h1>
           <p className="lead col-lg-9 col-xl-8">Diretrizes para aplicar a marca com consistência, personalidade e acessibilidade em materiais digitais e impressos.</p>
-          <a href={logoUrl} target="_blank" rel="noreferrer" className="btn btn-outline-light mt-2">Baixar logotipo oficial (PNG)</a>
+          <a href={logoUrl} target="_blank" rel="noreferrer" className="btn btn-outline-light mt-2">Ver arquivo oficial (PNG)</a>
         </div>
       </section>
 
@@ -44,7 +46,7 @@ export default function IdentityManual() {
             <section id="essencia" className="mb-5" aria-labelledby="essencia-title">
               <p className="text-primary text-uppercase small fw-bold">01 · Fundamentos</p>
               <h2 id="essencia-title" className="fw-bold">Essência da marca</h2>
-              <p className="lead">A LeFul combina design centrado no humano, acessibilidade e gestão do conhecimento para criar soluções que incluem pessoas e transformam realidades.</p>
+              <p className="lead">A LeFul é uma casa de projetos que integra Design, Tecnologia e Educação. Nossa identidade conecta criação, pesquisa e aprendizagem, com acessibilidade como princípio de cada experiência.</p>
               <div className="row g-3 mt-2">
                 {[
                   ["Humana", "Escutamos pessoas e comunicamos com empatia, sem fórmulas frias ou distantes."],
@@ -69,13 +71,14 @@ export default function IdentityManual() {
               <div className="row g-4 align-items-stretch">
                 <div className="col-md-7">
                   <div className="lf-logo-showcase lf-grid h-100">
-                    <div className="lf-logo-clearspace"><img src={logoUrl} alt="Símbolo oficial da LeFul Design House" width="110" height="110" /></div>
+                    <div className="lf-logo-clearspace"><img src={logoUrl} alt="Marca oficial da LeFul Design House" width="240" height="240" loading="lazy" /></div>
                   </div>
                   <p className="small text-muted mt-2">A área tracejada representa a proteção mínima: nenhum texto, borda ou imagem deve invadi-la.</p>
                 </div>
                 <div className="col-md-5">
                   <div className="card h-100"><div className="card-body">
                     <h3 className="h5 fw-bold">Regras de aplicação</h3>
+                    <p className="small text-muted">As medidas abaixo são recomendações de aplicação e aguardam validação no manual oficial.</p>
                     <ul className="mb-0">
                       <li className="mb-2">Deixe livre ao menos <strong>50% da altura do símbolo</strong> em todos os lados.</li>
                       <li className="mb-2">No digital, use o símbolo com pelo menos <strong>32 px de altura</strong>.</li>
@@ -140,7 +143,7 @@ export default function IdentityManual() {
                 <p className="h3 fw-bold" style={{ fontFamily: "Montserrat, sans-serif" }}>O círculo e a matriz formam nossa <span className="lf-highlight">assinatura visual</span>.</p>
                 <p className="mb-0">Círculos sugerem acolhimento e continuidade; pontos representam pessoas, ideias e conexões.</p>
               </div>
-              <p className="mt-3 mb-0">Consulte os códigos desses recursos no <Link to="/admin/design-system" className="fw-semibold">Design System</Link>.</p>
+              {!publicView && <p className="mt-3 mb-0">Consulte os códigos desses recursos no <Link to="/admin/design-system" className="fw-semibold">Design System</Link>.</p>}
             </section>
 
             <div className="lf-divider" aria-hidden="true"></div>
@@ -150,7 +153,7 @@ export default function IdentityManual() {
               <h2 id="applications-title" className="fw-bold">Aplicações</h2>
               <div className="lf-application-sample rounded p-4 p-md-5">
                 <div style={{ position: "relative", zIndex: 1 }}>
-                  <img src={logoUrl} alt="" width="56" height="56" className="mb-4" />
+                  <img src={logoUrl} alt="" width="96" height="96" loading="lazy" className="mb-4 lf-identity-stamp" />
                   <p className="small text-uppercase mb-2" style={{ color: "#FFB020", letterSpacing: "0.14em" }}>LeFul Design House</p>
                   <h3 className="h2 fw-bold">Ideias que incluem.<br />Design que transforma.</h3>
                   <span className="lf-badge mt-2">Design centrado no humano</span>

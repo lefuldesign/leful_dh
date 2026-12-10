@@ -68,6 +68,7 @@ function AdminDashboard() {
                   <li>Arquivo oficial da marca para download</li>
                 </ul>
                 <Link to="/admin/identidade-visual" className="btn btn-dark btn-lg mt-auto align-self-start">Abrir manual da marca</Link>
+                <Link to="/identidade-visual" className="small mt-3">Ver página pública de Identidade Visual</Link>
               </div>
             </article>
           </div>

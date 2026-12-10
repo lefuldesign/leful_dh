@@ -15,6 +15,7 @@ const cores = [
 const secoes = [
   ['cores', 'Cores'],
   ['tipografia', 'Tipografia'],
+  ['composicao', 'Composição por página'],
   ['botoes', 'Botões'],
   ['cards', 'Cards'],
   ['formularios', 'Formulários'],
@@ -93,6 +94,21 @@ function DesignSystem() {
                 <p className="lead mb-1" style={{ fontFamily: '"Open Sans", sans-serif' }}>Texto de abertura com tamanho maior para leitura confortável.</p>
                 <p className="mb-0" style={{ fontFamily: '"Open Sans", sans-serif' }}>Texto corrido: mínimo de 16px, entrelinha 1.5 e linhas de até 80 caracteres.</p>
               </Exemplo>
+              <p>Não hifenize palavras. Prefira alinhamento à esquerda, palavras inteiras e larguras de linha confortáveis; no celular, reorganize os blocos em vez de comprimir o texto.</p>
+            </section>
+
+            <section id="composicao" className="mb-5" aria-labelledby="composicao-t">
+              <h2 id="composicao-t" className="fw-bold mb-3">Composição por página</h2>
+              <p>Uma casa de projetos, três frentes conectadas: Design, Tecnologia e Educação. A acessibilidade faz parte de todas elas.</p>
+              <div className="row g-3">
+                {[
+                  ['Sobre', 'Apresentação institucional, espaços de respiro e narrativa sobre a casa de projetos.'],
+                  ['Serviços', 'Ofertas claras, detalhes de escopo e destaque laranja para orientar a escolha.'],
+                  ['Projetos', 'Imagens proporcionais, categorias visíveis e contexto antes dos resultados.'],
+                  ['Academy', 'Azul como orientação, leitura confortável e distinção entre cursos, artigos e livros.'],
+                ].map(([title, description]) => <div className="col-md-6" key={title}><article className="card h-100 lf-admin-card"><div className="card-body p-4"><h3 className="h5 fw-bold">{title}</h3><p className="mb-0">{description}</p></div></article></div>)}
+              </div>
+              <p className="small text-muted mt-3">Use um grafismo principal por composição. O conteúdo determina o layout; não aplique a mesma estrutura a todas as páginas.</p>
             </section>
 
             <section id="botoes" className="mb-5" aria-labelledby="bot-t">

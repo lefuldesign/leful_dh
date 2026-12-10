@@ -78,18 +78,18 @@ function AuthPage() {
     <main className="lf-auth-page lf-grid">
       <div className="container py-5">
         <div className="row justify-content-center">
-          <div className="col-md-9 col-lg-8 col-xl-7">
+          <div className="col-md-11 col-lg-10 col-xl-9">
             <section className="card border-0 shadow-lg lf-auth-card" aria-labelledby="auth-title">
               <aside className="lf-auth-brand" aria-label="LeFul Design House">
                 <img src={identityAsset.url} alt="LeFul" width="1227" height="1227" fetchPriority="high" />
-                <p className="lf-auth-brand-name">Design House</p>
+                <p className="lf-auth-brand-name">Uma casa de projetos.</p>
                 <p className="lf-auth-brand-pillars">Design · Tecnologia · Educação</p>
                 <div className="lf-divider" aria-hidden="true" />
-                <p className="lf-auth-brand-note">Identidade, métodos e ferramentas<br />da nossa casa de projetos.</p>
+                <p className="lf-auth-brand-note">Um espaço para organizar a marca,<br />conectar ideias e cuidar de cada projeto.</p>
               </aside>
               <div className="card-body p-4 p-md-5 lf-auth-form">
                 <span className="lf-auth-eyebrow">Área restrita</span>
-                <h1 id="auth-title" className="h2 fw-bold mt-3 lf-auth-heading">{recovery ? "Recuperar senha" : "Acesso administrativo"}</h1>
+                <h1 id="auth-title" className="h2 fw-bold mt-3 lf-auth-heading">{recovery ? "Recuperar senha" : <>Acesso<br />administrativo</>}</h1>
                 <p className="text-muted mb-4">
                   {recovery
                     ? "Informe seu e-mail para receber um link seguro de recuperação."
@@ -143,7 +143,7 @@ function AuthPage() {
                 >
                   {recovery ? "Voltar para o login" : "Esqueci minha senha"}
                 </button>
-                <p className="small text-muted mt-3 mb-0">Não possui acesso? Solicite a criação da sua conta à administração da LeFul.</p>
+                <p className="small text-muted mt-3 mb-0 lf-auth-access-note">Acesso exclusivo à administração da LeFul. Se precisar entrar, solicite sua conta à equipe responsável.</p>
               </div>
             </section>
             <div className="text-center mt-4"><Link to="/" className="btn btn-outline-primary">Voltar ao site</Link></div>

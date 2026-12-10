@@ -114,7 +114,7 @@ function Academy() {
 
                 <h1 id="academy-heading" className="display-4 fw-bold mb-3">
                   <span style={{ color: '#009FE3' }}>LeFul</span> Academy<br />
-                  <span style={{ fontSize: '2.2rem', color: '#FFF' }}>Ciência Aberta e Inteligência Inclusiva</span>
+                  <span style={{ fontSize: '2.2rem', color: '#FFF' }}>Educação, pesquisa e conhecimento compartilhado</span>
                 </h1>
                 
                 <div 
@@ -124,9 +124,8 @@ function Academy() {
                 ></div>
                 
                 <p className="lead text-light" style={{ fontSize: '1.15rem', lineHeight: '1.7', color: '#CBD5E1' }}>
-                  O braço de pesquisa e transferência de conhecimento da LeFul Design House. Conectamos investigações 
-                  de ponta do <strong>LaMiD / PPGEGC / UFSC</strong> à esteira do mercado corporativo, transformando 
-                  métodos científicos e normas técnicas em ferramentas práticas de capacitação e inovação.
+                  A LeFul Academy reúne pesquisa aplicada, publicações, cursos e workshops.
+                  Um espaço de educação e troca sobre design inclusivo, acessibilidade digital e tecnologias de aprendizagem.
                 </p>
                 
                 <div className="d-flex flex-wrap gap-3 mt-4">
