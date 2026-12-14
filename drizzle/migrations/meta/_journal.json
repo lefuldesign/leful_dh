@@ -15,6 +15,13 @@
       "when": 1797250436140,
       "tag": "0001_create_three_content_managers",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797251056396,
+      "tag": "0002_add_page_editorial_texts",
+      "breakpoints": true
     }
   ]
 }

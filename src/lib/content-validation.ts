@@ -16,6 +16,7 @@ export const styleNames = ["bg-primary", "bg-secondary", "bg-dark", "bg-alert"];
 export function isSafeLink(value: string, httpsOnly = false): boolean {
   if (!value) return true;
   if (/[\s\\\u0000-\u001f]/.test(value)) return false;
+  if (!httpsOnly && /^#[a-zA-Z][a-zA-Z0-9_-]*$/.test(value)) return true;
   if (!httpsOnly && value.startsWith("/") && !value.startsWith("//")) return true;
   try {
     const url = new URL(value);
@@ -88,7 +89,12 @@ export function validateContent(
     }
     writeField(output, field.key, value);
   }
-  if (page === "projetos" && !output["externalUrl"] && !output["linkInterno"])
+  if (
+    page === "projetos" &&
+    section !== "pageCopy" &&
+    !output["externalUrl"] &&
+    !output["linkInterno"]
+  )
     throw new Error("Informe o destino interno ou o link externo do projeto.");
   return output;
 }
@@ -111,6 +117,7 @@ export function contentTitle(
   section: string,
   content: Record<string, unknown>,
 ): string {
+  if (section === "pageCopy") return `Textos institucionais de ${contentConfig[page].label}`;
   const key = contentConfig[page].sections[section]?.titleKey ?? "titulo";
   const value = readField(content, key);
   return typeof value === "string" ? value : "Sem título";

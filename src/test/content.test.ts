@@ -1,7 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
 import { contentConfig, type ContentPage } from "@/lib/content-config";
 import { isSafeLink, validateContent, saveContentSchema } from "@/lib/content-validation";
-import { requireContentAdmin } from "@/lib/content.server";
+import { listContent, requireContentAdmin, updatePageTexts } from "@/lib/content.server";
 import { getSafeRedirect } from "@/lib/auth";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/integrations/supabase/types";
@@ -103,5 +103,118 @@ describe("Permissão administrativa verificada no servidor", () => {
         "admin-id",
       ),
     ).rejects.toThrow();
+  });
+});
+
+describe("Textos institucionais das três páginas", () => {
+  it.each(["servicos", "projetos", "academy"] as ContentPage[])(
+    "permite editar os campos de %s sem requisitos de catálogo",
+    (page) => {
+      const fields = contentConfig[page].sections["pageCopy"]!.fields;
+      const input: Record<string, string> = {};
+      for (const field of fields)
+        input[field.key] = field.kind === "link" ? "/contato" : "Texto editado";
+      const saved = saveContentSchema.parse({
+        page,
+        section: "pageCopy",
+        content: input,
+        position: 0,
+        published: true,
+      });
+      expect(saved.content[fields[0]!.key]).toBe("Texto editado");
+      expect(Object.keys(saved.content)).toHaveLength(fields.length);
+      expect(contentConfig[page].sections["pageCopy"]!.singleton).toBe(true);
+    },
+  );
+  it("aceita âncoras de seção e rejeita destinos vazios dos textos institucionais", () => {
+    expect(isSafeLink("#publicacoes")).toBe(true);
+    expect(isSafeLink("#workshops")).toBe(true);
+    expect(isSafeLink("#<script>")).toBe(false);
+    expect(() => validateContent("academy", "pageCopy", {})).toThrow("Preencha destino");
+  });
+});
+
+describe("Leitura dos textos junto ao catálogo", () => {
+  it("retorna o conjunto institucional e filtra somente itens publicados para visitantes", async () => {
+    const order = vi.fn().mockReturnThis();
+    const eq = vi.fn().mockReturnThis();
+    const catalog = {
+      select: vi.fn().mockReturnThis(),
+      order,
+      eq,
+      then: (resolve: (value: unknown) => unknown) =>
+        Promise.resolve({
+          data: [
+            {
+              id: "item-id",
+              section: "projects",
+              content: { title: "Projeto" },
+              position: 0,
+              published: true,
+              updated_at: "2026-12-14",
+            },
+          ],
+          error: null,
+        }).then(resolve),
+    };
+    const texts = {
+      select: vi.fn().mockReturnThis(),
+      eq: vi.fn().mockReturnThis(),
+      single: vi.fn().mockResolvedValue({
+        data: { id: "texts-id", content: { text_002: "Novo título" }, updated_at: "2026-12-14" },
+        error: null,
+      }),
+    };
+    const client = {
+      from: vi.fn((table: string) => (table === "page_texts" ? texts : catalog)),
+    } as unknown as SupabaseClient<Database>;
+    const rows = await listContent(client, "projetos", true);
+    expect(rows[0]?.section).toBe("pageCopy");
+    expect(rows[0]?.content).toEqual({ text_002: "Novo título" });
+    expect(rows[1]?.id).toBe("item-id");
+    expect(eq).toHaveBeenCalledWith("published", true);
+    expect(texts.eq).toHaveBeenCalledWith("page", "projetos");
+  });
+});
+
+describe("Salvamento institucional", () => {
+  it.each(["servicos", "projetos", "academy"] as ContentPage[])(
+    "atualiza somente o conjunto identificado de %s",
+    async (page) => {
+      const update = vi.fn().mockReturnThis(),
+        eq = vi.fn().mockReturnThis();
+      const query = {
+        update,
+        eq,
+        select: vi.fn().mockReturnThis(),
+        single: vi.fn().mockResolvedValue({ data: { id: "test-id" }, error: null }),
+      };
+      const from = vi.fn().mockReturnValue(query);
+      await expect(
+        updatePageTexts({ from } as unknown as SupabaseClient<Database>, page, "test-id", {
+          text_001: "Título editado",
+        }),
+      ).resolves.toEqual({ id: "test-id" });
+      expect(from).toHaveBeenCalledWith("page_texts");
+      expect(update).toHaveBeenCalledWith({ content: { text_001: "Título editado" } });
+      expect(eq).toHaveBeenCalledWith("id", "test-id");
+      expect(eq).toHaveBeenCalledWith("page", page);
+    },
+  );
+  it("não informa sucesso quando o salvamento falha", async () => {
+    const query = {
+      update: vi.fn().mockReturnThis(),
+      eq: vi.fn().mockReturnThis(),
+      select: vi.fn().mockReturnThis(),
+      single: vi.fn().mockResolvedValue({ data: null, error: { message: "falha" } }),
+    };
+    await expect(
+      updatePageTexts(
+        { from: vi.fn().mockReturnValue(query) } as unknown as SupabaseClient<Database>,
+        "academy",
+        "test-id",
+        {},
+      ),
+    ).rejects.toThrow("Não foi possível salvar");
   });
 });

@@ -10,6 +10,8 @@ import '../Styles/Projetos.css';
 export default function Projetos({ content = {} }) {
   const [activeFilter, setActiveFilter] = useState('all');
 
+  const pageText = content.pageCopy?.[0] ?? {};
+
   // Metadados com foco em autoridade normativa, rigor científico (DSR/UFSC) e propriedade intelectual (INPI)
   const projects = content.projects ?? [];
 
@@ -34,21 +36,15 @@ export default function Projetos({ content = {} }) {
         <div className="container py-4" style={{ maxWidth: '860px' }}>
           <div className="hero-badge-pill">
             <span className="hero-badge-dot"></span>
-            <span className="hero-badge-text">
-              Projetos de Design, Tecnologia e Educação
-            </span>
+            <span className="hero-badge-text">{pageText.text_001 ?? "Projetos de Design, Tecnologia e Educação"} </span>
           </div>
 
-          <h1 id="projetos-heading" className="display-5 fw-bold mb-2">
-            Projetos que conectam <span style={{ color: '#009FE3' }}>ideias e experiências</span>
+          <h1 id="projetos-heading" className="display-5 fw-bold mb-2">{pageText.text_002 ?? "Projetos que conectam"} <span style={{ color: '#009FE3' }}>{pageText.text_003 ?? "ideias e experiências"}</span>
           </h1>
 
           <div className="hero-divider-bar"></div>
 
-          <p className="lead text-light opacity-90 mx-auto mb-3" style={{ fontSize: '1.05rem', lineHeight: '1.6' }}>
-            Conheça projetos e iniciativas da <strong>LeFul Design House</strong> em design, tecnologia, acessibilidade e educação.
-            Explore os contextos, os métodos e os materiais disponíveis em cada projeto.
-          </p>
+          <p className="lead text-light opacity-90 mx-auto mb-3" style={{ fontSize: '1.05rem', lineHeight: '1.6' }}>{pageText.text_004 ?? "Conheça projetos e iniciativas da"} <strong>{pageText.text_005 ?? "LeFul Design House"}</strong>{' '}{pageText.text_006 ?? "em design, tecnologia, acessibilidade e educação. Explore os contextos, os métodos e os materiais disponíveis em cada projeto."} </p>
 
           {/* Botões de Filtro Reduzidos e Padronizados */}
           <nav className="d-flex justify-content-center flex-wrap gap-2 mt-3" aria-label="Filtro de categorias de projetos">
@@ -71,7 +67,7 @@ export default function Projetos({ content = {} }) {
       <section className="py-5" style={{ backgroundColor: '#F8FAFC' }}>
         <div className="container">
           <div className="row g-4">
-            {filteredProjects.length === 0 && <p className="text-center text-muted" role="status">Nenhum projeto publicado nesta categoria.</p>}
+            {filteredProjects.length === 0 && <p className="text-center text-muted" role="status">{pageText.text_007 ?? "Nenhum projeto publicado nesta categoria."}</p>}
             {filteredProjects.map((p) => (
               <div key={p.id} className="col-12 col-md-6 col-lg-4 d-flex">
                 <article className="project-card-box w-100">
@@ -130,16 +126,13 @@ export default function Projetos({ content = {} }) {
                           target="_blank" 
                           rel="noopener noreferrer"
                           className="btn btn-sm btn-outline-primary fw-bold w-100"
-                        >
-                          Acessar Aplicação <FaExternalLinkAlt className="ms-1" size={10} />
+                        >{pageText.text_008 ?? "Acessar Aplicação"} <FaExternalLinkAlt className="ms-1" size={10} />
                         </a>
                       ) : (
                         <Link 
                           to={p.linkInterno}
                           className="btn btn-sm btn-outline-dark fw-bold w-100"
-                        >
-                          Ver Detalhes do Projeto
-                        </Link>
+                        >{pageText.text_009 ?? "Ver Detalhes do Projeto"} </Link>
                       )}
                     </div>
                   </div>
@@ -152,17 +145,14 @@ export default function Projetos({ content = {} }) {
           <div className="mt-5 p-4 rounded-3 text-center border shadow-sm bg-white">
             <div className="d-flex justify-content-center align-items-center gap-2 mt-3 mb-3">
               <FaShieldAlt className="text-primary" size={22} />
-              <h3 className="h6 fw-bold mb-0 text-dark">Garantia de Autenticidade e Rigor Metodológico</h3>
+              <h3 className="h6 fw-bold mb-0 text-dark">{pageText.text_010 ?? "Garantia de Autenticidade e Rigor Metodológico"}</h3>
             </div>
-            <p className="text-muted small mx-auto mb-3" style={{ maxWidth: '720px' }}>
-              Metodologias e sistemas proprietários com registros concedidos junto ao 
-              Instituto Nacional da Propriedade Industrial (INPI) e validação em periódicos Qualis A1 e bancas do PPGEGC/UFSC[cite: 20, 21].
-            </p>
+            <p className="text-muted small mx-auto mb-3" style={{ maxWidth: '720px' }}>{pageText.text_011 ?? "Metodologias e sistemas proprietários com registros concedidos junto ao Instituto Nacional da Propriedade Industrial (INPI) e validação em periódicos Qualis A1 e bancas do PPGEGC/UFSC[cite: 20, 21]."} </p>
             <div className="d-flex justify-content-center align-items-center gap-2 flex-wrap mb-2">
-              <span className="badge bg-light text-dark p-2 border">CADUX ® (Reg. 934006750)</span>
-              <span className="badge bg-light text-dark p-2 border">CoIn ® (Reg. BR512018051857-5)</span>
-              <span className="badge bg-light text-dark p-2 border">Jornada da Acessibilidade (SINOVA)</span>
-              <span className="badge bg-light text-dark p-2 border">Comissão ABNT/CB-040</span>
+              <span className="badge bg-light text-dark p-2 border">{pageText.text_012 ?? "CADUX ® (Reg. 934006750)"}</span>
+              <span className="badge bg-light text-dark p-2 border">{pageText.text_013 ?? "CoIn ® (Reg. BR512018051857-5)"}</span>
+              <span className="badge bg-light text-dark p-2 border">{pageText.text_014 ?? "Jornada da Acessibilidade (SINOVA)"}</span>
+              <span className="badge bg-light text-dark p-2 border">{pageText.text_015 ?? "Comissão ABNT/CB-040"}</span>
             </div>
           </div>
         </div>
@@ -171,19 +161,11 @@ export default function Projetos({ content = {} }) {
       {/* CTA Final */}
       <section className="py-5 text-center text-white" style={{ backgroundColor: '#2B2E34' }}>
         <div className="container mt-5 mb-5" style={{ maxWidth: '780px' }}>
-          <h2 className="display-6 fw-bold mb-2">
-            Precisa Aplicar Nossos <span style={{ color: '#009FE3' }}>Frameworks</span> na sua Organização?
-          </h2>
-          <p className="lead text-light opacity-75 mb-4" style={{ fontSize: '1.05rem' }}>
-            Formatamos auditorias periciais, consultorias para bibliotecas de UI e workshops corporativos in-company sob medida para sua equipe.
-          </p>
+          <h2 className="display-6 fw-bold mb-2">{pageText.text_016 ?? "Precisa Aplicar Nossos"} <span style={{ color: '#009FE3' }}>{pageText.text_017 ?? "Frameworks"}</span>{' '}{pageText.text_018 ?? "na sua Organização?"} </h2>
+          <p className="lead text-light opacity-75 mb-4" style={{ fontSize: '1.05rem' }}>{pageText.text_019 ?? "Formatamos auditorias periciais, consultorias para bibliotecas de UI e workshops corporativos in-company sob medida para sua equipe."} </p>
           <div className="d-flex justify-content-center gap-3 flex-wrap">
-            <Link to="/contato" className="btn btn-primary px-4 py-2 fw-bold" style={{ backgroundColor: '#0B6FA4', borderColor: '#0B6FA4' }}>
-              Solicitar Diagnóstico
-            </Link>
-            <Link to="/servicos" className="btn btn-outline-light px-4 py-2 fw-semibold">
-              Conhecer Serviços
-            </Link>
+            <Link to={pageText.text_020 ?? "/contato"} className="btn btn-primary px-4 py-2 fw-bold" style={{ backgroundColor: '#0B6FA4', borderColor: '#0B6FA4' }}>{pageText.text_021 ?? "Solicitar Diagnóstico"} </Link>
+            <Link to={pageText.text_022 ?? "/servicos"} className="btn btn-outline-light px-4 py-2 fw-semibold">{pageText.text_023 ?? "Conhecer Serviços"} </Link>
           </div>
         </div>
       </section>

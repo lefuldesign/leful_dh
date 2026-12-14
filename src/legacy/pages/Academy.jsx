@@ -13,6 +13,8 @@ import {
 import '../Styles/Academy.css';
 
 function Academy({ content = {} }) {
+  const pageText = content.pageCopy?.[0] ?? {};
+
   // Publicações Reais extraídas do Currículo Lattes e Periódicos Qualis A
   const publicacoes = content.publicacoes ?? [];
 
@@ -50,14 +52,12 @@ function Academy({ content = {} }) {
                 <div className="d-inline-flex align-items-center gap-2 px-3 py-1 mb-3 rounded-pill border"
                      style={{ backgroundColor: 'rgba(0, 159, 227, 0.12)', borderColor: 'rgba(0, 159, 227, 0.35)' }}>
                   <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#0B6FA4' }}></span>
-                  <span style={{ fontSize: '0.8rem', letterSpacing: '1.2px', fontWeight: '700', color: '#70D0FB', textTransform: 'uppercase' }}>
-                    Pesquisa Aplicada & P&D em Acessibilidade
-                  </span>
+                  <span style={{ fontSize: '0.8rem', letterSpacing: '1.2px', fontWeight: '700', color: '#70D0FB', textTransform: 'uppercase' }}>{pageText.text_001 ?? "Pesquisa Aplicada & P&D em Acessibilidade"} </span>
                 </div>
 
                 <h1 id="academy-heading" className="display-4 fw-bold mb-3">
-                  <span style={{ color: '#009FE3' }}>LeFul</span> Academy<br />
-                  <span style={{ fontSize: '2.2rem', color: '#FFF' }}>Educação, pesquisa e conhecimento compartilhado</span>
+                  <span style={{ color: '#009FE3' }}>{pageText.text_002 ?? "LeFul"}</span>{' '}{pageText.text_003 ?? "Academy"}<br />
+                  <span style={{ fontSize: '2.2rem', color: '#FFF' }}>{pageText.text_004 ?? "Educação, pesquisa e conhecimento compartilhado"}</span>
                 </h1>
                 
                 <div 
@@ -66,26 +66,21 @@ function Academy({ content = {} }) {
                   style={{ margin: '1.2rem 0', width: '90px', borderTop: '3px solid #EB5F2C' }}
                 ></div>
                 
-                <p className="lead text-light" style={{ fontSize: '1.15rem', lineHeight: '1.7', color: '#CBD5E1' }}>
-                  A LeFul Academy reúne pesquisa aplicada, publicações, cursos e workshops.
-                  Um espaço de educação e troca sobre design inclusivo, acessibilidade digital e tecnologias de aprendizagem.
-                </p>
+                <p className="lead text-light" style={{ fontSize: '1.15rem', lineHeight: '1.7', color: '#CBD5E1' }}>{pageText.text_005 ?? "A LeFul Academy reúne pesquisa aplicada, publicações, cursos e workshops. Um espaço de educação e troca sobre design inclusivo, acessibilidade digital e tecnologias de aprendizagem."} </p>
                 
                 <div className="d-flex flex-wrap gap-3 mt-4">
                   <a 
-                    href="#publicacoes" 
+                    href={pageText.text_006 ?? "#publicacoes"}
                     className="btn px-4 py-3 fw-bold shadow-sm"
                     style={{ backgroundColor: '#0B6FA4', borderColor: '#0B6FA4', color: '#FFF', borderRadius: '4px' }}
                   >
-                    <FaBook className="me-2" /> Publicações & Livros
-                  </a>
+                    <FaBook className="me-2" />{pageText.text_007 ?? "Publicações & Livros"} </a>
                   <a 
-                    href="#workshops" 
+                    href={pageText.text_008 ?? "#workshops"}
                     className="btn px-4 py-3 fw-semibold"
                     style={{ backgroundColor: 'transparent', borderColor: '#64748B', color: '#F8FAFC', borderRadius: '4px' }}
                   >
-                    <FaChalkboardTeacher className="me-2" /> Workshops CADUX
-                  </a>
+                    <FaChalkboardTeacher className="me-2" />{pageText.text_009 ?? "Workshops CADUX"} </a>
                 </div>
               </div>
             </div>
@@ -102,64 +97,51 @@ function Academy({ content = {} }) {
           <div className="container py-4">
             <div className="row align-items-center g-5">
               <div className="col-12 col-lg-6">
-                <h2 id="metodologia-heading" className="fw-bold mb-3" style={{ color: '#1E293B' }}>
-                  A Metodologia <span style={{ color: '#009FE3' }}>Design Science Research</span>
+                <h2 id="metodologia-heading" className="fw-bold mb-3" style={{ color: '#1E293B' }}>{pageText.text_010 ?? "A Metodologia"} <span style={{ color: '#009FE3' }}>{pageText.text_011 ?? "Design Science Research"}</span>
                 </h2>
                 
                 <div style={{ width: '70px', height: '3px', backgroundColor: '#EB5F2C', marginBottom: '1.5rem' }}></div>
                 
-                <p className="lead text-dark fs-6" style={{ lineHeight: '1.7' }}>
-                  Diferente de abordagens opinativas de agências, a LeFul Academy opera sob os três ciclos da 
-                  <strong> Design Science Research (Dresch et al., 2015)</strong>: Relevância, Rigor e Design. Projetamos e 
-                  avaliamos artefatos prescritivos que solucionam desafios complexos de exclusão e navegabilidade.
-                </p>
+                <p className="lead text-dark fs-6" style={{ lineHeight: '1.7' }}>{pageText.text_012 ?? "Diferente de abordagens opinativas de agências, a LeFul Academy opera sob os três ciclos da"} <strong>{pageText.text_013 ?? "Design Science Research (Dresch et al., 2015)"}</strong>{pageText.text_014 ?? ": Relevância, Rigor e Design. Projetamos e avaliamos artefatos prescritivos que solucionam desafios complexos de exclusão e navegabilidade."} </p>
 
                 <div className="mt-4">
                   <div className="p-3 mb-3 bg-white rounded shadow-sm border-start border-primary border-4">
-                    <h3 className="h6 fw-bold mb-1 text-dark">1. Ciclo de Relevância (Contexto & Problema Real)</h3>
-                    <p className="small text-muted mb-0">
-                      Mapeamento de barreiras atitudinais, sensoriais e comunicacionais vivenciadas por pessoas com deficiência e identificação de riscos do Art. 63 da LBI.
-                    </p>
+                    <h3 className="h6 fw-bold mb-1 text-dark">{pageText.text_015 ?? "1. Ciclo de Relevância (Contexto & Problema Real)"}</h3>
+                    <p className="small text-muted mb-0">{pageText.text_016 ?? "Mapeamento de barreiras atitudinais, sensoriais e comunicacionais vivenciadas por pessoas com deficiência e identificação de riscos do Art. 63 da LBI."} </p>
                   </div>
 
                   <div className="p-3 mb-3 bg-white rounded shadow-sm border-start border-info border-4">
-                    <h3 className="h6 fw-bold mb-1 text-dark">2. Ciclo de Rigor (Bases Teóricas & Normas ABNT)</h3>
-                    <p className="small text-muted mb-0">
-                      Fundamentação nos 156 critérios da ABNT NBR 17225:2025, padrões WCAG 2.2 e na epistemologia da Mídia do Conhecimento.
-                    </p>
+                    <h3 className="h6 fw-bold mb-1 text-dark">{pageText.text_017 ?? "2. Ciclo de Rigor (Bases Teóricas & Normas ABNT)"}</h3>
+                    <p className="small text-muted mb-0">{pageText.text_018 ?? "Fundamentação nos 156 critérios da ABNT NBR 17225:2025, padrões WCAG 2.2 e na epistemologia da Mídia do Conhecimento."} </p>
                   </div>
 
                   <div className="p-3 mb-3 bg-white rounded shadow-sm border-start border-warning border-4">
-                    <h3 className="h6 fw-bold mb-1 text-dark">3. Ciclo de Design (Construção & Validação Pragmática)</h3>
-                    <p className="small text-muted mb-0">
-                      Projetação de artefatos funcionais (CADUX, CoIn e Jornada da Acessibilidade) validados empiricamente com personas e especialistas em testes simulados.
-                    </p>
+                    <h3 className="h6 fw-bold mb-1 text-dark">{pageText.text_019 ?? "3. Ciclo de Design (Construção & Validação Pragmática)"}</h3>
+                    <p className="small text-muted mb-0">{pageText.text_020 ?? "Projetação de artefatos funcionais (CADUX, CoIn e Jornada da Acessibilidade) validados empiricamente com personas e especialistas em testes simulados."} </p>
                   </div>
                 </div>
               </div>
 
               <div className="col-12 col-lg-6 text-center">
                 <div className="p-4 bg-white rounded shadow-sm border">
-                  <h3 className="h5 fw-bold text-dark mb-3">Ciclo da Espiral do Conhecimento Inclusivo</h3>
-                  <p className="small text-muted mb-4">
-                    Aplicação da matriz SECI (Nonaka & Takeuchi, 1995) para transformar o saber tácito da exclusão em competência explícita de engenharia de software:
-                  </p>
+                  <h3 className="h5 fw-bold text-dark mb-3">{pageText.text_021 ?? "Ciclo da Espiral do Conhecimento Inclusivo"}</h3>
+                  <p className="small text-muted mb-4">{pageText.text_022 ?? "Aplicação da matriz SECI (Nonaka & Takeuchi, 1995) para transformar o saber tácito da exclusão em competência explícita de engenharia de software:"} </p>
                   <div className="row g-2 text-start">
                     <div className="col-6 p-2 bg-light rounded border">
-                      <strong className="text-primary small d-block">Socialização:</strong>
-                      <span className="small text-muted" style={{ fontSize: '0.78rem' }}>Co-design e vivência direta com pessoas usuárias com deficiência.</span>
+                      <strong className="text-primary small d-block">{pageText.text_023 ?? "Socialização:"}</strong>
+                      <span className="small text-muted" style={{ fontSize: '0.78rem' }}>{pageText.text_024 ?? "Co-design e vivência direta com pessoas usuárias com deficiência."}</span>
                     </div>
                     <div className="col-6 p-2 bg-light rounded border">
-                      <strong className="text-primary small d-block">Externalização:</strong>
-                      <span className="small text-muted" style={{ fontSize: '0.78rem' }}>Sistematização de heurísticas em modelos visuais e cartas conceituais.</span>
+                      <strong className="text-primary small d-block">{pageText.text_025 ?? "Externalização:"}</strong>
+                      <span className="small text-muted" style={{ fontSize: '0.78rem' }}>{pageText.text_026 ?? "Sistematização de heurísticas em modelos visuais e cartas conceituais."}</span>
                     </div>
                     <div className="col-6 p-2 bg-light rounded border">
-                      <strong className="text-primary small d-block">Combinação:</strong>
-                      <span className="small text-muted" style={{ fontSize: '0.78rem' }}>Cruzamento das dimensões de UX com os requisitos da NBR 17225.</span>
+                      <strong className="text-primary small d-block">{pageText.text_027 ?? "Combinação:"}</strong>
+                      <span className="small text-muted" style={{ fontSize: '0.78rem' }}>{pageText.text_028 ?? "Cruzamento das dimensões de UX com os requisitos da NBR 17225."}</span>
                     </div>
                     <div className="col-6 p-2 bg-light rounded border">
-                      <strong className="text-primary small d-block">Internalização:</strong>
-                      <span className="small text-muted" style={{ fontSize: '0.78rem' }}>Adoção natural da acessibilidade nos Design Systems pelas equipes.</span>
+                      <strong className="text-primary small d-block">{pageText.text_029 ?? "Internalização:"}</strong>
+                      <span className="small text-muted" style={{ fontSize: '0.78rem' }}>{pageText.text_030 ?? "Adoção natural da acessibilidade nos Design Systems pelas equipes."}</span>
                     </div>
                   </div>
                 </div>
@@ -177,13 +159,10 @@ function Academy({ content = {} }) {
         >
           <div className="container">
             <div className="text-center mb-5">
-              <span className="text-uppercase fw-bold text-info small letter-spacing-1">Propriedade Intelectual & Ciência</span>
-              <h2 id="modelos-heading" className="display-5 fw-bold text-white mb-2">
-                Frameworks e <span style={{ color: '#009FE3' }}>Modelos Conceituais</span>
+              <span className="text-uppercase fw-bold text-info small letter-spacing-1">{pageText.text_031 ?? "Propriedade Intelectual & Ciência"}</span>
+              <h2 id="modelos-heading" className="display-5 fw-bold text-white mb-2">{pageText.text_032 ?? "Frameworks e"} <span style={{ color: '#009FE3' }}>{pageText.text_033 ?? "Modelos Conceituais"}</span>
               </h2>
-              <p className="lead mx-auto text-light opacity-75" style={{ maxWidth: '750px', fontSize: '1.05rem' }}>
-                Artefatos metodológicos desenvolvidos em programas de doutorado e pós-doutorado, registrados no INPI e aplicados em consultorias de alta complexidade.
-              </p>
+              <p className="lead mx-auto text-light opacity-75" style={{ maxWidth: '750px', fontSize: '1.05rem' }}>{pageText.text_034 ?? "Artefatos metodológicos desenvolvidos em programas de doutorado e pós-doutorado, registrados no INPI e aplicados em consultorias de alta complexidade."} </p>
             </div>
             
             <div className="row g-4">
@@ -192,14 +171,14 @@ function Academy({ content = {} }) {
                   <div className="card h-100 border-0 shadow-sm p-4 text-dark" style={{ backgroundColor: '#FFFFFF', borderRadius: '6px' }}>
                     <div className="d-flex align-items-center justify-content-between mb-3">
                       <span className="display-6 fw-bold" style={{ color: '#009FE3' }}>{item.numero}</span>
-                      <span className="badge bg-light text-muted border">Metodologia Validada</span>
+                      <span className="badge bg-light text-muted border">{pageText.text_035 ?? "Metodologia Validada"}</span>
                     </div>
                     <h3 className="h5 fw-bold mb-3">{item.titulo}</h3>
                     <p className="small text-muted mb-3" style={{ lineHeight: '1.6' }}>
                       {item.descricao}
                     </p>
                     <div className="mt-auto pt-3 border-top">
-                      <strong className="small text-uppercase text-dark d-block mb-1" style={{ fontSize: '0.75rem' }}>Aplicação Direta:</strong>
+                      <strong className="small text-uppercase text-dark d-block mb-1" style={{ fontSize: '0.75rem' }}>{pageText.text_036 ?? "Aplicação Direta:"}</strong>
                       <span className="small text-secondary" style={{ fontSize: '0.8rem' }}>{item.aplicacao}</span>
                     </div>
                   </div>
@@ -221,21 +200,19 @@ function Academy({ content = {} }) {
           <div className="container py-4">
             <div className="row align-items-end mb-4">
               <div className="col-md-8">
-                <span className="text-uppercase fw-bold text-primary small letter-spacing-1">Produção Intelectual Qualificada</span>
-                <h2 id="publicacoes-heading" className="display-5 fw-bold mb-2">
-                  Publicações Científicas & <span style={{ color: '#009FE3' }}>Livros</span>
+                <span className="text-uppercase fw-bold text-primary small letter-spacing-1">{pageText.text_037 ?? "Produção Intelectual Qualificada"}</span>
+                <h2 id="publicacoes-heading" className="display-5 fw-bold mb-2">{pageText.text_038 ?? "Publicações Científicas &"} <span style={{ color: '#009FE3' }}>{pageText.text_039 ?? "Livros"}</span>
                 </h2>
                 <div style={{ width: '80px', height: '3px', backgroundColor: '#EB5F2C', margin: '0.8rem 0' }}></div>
               </div>
               <div className="col-md-4 text-md-end mb-3">
                 <a 
-                  href="https://orcid.org/0000-0003-3432-2668" 
+                  href={pageText.text_040 ?? "https://orcid.org/0000-0003-3432-2668"}
                   target="_blank" 
                   rel="noopener noreferrer"
                   className="btn btn-outline-dark px-3 py-2 fw-semibold small"
                 >
-                  <FaExternalLinkAlt className="me-2" /> Currículo Lattes / ORCID
-                </a>
+                  <FaExternalLinkAlt className="me-2" />{pageText.text_041 ?? "Currículo Lattes / ORCID"} </a>
               </div>
             </div>
             
@@ -261,10 +238,9 @@ function Academy({ content = {} }) {
                         rel="noopener noreferrer"
                         className="text-decoration-none fw-bold small"
                         style={{ color: '#009FE3' }}
-                      >
-                        Acessar Documento Oficial <FaExternalLinkAlt className="ms-1" size={11} />
+                      >{pageText.text_042 ?? "Acessar Documento Oficial"} <FaExternalLinkAlt className="ms-1" size={11} />
                       </a>}
-                      {pub.arquivo_url && <a href={pub.arquivo_url} target="_blank" rel="noopener noreferrer" className="d-block mt-2 small fw-bold">Abrir arquivo ou EPUB</a>}
+                      {pub.arquivo_url && <a href={pub.arquivo_url} target="_blank" rel="noopener noreferrer" className="d-block mt-2 small fw-bold">{pageText.text_043 ?? "Abrir arquivo ou EPUB"}</a>}
                     </div>
                   </div>
                 </div>
@@ -284,13 +260,10 @@ function Academy({ content = {} }) {
         >
           <div className="container py-4">
             <div className="text-center mb-5">
-              <span className="text-uppercase fw-bold text-primary small letter-spacing-1">Transferência Tecnológica</span>
-              <h2 id="workshops-heading" className="display-5 fw-bold mb-2">
-                Capacitação Corporativa & <span style={{ color: '#009FE3' }}>Workshops CADUX</span>
+              <span className="text-uppercase fw-bold text-primary small letter-spacing-1">{pageText.text_044 ?? "Transferência Tecnológica"}</span>
+              <h2 id="workshops-heading" className="display-5 fw-bold mb-2">{pageText.text_045 ?? "Capacitação Corporativa &"} <span style={{ color: '#009FE3' }}>{pageText.text_046 ?? "Workshops CADUX"}</span>
               </h2>
-              <p className="lead mx-auto text-muted" style={{ maxWidth: '780px', fontSize: '1.05rem' }}>
-                Formações práticas desenhadas para nivelar times de Produto, UX e Engenharia de Software frente aos requisitos da ABNT NBR 17225:2025.
-              </p>
+              <p className="lead mx-auto text-muted" style={{ maxWidth: '780px', fontSize: '1.05rem' }}>{pageText.text_047 ?? "Formações práticas desenhadas para nivelar times de Produto, UX e Engenharia de Software frente aos requisitos da ABNT NBR 17225:2025."} </p>
             </div>
             
             <div className="row g-4 justify-content-center">
@@ -328,31 +301,20 @@ function Academy({ content = {} }) {
           aria-labelledby="academy-cta-heading"
         >
           <div className="container text-center" style={{ maxWidth: '800px' }}>
-            <span className="badge bg-primary text-white px-3 py-1 mb-3 text-uppercase fw-bold small">
-              Parcerias de P&D & Extensão
-            </span>
-            <h2 id="academy-cta-heading" className="display-5 fw-bold mb-3 text-white">
-              Conecte sua Instituição ao Estado da Arte da Pesquisa
-            </h2>
-            <p className="lead mb-4 text-light opacity-75" style={{ fontSize: '1.1rem' }}>
-              Colaboramos com universidades corporativas, centros de P&D, polos tecnológicos e agências públicas 
-              na formulação de políticas de acessibilidade digital e desenvolvimento de projetos subsidiados.
-            </p>
+            <span className="badge bg-primary text-white px-3 py-1 mb-3 text-uppercase fw-bold small">{pageText.text_048 ?? "Parcerias de P&D & Extensão"} </span>
+            <h2 id="academy-cta-heading" className="display-5 fw-bold mb-3 text-white">{pageText.text_049 ?? "Conecte sua Instituição ao Estado da Arte da Pesquisa"} </h2>
+            <p className="lead mb-4 text-light opacity-75" style={{ fontSize: '1.1rem' }}>{pageText.text_050 ?? "Colaboramos com universidades corporativas, centros de P&D, polos tecnológicos e agências públicas na formulação de políticas de acessibilidade digital e desenvolvimento de projetos subsidiados."} </p>
             <div className="d-flex flex-wrap justify-content-center gap-3">
               <Link 
-                to="/contato" 
+                to={pageText.text_051 ?? "/contato"}
                 className="btn px-4 py-3 fw-bold"
                 style={{ backgroundColor: '#0B6FA4', borderColor: '#0B6FA4', color: '#FFF', borderRadius: '4px' }}
-              >
-                Propor Projeto Conjunto de P&D
-              </Link>
+              >{pageText.text_052 ?? "Propor Projeto Conjunto de P&D"} </Link>
               <Link 
-                to="/sobre" 
+                to={pageText.text_053 ?? "/sobre"}
                 className="btn px-4 py-3 fw-semibold"
                 style={{ backgroundColor: 'transparent', borderColor: '#64748B', color: '#F8FAFC', borderRadius: '4px' }}
-              >
-                Conhecer Liderança Técnica
-              </Link>
+              >{pageText.text_054 ?? "Conhecer Liderança Técnica"} </Link>
             </div>
           </div>
         </section>

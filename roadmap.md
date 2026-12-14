@@ -10,7 +10,7 @@
 - [x] Etapa 4.1: página Sobre reorganizada (três frentes, como trabalhamos, CTAs).
 - [x] Etapa 4.2–4.4: infraestrutura editorial conjunta de Serviços, Projetos e Academy.
 - [ ] Reformulação aprofundada das três páginas: aguarda escopos e evidências oficiais do proprietário.
-- [ ] Edição das introduções, títulos de seção e CTAs institucionais: fora dos gerenciadores de itens desta etapa.
+- [x] Edição das introduções, títulos de seção e CTAs institucionais nos três gerenciadores.
 - [ ] LMS completo, editor Word/EPUB, arquivos privados e contas de alunos/visitantes: etapas posteriores solicitadas, aguardam definição funcional e materiais oficiais.
 - [ ] Revisão editorial aprofundada: escopos reais, comprovação de métricas e vínculos aguardam informações do proprietário.
 - [ ] Contas de visitantes: etapa futura solicitada; aguarda definição de quem aprova acesso e quais conteúdos serão privados. Não abrir cadastro antes de implementar autorização administrativa.
@@ -22,3 +22,9 @@
 - [x] Criar três gerenciadores com campos específicos, publicação, ordenação e exclusão.
 - [x] Conectar os blocos das páginas públicas aos conteúdos gerenciados.
 - [x] Testar edição, persistência, publicação e proteção contra acesso sem permissão.
+
+## Complemento da edição das páginas
+- [x] Preservar e disponibilizar títulos, introduções, rótulos e chamadas das três páginas no painel.
+- [x] Salvar textos com permissão administrativa e aplicação nas páginas públicas.
+- [x] Verificar campos, cancelamento, apresentação e links no computador e celular; leitura e salvamento cobertos por testes.
+- [ ] Conferir gravação real de um novo texto institucional: aguarda edição do proprietário; testes não sobrescreveram seus textos.

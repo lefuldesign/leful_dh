@@ -125,6 +125,11 @@ export default function ContentManager({ page }: { page: ContentPage }) {
         Novos itens começam em rascunho. A ordem menor aparece primeiro em cada bloco. Revise
         afirmações, métricas e referências antes de publicar.
       </p>
+      <p className="alert alert-primary">
+        Em <strong>Textos da página</strong>, você pode editar títulos, introduções e chamadas.
+        Salvar aplica os textos imediatamente ao site, sem mudar o visual. Títulos com palavras
+        destacadas têm campos separados para preservar a composição.
+      </p>
       {notice && (
         <p className="alert alert-success" role="status">
           {notice}
@@ -139,19 +144,22 @@ export default function ContentManager({ page }: { page: ContentPage }) {
             <form onSubmit={submit}>
               <fieldset disabled={busy}>
                 <div className="row g-3 mt-2">
-                  {selected.fields.map((field) => {
+                  {selected.fields.map((field, index) => {
                     const raw = readField(draft.content, field.key);
                     const value = Array.isArray(raw) ? raw.join("\n") : String(raw ?? "");
                     const id = `content-${field.key}`;
                     return (
                       <div
                         className={
-                          field.kind === "textarea" || field.kind === "lines"
+                          selected.singleton || field.kind === "textarea" || field.kind === "lines"
                             ? "col-12"
                             : "col-12 col-lg-6"
                         }
                         key={field.key}
                       >
+                        {field.group && field.group !== selected.fields[index - 1]?.group && (
+                          <h3 className="h5 fw-bold border-top pt-4 mt-3">{field.group}</h3>
+                        )}
                         <label htmlFor={id} className="form-label fw-semibold">
                           {field.label}
                           {field.required ? " *" : ""}
@@ -196,35 +204,39 @@ export default function ContentManager({ page }: { page: ContentPage }) {
                       </div>
                     );
                   })}
-                  <div className="col-12 col-lg-6">
-                    <label htmlFor="content-order" className="form-label fw-semibold">
-                      Ordem de exibição
-                    </label>
-                    <input
-                      id="content-order"
-                      className="form-control"
-                      type="number"
-                      min={0}
-                      max={100000}
-                      required
-                      value={draft.position}
-                      onChange={(e) => setDraft({ ...draft, position: Number(e.target.value) })}
-                    />
-                  </div>
-                  <div className="col-12">
-                    <div className="form-check">
-                      <input
-                        id="content-published"
-                        type="checkbox"
-                        className="form-check-input"
-                        checked={draft.published}
-                        onChange={(e) => setDraft({ ...draft, published: e.target.checked })}
-                      />
-                      <label htmlFor="content-published" className="form-check-label">
-                        Publicado na página pública
+                  {!selected.singleton && (
+                    <div className="col-12 col-lg-6">
+                      <label htmlFor="content-order" className="form-label fw-semibold">
+                        Ordem de exibição
                       </label>
+                      <input
+                        id="content-order"
+                        className="form-control"
+                        type="number"
+                        min={0}
+                        max={100000}
+                        required
+                        value={draft.position}
+                        onChange={(e) => setDraft({ ...draft, position: Number(e.target.value) })}
+                      />
                     </div>
-                  </div>
+                  )}
+                  {!selected.singleton && (
+                    <div className="col-12">
+                      <div className="form-check">
+                        <input
+                          id="content-published"
+                          type="checkbox"
+                          className="form-check-input"
+                          checked={draft.published}
+                          onChange={(e) => setDraft({ ...draft, published: e.target.checked })}
+                        />
+                        <label htmlFor="content-published" className="form-check-label">
+                          Publicado na página pública
+                        </label>
+                      </div>
+                    </div>
+                  )}
                 </div>
                 <div className="d-flex flex-wrap gap-2 mt-4">
                   <button className="btn btn-primary" type="submit">
@@ -288,14 +300,16 @@ export default function ContentManager({ page }: { page: ContentPage }) {
         <section className="mb-5" key={key} aria-label={section.label}>
           <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
             <h2 className="h4 fw-bold mb-0">{section.label}</h2>
-            <button
-              type="button"
-              className="btn btn-outline-primary"
-              disabled={busy || draft !== null}
-              onClick={() => begin(key)}
-            >
-              Adicionar em {section.label}
-            </button>
+            {!section.singleton && (
+              <button
+                type="button"
+                className="btn btn-outline-primary"
+                disabled={busy || draft !== null}
+                onClick={() => begin(key)}
+              >
+                Adicionar em {section.label}
+              </button>
+            )}
           </div>
           <div className="list-group">
             {rows
@@ -313,7 +327,9 @@ export default function ContentManager({ page }: { page: ContentPage }) {
                     <span className={`badge ${row.published ? "bg-success" : "bg-secondary"}`}>
                       {row.published ? "Publicado" : "Rascunho"}
                     </span>
-                    <span className="small text-muted ms-3">Ordem: {row.position}</span>
+                    {!section.singleton && (
+                      <span className="small text-muted ms-3">Ordem: {row.position}</span>
+                    )}
                   </div>
                   <div className="d-flex gap-2">
                     <button
@@ -325,19 +341,21 @@ export default function ContentManager({ page }: { page: ContentPage }) {
                     >
                       Editar
                     </button>
-                    <button
-                      type="button"
-                      className="btn btn-sm btn-outline-danger"
-                      disabled={busy || draft !== null}
-                      onClick={() => {
-                        deleteMutation.reset();
-                        setRemoving(row);
-                        setNotice("");
-                      }}
-                      aria-label={`Excluir ${contentTitle(page, key, recordContent(row))}`}
-                    >
-                      Excluir
-                    </button>
+                    {!section.singleton && (
+                      <button
+                        type="button"
+                        className="btn btn-sm btn-outline-danger"
+                        disabled={busy || draft !== null}
+                        onClick={() => {
+                          deleteMutation.reset();
+                          setRemoving(row);
+                          setNotice("");
+                        }}
+                        aria-label={`Excluir ${contentTitle(page, key, recordContent(row))}`}
+                      >
+                        Excluir
+                      </button>
+                    )}
                   </div>
                 </article>
               ))}

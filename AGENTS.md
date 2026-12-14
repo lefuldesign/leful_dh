@@ -48,3 +48,4 @@ use the editor.
 - Content managers use separate public.servicos, public.projetos and public.academy_itens tables with section-specific validated JSON content; why: preserve each legacy block's structure while allowing editorial CRUD without duplicating its presentation.
 - All /admin children and content writes verify public.user_roles admin permission; public readers explicitly filter published rows and RLS enforces the same boundary; why: login alone must never grant editorial access or expose drafts.
 - Public content routes use loader-backed Query reads; mutations invalidate both admin and public keys; why: edits must persist and appear on the next public navigation without reseeding deleted content.
+- Institutional text sets live in public.page_texts, one per page, and are update-only through the existing admin text editor; why: headings and CTAs must not be duplicated, reordered or deleted like catalog items.

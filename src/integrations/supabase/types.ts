@@ -45,6 +45,28 @@ export type Database = {
         }
         Relationships: []
       }
+      page_texts: {
+        Row: {
+          content: NonNullable<Json>
+          id: string
+          page: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          content?: NonNullable<Json>
+          id?: string
+          page: string
+          updated_at?: string
+        }
+        Update: {
+          content?: NonNullable<Json>
+          id?: string
+          page?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       profiles: {
         Row: {
           avatar_url: string | null

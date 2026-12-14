@@ -20,6 +20,8 @@ const contentIcons = { FaShieldAlt, FaChalkboardTeacher, FaPuzzlePiece, FaBrain,
 function renderContentIcon(name, size = 28) { const Icon = contentIcons[name] ?? FaShieldAlt; return <Icon size={size} />; }
 
 export default function Servicos({ content = {} }) {
+  const pageText = content.pageCopy?.[0] ?? {};
+
   // Slides Hero - Foco em Soluções Corporativas de Alto Impacto
   const heroItems = content.heroItems ?? [];
 
@@ -63,9 +65,7 @@ export default function Servicos({ content = {} }) {
             >
               <div className="slide-overlay" aria-hidden="true"></div>
               <div className="slide-content">
-                <span className="badge bg-primary text-white px-3 py-1 mb-3 text-uppercase fw-bold small">
-                  Consultoria Especializada
-                </span>
+                <span className="badge bg-primary text-white px-3 py-1 mb-3 text-uppercase fw-bold small">{pageText.text_001 ?? "Consultoria Especializada"} </span>
                 <h1 className="fw-bold">{item.title}</h1>
                 <p className="lead">{item.description}</p>
                 <Link 
@@ -110,11 +110,9 @@ export default function Servicos({ content = {} }) {
     <section className="especialidades-section py-5">
       <div className="container mt-5 mb-5">
         <div className="section-header text-center mb-5">
-          <span className="text-uppercase fw-bold text-primary small letter-spacing-1">Nossas Frentes de Atuação</span>
-          <h2 className="display-5 fw-bold mb-3 mt-2">Design, Tecnologia <span className="text-primary">e Educação</span></h2>
-          <p className="lead text-muted mx-auto" style={{ maxWidth: '820px' }}>
-            Na LeFul Design House, conectamos criação, desenvolvimento e aprendizagem. Nossas frentes de atuação integram pesquisa aplicada, experiências digitais, acessibilidade e formação de equipes.
-          </p>
+          <span className="text-uppercase fw-bold text-primary small letter-spacing-1">{pageText.text_002 ?? "Nossas Frentes de Atuação"}</span>
+          <h2 className="display-5 fw-bold mb-3 mt-2">{pageText.text_003 ?? "Design, Tecnologia"} <span className="text-primary">{pageText.text_004 ?? "e Educação"}</span></h2>
+          <p className="lead text-muted mx-auto" style={{ maxWidth: '820px' }}>{pageText.text_005 ?? "Na LeFul Design House, conectamos criação, desenvolvimento e aprendizagem. Nossas frentes de atuação integram pesquisa aplicada, experiências digitais, acessibilidade e formação de equipes."} </p>
         </div>
         
         <div className="row g-4">
@@ -126,7 +124,7 @@ export default function Servicos({ content = {} }) {
                 <p className="card-desc text-muted small mb-3">{area.descricao}</p>
                 
                 <div className="feature-list mb-3">
-                  <h4 className="feature-title small text-uppercase text-dark fw-bold mb-2">Entregáveis Estratégicos:</h4>
+                  <h4 className="feature-title small text-uppercase text-dark fw-bold mb-2">{pageText.text_006 ?? "Entregáveis Estratégicos:"}</h4>
                   <ul className="list-unstyled ps-0 small text-muted">
                     {area.entregaveis.map((item, i) => (
                       <li key={i} className="mb-1 d-flex align-items-center">
@@ -161,9 +159,9 @@ export default function Servicos({ content = {} }) {
     <section className="solucoes-section py-5 bg-light">
       <div className="container mt-5 mb-5">
         <div className="section-header text-center mb-5">
-          <span className="text-uppercase fw-bold text-primary small letter-spacing-1">Expertise Específica</span>
-          <h2 className="display-5 fw-bold mt-2"><span className="text-primary">Soluções</span> para Desafios Complexos</h2>
-          <p className="lead text-muted">Pacotes sob medida para engenharia de software, jurídico e times de produto</p>
+          <span className="text-uppercase fw-bold text-primary small letter-spacing-1">{pageText.text_007 ?? "Expertise Específica"}</span>
+          <h2 className="display-5 fw-bold mt-2"><span className="text-primary">{pageText.text_008 ?? "Soluções"}</span>{' '}{pageText.text_009 ?? "para Desafios Complexos"}</h2>
+          <p className="lead text-muted">{pageText.text_010 ?? "Pacotes sob medida para engenharia de software, jurídico e times de produto"}</p>
         </div>
         
         <div className="row g-4">
@@ -199,9 +197,9 @@ export default function Servicos({ content = {} }) {
       <section className="processo-section section py-5 bg-white" aria-labelledby="processo-heading">
         <div className="container mt-5 mb-5">
           <div className="section-header text-center mb-5">
-            <span className="text-uppercase fw-bold text-primary small letter-spacing-1">Metodologia Prescritiva</span>
-            <h2 id="processo-heading" className="display-5 fw-bold mt-2">Como Conduzimos Nossas <span className="text-primary">Consultorias</span></h2>
-            <p className="lead text-muted">Estrutura baseada em Design Science Research e na Engenharia da Mediação</p>
+            <span className="text-uppercase fw-bold text-primary small letter-spacing-1">{pageText.text_011 ?? "Metodologia Prescritiva"}</span>
+            <h2 id="processo-heading" className="display-5 fw-bold mt-2">{pageText.text_012 ?? "Como Conduzimos Nossas"} <span className="text-primary">{pageText.text_013 ?? "Consultorias"}</span></h2>
+            <p className="lead text-muted">{pageText.text_014 ?? "Estrutura baseada em Design Science Research e na Engenharia da Mediação"}</p>
           </div>
           
           <div className="processo-container">
@@ -232,8 +230,7 @@ export default function Servicos({ content = {} }) {
             </div>
             
             <div className="step-content p-4 bg-light rounded border shadow-sm" id={`step-content-${activeStep}`}>
-              <h4 className="fw-bold h5 mb-4 text-dark">
-                Etapas Detalhadas: {processos[activeStep].titulo}
+              <h4 className="fw-bold h5 mb-4 text-dark">{pageText.text_015 ?? "Etapas Detalhadas:"} {processos[activeStep].titulo}
               </h4>
               <ul className="list-unstyled mb-0">
                 {processos[activeStep].detalhes.map((detalhe, i) => {
@@ -264,9 +261,9 @@ export default function Servicos({ content = {} }) {
     <section className="cases-section section py-5 bg-light" aria-labelledby="cases-heading">
       <div className="container mt-5 mb-5">
         <div className="section-header text-center mb-5">
-          <span className="text-uppercase fw-bold text-primary small letter-spacing-1">Validação Pragmática</span>
-          <h2 id="cases-heading" className="display-5 fw-bold mt-2">Artefatos e <span className="text-primary">Projetos de Referência</span></h2>
-          <p className="lead text-muted">Soluções desenvolvidas e homologadas pela LeFul Design House</p>
+          <span className="text-uppercase fw-bold text-primary small letter-spacing-1">{pageText.text_016 ?? "Validação Pragmática"}</span>
+          <h2 id="cases-heading" className="display-5 fw-bold mt-2">{pageText.text_017 ?? "Artefatos e"} <span className="text-primary">{pageText.text_018 ?? "Projetos de Referência"}</span></h2>
+          <p className="lead text-muted">{pageText.text_019 ?? "Soluções desenvolvidas e homologadas pela LeFul Design House"}</p>
         </div>
         
         <div className="row g-4 justify-content-center">
@@ -295,8 +292,7 @@ export default function Servicos({ content = {} }) {
                     </div>
                   </div>
                   <div className="mt-auto">
-                    <Link to={caseItem.link} className="btn btn-outline-primary w-100 fw-bold">
-                      Conhecer Projeto <FaArrowRight className="ms-2" />
+                    <Link to={caseItem.link} className="btn btn-outline-primary w-100 fw-bold">{pageText.text_020 ?? "Conhecer Projeto"} <FaArrowRight className="ms-2" />
                     </Link>
                   </div>
                 </div>
@@ -313,9 +309,9 @@ export default function Servicos({ content = {} }) {
     <section className="depoimentos-section section py-5 text-white" style={{ backgroundColor: '#2B2E34' }} aria-labelledby="depoimentos-heading">
       <div className="container mt-5 mb-5">
         <div className="section-header text-center mb-5">
-          <span className="text-uppercase fw-bold text-info small letter-spacing-1">Reconhecimento Técnico</span>
-          <h2 id="depoimentos-heading" className="display-5 fw-bold text-white mt-2">Chancela de <span style={{ color: '#009FE3' }}>Especialistas</span></h2>
-          <p className="lead text-light opacity-75">O que dizem as principais referências nacionais em acessibilidade digital</p>
+          <span className="text-uppercase fw-bold text-info small letter-spacing-1">{pageText.text_021 ?? "Reconhecimento Técnico"}</span>
+          <h2 id="depoimentos-heading" className="display-5 fw-bold text-white mt-2">{pageText.text_022 ?? "Chancela de"} <span style={{ color: '#009FE3' }}>{pageText.text_023 ?? "Especialistas"}</span></h2>
+          <p className="lead text-light opacity-75">{pageText.text_024 ?? "O que dizem as principais referências nacionais em acessibilidade digital"}</p>
         </div>
         
         <div className="row g-4 justify-content-center">
@@ -349,20 +345,13 @@ export default function Servicos({ content = {} }) {
   const CTASection = () => (
     <section className="cta-section section py-5 bg-white" aria-labelledby="cta-heading">
       <div className="container text-center mt-5 mb-5" style={{ maxWidth: '820px' }}>
-        <h2 id="cta-heading" className="display-6 fw-bold mb-3">
-          Pronto para Adequar seu Produto Digital à <span className="text-primary">ABNT NBR 17225</span>?
+        <h2 id="cta-heading" className="display-6 fw-bold mb-3">{pageText.text_025 ?? "Pronto para Adequar seu Produto Digital à"} <span className="text-primary">{pageText.text_026 ?? "ABNT NBR 17225"}</span>?
         </h2>
-        <p className="lead text-muted mb-5">
-          Converse diretamente com o Dr. Renan de Paula Binda e solicite uma proposta para a Auditoria Express ou Workshop Metodológico CADUX ®.
-        </p>
+        <p className="lead text-muted mb-5">{pageText.text_027 ?? "Converse diretamente com o Dr. Renan de Paula Binda e solicite uma proposta para a Auditoria Express ou Workshop Metodológico CADUX ®."} </p>
         
         <div className="d-flex flex-wrap justify-content-center gap-3">
-          <Link to="/contato" className="btn btn-primary btn-lg px-4 py-3 fw-bold shadow-sm">
-            Solicitar Proposta de Auditoria
-          </Link>
-          <Link to="/academy" className="btn btn-outline-primary btn-lg px-4 py-3 fw-semibold">
-            Conhecer Metodologia CADUX ®
-          </Link>
+          <Link to={pageText.text_028 ?? "/contato"} className="btn btn-primary btn-lg px-4 py-3 fw-bold shadow-sm">{pageText.text_029 ?? "Solicitar Proposta de Auditoria"} </Link>
+          <Link to={pageText.text_030 ?? "/academy"} className="btn btn-outline-primary btn-lg px-4 py-3 fw-semibold">{pageText.text_031 ?? "Conhecer Metodologia CADUX ®"} </Link>
         </div>
       </div>
     </section>

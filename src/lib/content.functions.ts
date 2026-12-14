@@ -7,6 +7,7 @@ import {
   createPublicContentClient,
   listContent,
   requireContentAdmin,
+  updatePageTexts,
 } from "./content.server";
 import { pageSchema, saveContentSchema } from "./content-validation";
 import type { ContentPage } from "./content-config";
@@ -33,6 +34,22 @@ export const saveContent = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => saveContentSchema.parse(input))
   .handler(async ({ context, data }) => {
     await requireContentAdmin(context.supabase, context.userId);
+    if (data.section === "pageCopy") {
+      if (!data.id) throw new Error("Edite o conjunto existente de textos da página.");
+      return updatePageTexts(
+        context.supabase,
+        data.page,
+        data.id,
+        data.content as NonNullable<Json>,
+      );
+    }
+    const { data: texts, error: textsError } = await context.supabase
+      .from("page_texts")
+      .select("id")
+      .eq("id", data.id ?? "00000000-0000-0000-0000-000000000000")
+      .maybeSingle();
+    if (textsError || texts)
+      throw new Error("Os textos institucionais só podem ser alterados pelo editor de textos.");
     const values = {
       section: data.section,
       content: data.content as NonNullable<Json>,
@@ -50,6 +67,13 @@ export const deleteContent = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => z.object({ page: pageSchema, id: z.uuid() }).parse(input))
   .handler(async ({ context, data }) => {
     await requireContentAdmin(context.supabase, context.userId);
+    const { data: texts, error: textsError } = await context.supabase
+      .from("page_texts")
+      .select("id")
+      .eq("id", data.id)
+      .maybeSingle();
+    if (textsError || texts)
+      throw new Error("Os textos da página não podem ser excluídos; edite seus campos.");
     const { data: rows, error } = await context.supabase
       .from(contentTables[data.page])
       .delete()

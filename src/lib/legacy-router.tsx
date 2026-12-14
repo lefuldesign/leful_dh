@@ -5,6 +5,7 @@ import { forwardRef, type AnchorHTMLAttributes } from "react";
 type LegacyLinkProps = AnchorHTMLAttributes<HTMLAnchorElement> & { to: string; state?: unknown; replace?: boolean };
 
 export const Link = forwardRef<HTMLAnchorElement, LegacyLinkProps>(({ to, state, replace, ...rest }, ref) => {
+  if (to.startsWith("#")) return <a ref={ref} href={to} {...rest} />;
   if (/^(https?:|mailto:|tel:)/.test(to)) return <a ref={ref} href={to} {...rest} />;
   const [path, hash] = to.split("#");
   const extra = hash ? { hash } : {};

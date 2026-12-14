@@ -41,5 +41,28 @@ export async function listContent(
   if (onlyPublished) query = query.eq("published", true);
   const { data, error } = await query;
   if (error) throw new Error("Não foi possível carregar os conteúdos. Tente novamente.");
-  return data;
+  const { data: texts, error: textsError } = await client
+    .from("page_texts")
+    .select("id,content,updated_at")
+    .eq("page", page)
+    .single();
+  if (textsError) throw new Error("Não foi possível carregar os textos da página.");
+  return [{ ...texts, section: "pageCopy", position: 0, published: true }, ...data];
+}
+
+export async function updatePageTexts(
+  client: SupabaseClient<Database>,
+  page: ContentPage,
+  id: string,
+  content: NonNullable<Database["public"]["Tables"]["page_texts"]["Update"]["content"]>,
+) {
+  const { data: row, error } = await client
+    .from("page_texts")
+    .update({ content })
+    .eq("id", id)
+    .eq("page", page)
+    .select("id")
+    .single();
+  if (error) throw new Error("Não foi possível salvar os textos da página.");
+  return row;
 }
