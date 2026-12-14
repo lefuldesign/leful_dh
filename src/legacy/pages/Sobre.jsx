@@ -12,12 +12,13 @@ import {
 } from 'react-icons/fa';
 import { Link } from '@/lib/legacy-router';
 import '../Styles/Sobre.css';
+import architectureAsset from '@/assets/leful-architecture.jpg.asset.json';
 
 export default function Sobre() {
   // Tríade Estratégica do Fundador e Liderança Técnica
   const lideranca = {
     nome: "Dr. Renan de Paula Binda",
-    cargo: "Fundador & Consultor Especialista em Acessibilidade Digital e UX",
+    cargo: "Fundador · Design, Tecnologia e Educação",
     titulacao: "Doutor e Pós-Doutor em Engenharia e Gestão do Conhecimento (PPGEGC / UFSC)",
     bio: "Pesquisador do Laboratório de Mídia e Inclusão Digital (LaMiD/UFSC) e membro da Comissão de Estudo Especial de Acessibilidade da ABNT (CB-040), onde colaborou na elaboração da norma ABNT NBR 17225:2025. Com mais de 20 anos de experiência em projetos de tecnologia, lidera a LeFul unindo rigor científico, conformidade técnica e engenharia prescritiva em código para transformar a acessibilidade digital em vantagem competitiva.",
     foto: "https://uycxgjzhawzvblaqlpdc.supabase.co/storage/v1/object/public/img/Perfil_Foto2.png",
@@ -60,28 +61,36 @@ export default function Sobre() {
     }
   ];
 
-  // Pilares Metodológicos e de Governança
+  // Três frentes da casa de projetos, com acessibilidade como princípio transversal
   const pilares = [
     {
-      icone: <FaBalanceScale size={36} className="text-primary" />,
-      titulo: "Conformidade Normativa Compulsória",
-      descricao: "Domínio direto da ABNT NBR 17225:2025 e do Art. 63 da Lei Brasileira de Inclusão, mitigando passivos jurídicos e autuações do Ministério Público."
-    },
-    {
-      icone: <FaFlask size={36} className="text-primary" />,
-      titulo: "Rigor em Design Science (DSR)",
-      descricao: "Metodologias desenvolvidas e validadas por pesquisa aplicada em nível de pós-doutorado, substituindo achismos por validação empírica com usuários."
+      icone: <FaAward size={36} style={{ color: '#EB5F2C' }} />,
+      titulo: "Design",
+      descricao: "Experiência do usuário, identidade, interfaces e produtos digitais pensados desde o início para pessoas reais e diversas."
     },
     {
       icone: <FaCode size={36} className="text-primary" />,
-      titulo: "Engenharia Prescritiva em Código",
-      descricao: "Não entregamos apenas relatórios técnicos. Prescrevemos a correção em HTML5 semântico, atributos WAI-ARIA e hierarquia de foco para os desenvolvedores."
+      titulo: "Tecnologia",
+      descricao: "Desenvolvimento front-end, arquitetura de interfaces, inteligência artificial e web agêntica, com código semântico e acessível."
     },
     {
-      icone: <FaBook size={36} className="text-primary" />,
-      titulo: "Gestão do Conhecimento Inclusivo",
-      descricao: "Capacitação corporativa contínua inspirada na Espiral SECI, tornando os times de produto autônomos na prevenção de novas barreiras digitais."
+      icone: <FaBook size={36} style={{ color: '#70D0FB' }} />,
+      titulo: "Educação",
+      descricao: "Pesquisa aplicada, frameworks, cursos, livros e capacitação de equipes para que o conhecimento permaneça depois do projeto."
+    },
+    {
+      icone: <FaBalanceScale size={36} className="text-primary" />,
+      titulo: "Acessibilidade como princípio",
+      descricao: "Não é um serviço isolado: atravessa cada frente, orientada pela ABNT NBR 17225:2025, pela LBI e pelas WCAG."
     }
+  ];
+
+  // Como trabalhamos: do conceito à experiência
+  const etapas = [
+    { numero: "01", titulo: "Escutar e investigar", descricao: "Entendemos o contexto, as pessoas envolvidas e as barreiras existentes com métodos de pesquisa." },
+    { numero: "02", titulo: "Conceber e prototipar", descricao: "Design e tecnologia trabalham juntos para transformar hipóteses em soluções testáveis." },
+    { numero: "03", titulo: "Construir e validar", descricao: "Desenvolvemos, avaliamos com usuários e ajustamos com base em evidências." },
+    { numero: "04", titulo: "Compartilhar conhecimento", descricao: "Documentamos e capacitamos as equipes, tornando cada projeto também um processo educativo." }
   ];
 
   // Componente HeroSection
@@ -172,11 +181,11 @@ export default function Sobre() {
               fontSize: '0.95rem'
             }}
           >
-            Solicitar Auditoria de Conformidade
+            Iniciar um Projeto
           </Link>
           
           <a 
-            href="#lideranca" 
+            href="#como-trabalhamos" 
             className="btn px-4 py-3 fw-semibold"
             style={{ 
               backgroundColor: 'transparent', 
@@ -186,7 +195,7 @@ export default function Sobre() {
               fontSize: '0.95rem'
             }}
           >
-            Conhecer Liderança Técnica
+            Como trabalhamos
           </a>
         </div>
       </div>
@@ -259,6 +268,47 @@ export default function Sobre() {
     </section>
   );
 
+  // Componente Como Trabalhamos
+  const ComoTrabalhamos = () => (
+    <section id="como-trabalhamos" className="section bg-white py-5" aria-labelledby="como-heading">
+      <div className="container mt-5 mb-5">
+        <div className="row align-items-center g-5">
+          <div className="col-12 col-lg-5">
+            <figure className="mb-0">
+              <img
+                src={architectureAsset.url}
+                alt="Símbolo da LeFul Design House aplicado em parede de concreto com grafismos de circuito"
+                className="img-fluid rounded shadow"
+                style={{ aspectRatio: '4 / 5', objectFit: 'cover', width: '100%' }}
+                loading="lazy"
+              />
+              <figcaption className="small text-muted mt-2">Ilustração conceitual da marca LeFul.</figcaption>
+            </figure>
+          </div>
+          <div className="col-12 col-lg-7">
+            <p className="text-uppercase fw-bold small mb-2" style={{ color: '#EB5F2C', letterSpacing: '1.5px' }}>Como trabalhamos</p>
+            <h2 id="como-heading" className="fw-bold mb-3">Do conceito à experiência</h2>
+            <p className="text-muted mb-4" style={{ maxWidth: '60ch', lineHeight: '1.7' }}>
+              Cada projeto passa pelas três frentes da casa. A pesquisa orienta o design, a tecnologia dá forma
+              à solução e a educação garante que o aprendizado continue com quem vai usar e manter o resultado.
+            </p>
+            <ol className="list-unstyled row g-3 mb-0">
+              {etapas.map((etapa) => (
+                <li key={etapa.numero} className="col-12 col-sm-6">
+                  <div className="h-100 p-3 bg-light rounded border-start border-3" style={{ borderColor: '#0B6FA4' }}>
+                    <span className="fw-bold d-block mb-1" style={{ color: '#0B6FA4', fontSize: '1.4rem' }}>{etapa.numero}</span>
+                    <h3 className="h6 fw-bold mb-1">{etapa.titulo}</h3>
+                    <p className="small text-muted mb-0">{etapa.descricao}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+
   // Componente NossaHistória (Timeline de P&D)
   const NossaHistoria = () => (
     <section className="historia-section section bg-light py-5" aria-labelledby="historia-heading">
@@ -291,14 +341,14 @@ export default function Sobre() {
       <div className="container mt-5 mb-5">
         <div className="section-header text-center mb-5">
           <h2 id="valores-heading" className="fw-bold text-white">
-            Pilares de <span className="text-primary">Atuação Corporativa</span>
+            Três frentes, <span className="text-primary">um princípio</span>
           </h2>
-          <p className="text-light opacity-75 fs-5">Diretrizes que norteiam nossas auditorias, consultorias e workshops</p>
+          <p className="text-light opacity-75 fs-5">Design, Tecnologia e Educação conectados pela acessibilidade</p>
         </div>
         
         <div className="row g-4">
           {pilares.map((pilar, index) => (
-            <div key={index} className="col-12 col-md-6">
+            <div key={index} className="col-12 col-md-6 col-lg-3">
               <div className="pilar-card p-4 rounded h-100 bg-secondary bg-opacity-10 border border-secondary border-opacity-25">
                 <div className="mb-3">{pilar.icone}</div>
                 <h3 className="h5 fw-bold text-white mb-2">{pilar.titulo}</h3>
@@ -319,7 +369,7 @@ export default function Sobre() {
           <h2 id="diferenciais-heading" className="fw-bold">
             Por que Escolher a <span className="text-primary">LeFul Design House</span>?
           </h2>
-          <p className="text-muted fs-5">A única consultoria com lastro simultâneo em pesquisa Qualis A, regulação ABNT e esteira de software</p>
+          <p className="text-muted fs-5">Pesquisa, normas técnicas e desenvolvimento na mesma casa de projetos</p>
         </div>
         
         <div className="row g-4">
@@ -374,17 +424,17 @@ export default function Sobre() {
     <section className="sobre-cta-section section bg-light py-5" aria-labelledby="sobre-cta-heading">
       <div className="container text-center mt-5 mb-5" style={{ maxWidth: '800px' }}>
         <h2 id="sobre-cta-heading" className="fw-bold mb-4">
-          Pronto para Transformar seu Produto Digital e Garantir Acessibilidade Real?
+          Vamos criar o seu próximo projeto?
         </h2>
         <p className="lead text-muted mb-5 mt-3">
-          Converse diretamente com o Dr. Renan de Paula Binda e descubra como formatar uma auditoria de conformidade ou treinamento in-company para sua equipe.
+          Converse com a LeFul sobre produtos digitais, tecnologia ou formação de equipes. Construímos juntos o escopo certo para o seu desafio.
         </p>
         
         <div className="d-flex justify-content-center gap-3 flex-wrap">
           <Link to="/contato" className="btn btn-primary btn-lg px-4 py-3 fw-bold">
-            Fale com o Especialista
+            Iniciar um Projeto
           </Link>
-          <Link to="/projetos" className="btn btn-outline-primary btn-lg px-4 py-3 fw-semibold">
+          <Link to="/servicos" className="btn btn-outline-primary btn-lg px-4 py-3 fw-semibold">
             Conheça Nossos Serviços
           </Link>
         </div>
@@ -395,9 +445,10 @@ export default function Sobre() {
   return (
     <main className="sobre-page" aria-label="Página Sobre">
       <HeroSection />
+      <NossosValores />
+      <ComoTrabalhamos />
       <LiderancaTecnica />
       <NossaHistoria />
-      <NossosValores />
       <Diferenciais />
       <CTASection />
     </main>
