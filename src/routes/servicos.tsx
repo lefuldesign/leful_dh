@@ -1,7 +1,13 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { publicContentOptions, groupContent } from "@/lib/content.functions";
+import { ContentError, ContentNotFound } from "@/components/admin/ContentError";
 import { createFileRoute } from "@tanstack/react-router";
 import Page from "@/legacy/pages/Servicos.jsx";
 
 export const Route = createFileRoute("/servicos")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(publicContentOptions("servicos")),
+  errorComponent: ContentError,
+  notFoundComponent: ContentNotFound,
   head: () => ({
     meta: [
       { title: "Serviços | LeFul" },
@@ -16,5 +22,6 @@ export const Route = createFileRoute("/servicos")({
 });
 
 function ServicosPage() {
-  return <Page />;
+  const { data } = useSuspenseQuery(publicContentOptions("servicos"));
+  return <Page content={groupContent(data)} />;
 }

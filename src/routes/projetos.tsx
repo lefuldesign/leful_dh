@@ -1,7 +1,13 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { publicContentOptions, groupContent } from "@/lib/content.functions";
+import { ContentError, ContentNotFound } from "@/components/admin/ContentError";
 import { createFileRoute } from "@tanstack/react-router";
 import Page from "@/legacy/pages/Projetos.jsx";
 
 export const Route = createFileRoute("/projetos")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(publicContentOptions("projetos")),
+  errorComponent: ContentError,
+  notFoundComponent: ContentNotFound,
   head: () => ({
     meta: [
       { title: "Projetos | LeFul" },
@@ -16,5 +22,6 @@ export const Route = createFileRoute("/projetos")({
 });
 
 function ProjetosPage() {
-  return <Page />;
+  const { data } = useSuspenseQuery(publicContentOptions("projetos"));
+  return <Page content={groupContent(data)} />;
 }

@@ -48,8 +48,11 @@ import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated
 import { Route as AcademyIndexRouteImport } from './routes/academy.index'
 import { Route as AcademyArtigowebagenticaRouteImport } from './routes/academy.artigowebagentica'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
+import { Route as AuthenticatedAdminAcademyRouteImport } from './routes/_authenticated/admin.academy'
 import { Route as AuthenticatedAdminDesignSystemRouteImport } from './routes/_authenticated/admin.design-system'
 import { Route as AuthenticatedAdminIdentidadeVisualRouteImport } from './routes/_authenticated/admin.identidade-visual'
+import { Route as AuthenticatedAdminProjetosRouteImport } from './routes/_authenticated/admin.projetos'
+import { Route as AuthenticatedAdminServicosRouteImport } from './routes/_authenticated/admin.servicos'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -246,6 +249,12 @@ const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedAdminRoute,
 } as any)
+const AuthenticatedAdminAcademyRoute =
+  AuthenticatedAdminAcademyRouteImport.update({
+    id: '/academy',
+    path: '/academy',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminDesignSystemRoute =
   AuthenticatedAdminDesignSystemRouteImport.update({
     id: '/design-system',
@@ -256,6 +265,18 @@ const AuthenticatedAdminIdentidadeVisualRoute =
   AuthenticatedAdminIdentidadeVisualRouteImport.update({
     id: '/identidade-visual',
     path: '/identidade-visual',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminProjetosRoute =
+  AuthenticatedAdminProjetosRouteImport.update({
+    id: '/projetos',
+    path: '/projetos',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminServicosRoute =
+  AuthenticatedAdminServicosRouteImport.update({
+    id: '/servicos',
+    path: '/servicos',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 
@@ -297,8 +318,11 @@ export interface FileRoutesByFullPath {
   '/perfil': typeof AuthenticatedPerfilRoute
   '/academy/artigowebagentica': typeof AcademyArtigowebagenticaRoute
   '/academy/': typeof AcademyIndexRoute
+  '/admin/academy': typeof AuthenticatedAdminAcademyRoute
   '/admin/design-system': typeof AuthenticatedAdminDesignSystemRoute
   '/admin/identidade-visual': typeof AuthenticatedAdminIdentidadeVisualRoute
+  '/admin/projetos': typeof AuthenticatedAdminProjetosRoute
+  '/admin/servicos': typeof AuthenticatedAdminServicosRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesByTo {
@@ -338,8 +362,11 @@ export interface FileRoutesByTo {
   '/perfil': typeof AuthenticatedPerfilRoute
   '/academy/artigowebagentica': typeof AcademyArtigowebagenticaRoute
   '/academy': typeof AcademyIndexRoute
+  '/admin/academy': typeof AuthenticatedAdminAcademyRoute
   '/admin/design-system': typeof AuthenticatedAdminDesignSystemRoute
   '/admin/identidade-visual': typeof AuthenticatedAdminIdentidadeVisualRoute
+  '/admin/projetos': typeof AuthenticatedAdminProjetosRoute
+  '/admin/servicos': typeof AuthenticatedAdminServicosRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRoutesById {
@@ -382,8 +409,11 @@ export interface FileRoutesById {
   '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
   '/academy/artigowebagentica': typeof AcademyArtigowebagenticaRoute
   '/academy/': typeof AcademyIndexRoute
+  '/_authenticated/admin/academy': typeof AuthenticatedAdminAcademyRoute
   '/_authenticated/admin/design-system': typeof AuthenticatedAdminDesignSystemRoute
   '/_authenticated/admin/identidade-visual': typeof AuthenticatedAdminIdentidadeVisualRoute
+  '/_authenticated/admin/projetos': typeof AuthenticatedAdminProjetosRoute
+  '/_authenticated/admin/servicos': typeof AuthenticatedAdminServicosRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
 }
 export interface FileRouteTypes {
@@ -426,8 +456,11 @@ export interface FileRouteTypes {
     | '/perfil'
     | '/academy/artigowebagentica'
     | '/academy/'
+    | '/admin/academy'
     | '/admin/design-system'
     | '/admin/identidade-visual'
+    | '/admin/projetos'
+    | '/admin/servicos'
     | '/admin/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -467,8 +500,11 @@ export interface FileRouteTypes {
     | '/perfil'
     | '/academy/artigowebagentica'
     | '/academy'
+    | '/admin/academy'
     | '/admin/design-system'
     | '/admin/identidade-visual'
+    | '/admin/projetos'
+    | '/admin/servicos'
     | '/admin'
   id:
     | '__root__'
@@ -510,8 +546,11 @@ export interface FileRouteTypes {
     | '/_authenticated/perfil'
     | '/academy/artigowebagentica'
     | '/academy/'
+    | '/_authenticated/admin/academy'
     | '/_authenticated/admin/design-system'
     | '/_authenticated/admin/identidade-visual'
+    | '/_authenticated/admin/projetos'
+    | '/_authenticated/admin/servicos'
     | '/_authenticated/admin/'
   fileRoutesById: FileRoutesById
 }
@@ -829,6 +868,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIndexRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/academy': {
+      id: '/_authenticated/admin/academy'
+      path: '/academy'
+      fullPath: '/admin/academy'
+      preLoaderRoute: typeof AuthenticatedAdminAcademyRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/design-system': {
       id: '/_authenticated/admin/design-system'
       path: '/design-system'
@@ -843,19 +889,39 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIdentidadeVisualRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/projetos': {
+      id: '/_authenticated/admin/projetos'
+      path: '/projetos'
+      fullPath: '/admin/projetos'
+      preLoaderRoute: typeof AuthenticatedAdminProjetosRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/servicos': {
+      id: '/_authenticated/admin/servicos'
+      path: '/servicos'
+      fullPath: '/admin/servicos'
+      preLoaderRoute: typeof AuthenticatedAdminServicosRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
   }
 }
 
 interface AuthenticatedAdminRouteChildren {
+  AuthenticatedAdminAcademyRoute: typeof AuthenticatedAdminAcademyRoute
   AuthenticatedAdminDesignSystemRoute: typeof AuthenticatedAdminDesignSystemRoute
   AuthenticatedAdminIdentidadeVisualRoute: typeof AuthenticatedAdminIdentidadeVisualRoute
+  AuthenticatedAdminProjetosRoute: typeof AuthenticatedAdminProjetosRoute
+  AuthenticatedAdminServicosRoute: typeof AuthenticatedAdminServicosRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
+  AuthenticatedAdminAcademyRoute: AuthenticatedAdminAcademyRoute,
   AuthenticatedAdminDesignSystemRoute: AuthenticatedAdminDesignSystemRoute,
   AuthenticatedAdminIdentidadeVisualRoute:
     AuthenticatedAdminIdentidadeVisualRoute,
+  AuthenticatedAdminProjetosRoute: AuthenticatedAdminProjetosRoute,
+  AuthenticatedAdminServicosRoute: AuthenticatedAdminServicosRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
 }
 

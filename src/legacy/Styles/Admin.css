@@ -50,3 +50,12 @@
   .lf-auth-form{padding:1.5rem!important}
   .lf-auth-heading{font-size:1.65rem}
 }
+
+/* Gerenciadores editoriais — mesmos tokens e controles Bootstrap da marca. */
+.lf-cms-main{max-width:1400px;margin-inline:auto}
+.lf-cms-row{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.25rem}
+.lf-cms-row-copy{min-width:0;flex:1}
+.lf-cms-row h3{overflow-wrap:anywhere;line-height:1.5}
+.lf-cms-main .form-control,.lf-cms-main .form-select{min-height:44px}
+.lf-cms-main textarea{line-height:1.6}
+@media(max-width:767.98px){.lf-cms-row{align-items:flex-start;flex-direction:column}.lf-cms-main{padding-inline:1rem}.lf-cms-main .display-6{font-size:1.9rem}}

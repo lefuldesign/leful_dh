@@ -8,6 +8,13 @@
       "when": 1796575273170,
       "tag": "0000_create_private_user_profiles",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797250436140,
+      "tag": "0001_create_three_content_managers",
+      "breakpoints": true
     }
   ]
 }

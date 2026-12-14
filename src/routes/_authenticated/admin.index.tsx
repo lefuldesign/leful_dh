@@ -6,9 +6,9 @@ export const Route = createFileRoute("/_authenticated/admin/")({
   head: () => ({
     meta: [
       { title: "Administração | LeFul" },
-      { name: "description", content: "Painel restrito dos manuais e recursos de marca da LeFul Design House." },
+      { name: "description", content: "Painel de gestão dos conteúdos e recursos de marca da LeFul Design House." },
       { property: "og:title", content: "Administração | LeFul" },
-      { property: "og:description", content: "Painel restrito dos manuais e recursos de marca da LeFul Design House." },
+      { property: "og:description", content: "Painel de gestão dos conteúdos e recursos de marca da LeFul Design House." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
@@ -40,6 +40,13 @@ function AdminDashboard() {
           <Link to="/perfil" className="btn btn-outline-primary">Editar meu perfil</Link>
         </div>
 
+        <div className="row g-4 mb-5">
+          {[
+            { title:"Serviços", to:"/admin/servicos", description:"Destaques, especialidades, soluções, processos, cases e depoimentos." },
+            { title:"Projetos", to:"/admin/projetos", description:"Portfólio com categorias, instituições, registros, imagens e entregáveis." },
+            { title:"Academy", to:"/admin/academy", description:"Publicações, livros, frameworks e vitrine de cursos e workshops." },
+          ].map(item => <div className="col-lg-4" key={item.title}><article className="card h-100 lf-admin-card"><div className="card-body p-4 d-flex flex-column"><span className="small text-primary fw-bold mb-3">Conteúdo editorial</span><h3 className="h4 fw-bold">{item.title}</h3><p>{item.description}</p><Link to={item.to} className="btn btn-outline-primary mt-auto">Gerenciar {item.title}</Link></div></article></div>)}
+        </div>
         <div className="row g-4">
           <div className="col-lg-6">
             <article className="card h-100 shadow-sm lf-admin-card lf-corner">

@@ -12,70 +12,13 @@ import {
 } from 'react-icons/fa';
 import '../Styles/Academy.css';
 
-function Academy() {
+function Academy({ content = {} }) {
   // Publicações Reais extraídas do Currículo Lattes e Periódicos Qualis A
-  const publicacoes = [
-    {
-      tipo: "Artigo em Periódico (Qualis A2)",
-      ano: "2025",
-      titulo: "Theoretical Model and Playful Practice: A Pathway to Digital Accessibility",
-      veiculo: "Infodesign - Revista Brasileira de Design da Informação (SBDI)",
-      descricao: "Articulação entre Design Science Research, o modelo multidimensional de 5 dimensões e a gamificação aplicada no jogo analógico e digital Jornada da Acessibilidade.",
-      link: "https://www.infodesign.org.br/infodesign/article/view/1238",
-      destaque: "Qualis A2"
-    },
-    {
-      tipo: "Livro Publicado",
-      ano: "2026",
-      titulo: "Janelas para o Futuro: Acessibilidade Digital e Tecnologias para a Inclusão",
-      veiculo: "UFSC (170 p. il., gráfis)",
-      descricao: "Obra de referência com prefácio de Reinaldo Ferraz (NIC.br/W3C). Sistematiza a Mídia do Conhecimento e a Engenharia da Mediação desenvolvidas no LaMiD/PPGEGC/UFSC.",
-      link: "https://lamid.paginas.ufsc.br/janelas-para-o-futuro/",
-      destaque: "Prefácio NIC.br"
-    },
-    {
-      tipo: "Capítulo de Livro",
-      ano: "2025",
-      titulo: "Integração da Norma ABNT NBR 17225:2025 e o CADUX: Caminhos para a Inclusão e Experiência de Uso",
-      veiculo: "Perspectivas da Inclusão (Editora Pimenta Cultural)",
-      descricao: "Mapeamento prescritivo que traduz os 156 critérios da norma técnica nacional em requisitos de experiência do usuário (UX) nas cartas metodológicas.",
-      link:"https://lamid.paginas.ufsc.br/perspectivas-da-inclusao/",
-      //link: "https://www.pimentacultural.com/livro/perspectivas-inclusao/",
-      destaque: "Norma ABNT"
-    },
-    {
-      tipo: "Artigo em Periódico (Qualis A3)",
-      ano: "2024",
-      titulo: "CADUX - Cartas de Acessibilidade Digital para Experiência de Uso",
-      veiculo: "Revista Brasileira de Expressão Gráfica (RBEG)",
-      descricao: "Validação do framework conceitual registrado junto ao INPI (Reg. 934006750), detalhando as heurísticas de aplicação para criadores de recursos digitais.",
-      link: "https://rbeg.net/index.php/rbeg/article/view/193",
-      //https://rbeg.net/index.php/rbeg/article/view/193/314
-      destaque: "INPI 934006750"
-    }
-  ];
+  const publicacoes = content.publicacoes ?? [];
 
   // Eixos Metodológicos e Pesquisa Aplicada
-  const modelos = [
-    {
-      numero: "01",
-      titulo: "Framework CADUX (5 Dimensões de UX)",
-      descricao: "Experiência inclusiva além da conformidade técnica através de 5 dimensões integradas: Acessibilidade, Usabilidade, Funcionalidade, Emoção e Valor. Registro concedido no INPI.",
-      aplicacao: "Auditorias de experiência, discovery de produto e esteira de UI/UX corporativa."
-    },
-    {
-      numero: "02",
-      titulo: "Sistemas Inteligentes de Mediação (SIM)",
-      descricao: "Modelagem da Mídia do Conhecimento dotada de autonomia processual (tríade Sensação, Associação e Síntese), em que a acessibilidade é a medida de inteligência do sistema.",
-      aplicacao: "Ambientes virtuais de aprendizagem acessíveis, governança para Web Agêntica e agentes de IA."
-    },
-    {
-      numero: "03",
-      titulo: "Design Science Research (DSR)",
-      descricao: "Abordagem metodológica orientada à criação e avaliação de artefatos prescritivos e tecnológicos que resolvem problemas reais de exclusão digital na sociedade.",
-      aplicacao: "Validação empírica de protótipos, teses aplicadas e transferência de tecnologia UFSC."
-    }
-  ];
+  const modelos = content.modelos ?? [];
+  const workshops = content.workshops ?? [];
 
   return (
     <main>
@@ -226,6 +169,7 @@ function Academy() {
         </section>
 
         {/* Seção Modelos e Frameworks Proprietários */}
+        {modelos.length > 0 && (
         <section 
           id="modelos"
           style={{ padding: '5rem 0', backgroundColor: '#2B2E34', color: 'white' }}
@@ -264,8 +208,10 @@ function Academy() {
             </div>
           </div>
         </section>
+        )}
 
         {/* Seção Publicações de Alto Impacto (Lattes Validado) */}
+        {publicacoes.length > 0 && (
         <section 
           id="publicacoes"
           className="py-5"
@@ -304,11 +250,12 @@ function Academy() {
                     </div>
                     <h3 className="h6 fw-bold mb-2 text-dark" style={{ minHeight: '44px' }}>{pub.titulo}</h3>
                     <p className="small text-primary fw-semibold mb-2">{pub.veiculo}</p>
+                    {pub.autores && <p className="small text-muted">{pub.autores}</p>}
                     <p className="small text-muted mb-3" style={{ lineHeight: '1.5' }}>
                       {pub.descricao}
                     </p>
                     <div className="mt-auto">
-                      <a 
+                      {pub.link && <a 
                         href={pub.link} 
                         target="_blank" 
                         rel="noopener noreferrer"
@@ -316,7 +263,8 @@ function Academy() {
                         style={{ color: '#009FE3' }}
                       >
                         Acessar Documento Oficial <FaExternalLinkAlt className="ms-1" size={11} />
-                      </a>
+                      </a>}
+                      {pub.arquivo_url && <a href={pub.arquivo_url} target="_blank" rel="noopener noreferrer" className="d-block mt-2 small fw-bold">Abrir arquivo ou EPUB</a>}
                     </div>
                   </div>
                 </div>
@@ -324,8 +272,10 @@ function Academy() {
             </div>
           </div>
         </section>
+        )}
 
         {/* Seção Workshops e Capacitações In-Company */}
+        {workshops.length > 0 && (
         <section 
           id="workshops"
           className="py-5"
@@ -344,62 +294,28 @@ function Academy() {
             </div>
             
             <div className="row g-4 justify-content-center">
-              {/* Workshop 1 */}
-              <div className="col-lg-6">
-                <div className="card border-0 shadow-sm h-100 rounded overflow-hidden">
-                  <div className="p-4" style={{ backgroundColor: '#2B2E34', color: 'white' }}>
-                    <span className="badge bg-primary mb-2">Formação In-Company (4h ou 8h)</span>
-                    <h3 className="h4 fw-bold text-white mb-2">Implementando a ABNT NBR 17225 com o Framework CADUX</h3>
-                    <p className="small text-light opacity-75 mb-0">
-                      Capacitação prática para times de Produto, Design System e Engenharia de Software.
-                    </p>
-                  </div>
-                  <div className="card-body p-4 bg-white">
-                    <ul className="small text-muted mb-4 ps-3" style={{ lineHeight: '1.7' }}>
-                      <li>Desdobramento dos 156 critérios da norma nacional em requisitos de backlog (Jira/GitHub).</li>
-                      <li>Simulação de barreiras com personas cegas, surdas, neurodivergentes e idosas.</li>
-                      <li>Aplicação do baralho físico ou digital CADUX nas 5 dimensões de experiência inclusiva.</li>
-                      <li>Análise e refatoração de código ao vivo (HTML5 semântico e atributos WAI-ARIA).</li>
-                    </ul>
-                    <Link 
-                      to="/contato" 
-                      className="btn btn-outline-primary btn-sm px-4 py-2 fw-bold"
-                    >
-                      Solicitar Proposta de Treinamento
-                    </Link>
+              {workshops.map((workshop) => (
+                <div className="col-lg-6" key={workshop.id}>
+                  <div className="card border-0 shadow-sm h-100 rounded overflow-hidden">
+                    <div className="p-4" style={{ backgroundColor: '#2B2E34', color: 'white' }}>
+                      <span className="badge bg-primary mb-2">{workshop.tipo}</span>
+                      <h3 className="h4 fw-bold text-white mb-2">{workshop.titulo}</h3>
+                      <p className="small text-light mb-0">{workshop.descricao}</p>
+                    </div>
+                    <div className="card-body p-4 bg-white d-flex flex-column">
+                      {(workshop.carga_horaria || workshop.modalidade) && <p className="small text-primary fw-semibold">{[workshop.carga_horaria, workshop.modalidade].filter(Boolean).join(' · ')}</p>}
+                      <ul className="small text-muted mb-4 ps-3" style={{ lineHeight: '1.7' }}>
+                        {workshop.itens.map((item,idx) => <li key={idx}>{item}</li>)}
+                      </ul>
+                      {workshop.cta.link && workshop.cta.texto && <Link to={workshop.cta.link} className="btn btn-outline-primary btn-sm px-4 py-2 fw-bold mt-auto align-self-start">{workshop.cta.texto}</Link>}
+                    </div>
                   </div>
                 </div>
-              </div>
-              
-              {/* Workshop 2 */}
-              <div className="col-lg-6">
-                <div className="card border-0 shadow-sm h-100 rounded overflow-hidden">
-                  <div className="p-4" style={{ backgroundColor: '#0B6FA4', color: 'white' }}>
-                    <span className="badge bg-dark mb-2">Simulação Interativa (Serious Game)</span>
-                    <h3 className="h4 fw-bold text-white mb-2">Simulador Gamificado 'Jornada da Acessibilidade'</h3>
-                    <p className="small text-white opacity-90 mb-0">
-                      Dinâmica contemplada no Edital Fábrica de Jogos da SINOVA/UFSC para sensibilização e tomada de decisão ágil.
-                    </p>
-                  </div>
-                  <div className="card-body p-4 bg-white">
-                    <ul className="small text-muted mb-4 ps-3" style={{ lineHeight: '1.7' }}>
-                      <li>Modo multiplayer em tempo real com facilitação técnica e agentes autônomos.</li>
-                      <li>Resolução colaborativa de 36 cenários-desafio reais de interfaces digitais.</li>
-                      <li>Cálculo dinâmico do Índice de Inclusão da equipe e emissão de laudo de sessão.</li>
-                      <li>Vivência empática e eliminação do capacitismo estrutural em processos de ideação.</li>
-                    </ul>
-                    <Link 
-                      to="/contato" 
-                      className="btn btn-outline-primary btn-sm px-4 py-2 fw-bold"
-                    >
-                      Agendar Dinâmica para Equipe
-                    </Link>
-                  </div>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
         </section>
+        )}
 
         {/* CTA Institucional / Cooperação Científica */}
         <section 

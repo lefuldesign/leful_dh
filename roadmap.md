@@ -5,10 +5,20 @@
 - [x] Refinar cartão de login sem alterar autenticação nem criar visitantes.
 - [x] Atualizar introduções e apresentação de Sobre, Serviços, Projetos e Academy.
 - [x] Planejar evolução por página e futura separação entre visitantes e administração em .lovable/plan.md.
-- [ ] Cadastro do proprietário: aguarda criação segura de conta e nova senha pelo proprietário.
+- [x] Permissão administrativa concedida à conta existente leful.contato@gmail.com, escolhida pelo proprietário.
 - [ ] Manual: medidas propostas aguardam validação do proprietário com o manual oficial.
 - [x] Etapa 4.1: página Sobre reorganizada (três frentes, como trabalhamos, CTAs).
-- [ ] Etapa 4.2–4.4: Serviços, Projetos e Academy.
+- [x] Etapa 4.2–4.4: infraestrutura editorial conjunta de Serviços, Projetos e Academy.
+- [ ] Reformulação aprofundada das três páginas: aguarda escopos e evidências oficiais do proprietário.
+- [ ] Edição das introduções, títulos de seção e CTAs institucionais: fora dos gerenciadores de itens desta etapa.
+- [ ] LMS completo, editor Word/EPUB, arquivos privados e contas de alunos/visitantes: etapas posteriores solicitadas, aguardam definição funcional e materiais oficiais.
 - [ ] Revisão editorial aprofundada: escopos reais, comprovação de métricas e vínculos aguardam informações do proprietário.
 - [ ] Contas de visitantes: etapa futura solicitada; aguarda definição de quem aprova acesso e quais conteúdos serão privados. Não abrir cadastro antes de implementar autorização administrativa.
 - [ ] Leitor EPUB dos módulos 4 e 5: materiais e leitura completa ainda não validados; aguarda arquivos oficiais e etapa funcional específica.
+
+## Estrutura editorial conjunta
+- [x] Criar tabelas e importar os blocos originais de Serviços, Projetos e Academy.
+- [x] Conceder administração à conta escolhida: leful.contato@gmail.com.
+- [x] Criar três gerenciadores com campos específicos, publicação, ordenação e exclusão.
+- [x] Conectar os blocos das páginas públicas aos conteúdos gerenciados.
+- [x] Testar edição, persistência, publicação e proteção contra acesso sem permissão.

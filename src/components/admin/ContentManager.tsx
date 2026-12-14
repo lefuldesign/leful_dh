@@ -1,0 +1,352 @@
+import { useState, type FormEvent } from "react";
+import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { Link } from "@tanstack/react-router";
+import { contentConfig, type ContentPage, type ContentField } from "@/lib/content-config";
+import {
+  adminContentOptions,
+  deleteContent,
+  saveContent,
+  type ContentRow,
+} from "@/lib/content.functions";
+import {
+  contentTitle,
+  readField,
+  writeField,
+  iconNames,
+  styleNames,
+  type SaveContentInput,
+} from "@/lib/content-validation";
+
+type Draft = SaveContentInput;
+function recordContent(row: ContentRow): Record<string, unknown> {
+  return row.content && typeof row.content === "object" && !Array.isArray(row.content)
+    ? structuredClone(row.content)
+    : {};
+}
+export default function ContentManager({ page }: { page: ContentPage }) {
+  const definition = contentConfig[page];
+  const { data: rows } = useSuspenseQuery(adminContentOptions(page));
+  const queryClient = useQueryClient();
+  const [draft, setDraft] = useState<Draft | null>(null);
+  const [removing, setRemoving] = useState<ContentRow | null>(null);
+  const [notice, setNotice] = useState("");
+  const save = useServerFn(saveContent);
+  const remove = useServerFn(deleteContent);
+  const refresh = async () => {
+    await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ["admin-content", page] }),
+      queryClient.invalidateQueries({ queryKey: ["public-content", page] }),
+    ]);
+  };
+  const saveMutation = useMutation({
+    mutationFn: save,
+    onSuccess: async () => {
+      await refresh();
+      setDraft(null);
+      setNotice("Conteúdo salvo.");
+    },
+  });
+  const deleteMutation = useMutation({
+    mutationFn: remove,
+    onSuccess: async () => {
+      await refresh();
+      setRemoving(null);
+      setNotice("Conteúdo excluído.");
+    },
+  });
+  const busy = saveMutation.isPending || deleteMutation.isPending;
+  const begin = (section: string, row?: ContentRow) => {
+    saveMutation.reset();
+    deleteMutation.reset();
+    setNotice("");
+    const content = row ? recordContent(row) : {};
+    if (!row)
+      for (const field of definition.sections[section]?.fields ?? []) {
+        writeField(
+          content,
+          field.key,
+          field.kind === "lines"
+            ? []
+            : field.kind === "number"
+              ? 5
+              : field.kind === "color"
+                ? "#009FE3"
+                : field.kind === "icon"
+                  ? "FaShieldAlt"
+                  : field.kind === "style"
+                    ? "bg-primary"
+                    : "",
+        );
+      }
+    setDraft({
+      page,
+      section,
+      content,
+      position:
+        row?.position ??
+        Math.min(
+          100000,
+          Math.max(-10, ...rows.filter((r) => r.section === section).map((r) => r.position)) + 10,
+        ),
+      published: row?.published ?? false,
+      ...(row ? { id: row.id } : {}),
+    });
+  };
+  const update = (field: ContentField, value: string) => {
+    if (!draft) return;
+    const content = structuredClone(draft.content);
+    writeField(
+      content,
+      field.key,
+      field.kind === "lines" ? value.split("\n") : field.kind === "number" ? Number(value) : value,
+    );
+    setDraft({ ...draft, content });
+  };
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    if (draft) saveMutation.mutate({ data: draft });
+  };
+  const selected = draft ? definition.sections[draft.section] : null;
+  return (
+    <main className="lf-cms-main container-fluid px-lg-5 py-5">
+      <header className="mb-5">
+        <span className="lf-badge lf-badge-blue mb-3">Gestão de conteúdo</span>
+        <h1 className="display-6 fw-bold mt-3">Gerenciar {definition.label}</h1>
+        <p className="lead">{definition.description}</p>
+        <Link
+          to={page === "servicos" ? "/servicos" : page === "projetos" ? "/projetos" : "/academy"}
+          className="btn btn-outline-primary"
+        >
+          Ver página pública
+        </Link>
+      </header>
+      <p className="alert alert-light border">
+        Novos itens começam em rascunho. A ordem menor aparece primeiro em cada bloco. Revise
+        afirmações, métricas e referências antes de publicar.
+      </p>
+      {notice && (
+        <p className="alert alert-success" role="status">
+          {notice}
+        </p>
+      )}
+      {draft && selected ? (
+        <section className="card lf-admin-card mb-5" aria-labelledby="content-editor-title">
+          <div className="card-body p-4">
+            <h2 id="content-editor-title" className="h4 fw-bold">
+              {draft.id ? "Editar" : "Novo conteúdo"} · {selected.label}
+            </h2>
+            <form onSubmit={submit}>
+              <fieldset disabled={busy}>
+                <div className="row g-3 mt-2">
+                  {selected.fields.map((field) => {
+                    const raw = readField(draft.content, field.key);
+                    const value = Array.isArray(raw) ? raw.join("\n") : String(raw ?? "");
+                    const id = `content-${field.key}`;
+                    return (
+                      <div
+                        className={
+                          field.kind === "textarea" || field.kind === "lines"
+                            ? "col-12"
+                            : "col-12 col-lg-6"
+                        }
+                        key={field.key}
+                      >
+                        <label htmlFor={id} className="form-label fw-semibold">
+                          {field.label}
+                          {field.required ? " *" : ""}
+                        </label>
+                        {field.kind === "lines" || field.kind === "textarea" ? (
+                          <textarea
+                            id={id}
+                            className="form-control"
+                            rows={4}
+                            value={value}
+                            required={field.required}
+                            onChange={(e) => update(field, e.target.value)}
+                          />
+                        ) : field.kind === "icon" || field.kind === "style" ? (
+                          <select
+                            id={id}
+                            className="form-select"
+                            value={value}
+                            onChange={(e) => update(field, e.target.value)}
+                          >
+                            {(field.kind === "icon" ? iconNames : styleNames).map((option) => (
+                              <option key={option} value={option}>
+                                {option}
+                              </option>
+                            ))}
+                          </select>
+                        ) : (
+                          <input
+                            id={id}
+                            className="form-control"
+                            type={field.kind === "number" ? "number" : "text"}
+                            min={field.kind === "number" ? 1 : undefined}
+                            max={field.kind === "number" ? 5 : undefined}
+                            value={value}
+                            required={field.required}
+                            onChange={(e) => update(field, e.target.value)}
+                          />
+                        )}
+                        {field.kind === "lines" && (
+                          <small className="text-muted">Um item por linha.</small>
+                        )}
+                      </div>
+                    );
+                  })}
+                  <div className="col-12 col-lg-6">
+                    <label htmlFor="content-order" className="form-label fw-semibold">
+                      Ordem de exibição
+                    </label>
+                    <input
+                      id="content-order"
+                      className="form-control"
+                      type="number"
+                      min={0}
+                      max={100000}
+                      required
+                      value={draft.position}
+                      onChange={(e) => setDraft({ ...draft, position: Number(e.target.value) })}
+                    />
+                  </div>
+                  <div className="col-12">
+                    <div className="form-check">
+                      <input
+                        id="content-published"
+                        type="checkbox"
+                        className="form-check-input"
+                        checked={draft.published}
+                        onChange={(e) => setDraft({ ...draft, published: e.target.checked })}
+                      />
+                      <label htmlFor="content-published" className="form-check-label">
+                        Publicado na página pública
+                      </label>
+                    </div>
+                  </div>
+                </div>
+                <div className="d-flex flex-wrap gap-2 mt-4">
+                  <button className="btn btn-primary" type="submit">
+                    {saveMutation.isPending ? "Salvando…" : "Salvar conteúdo"}
+                  </button>
+                  <button
+                    className="btn btn-outline-secondary"
+                    type="button"
+                    onClick={() => setDraft(null)}
+                  >
+                    Cancelar edição
+                  </button>
+                </div>
+              </fieldset>
+              {saveMutation.error && (
+                <p className="alert alert-danger mt-3" role="alert">
+                  {saveMutation.error instanceof Error
+                    ? saveMutation.error.message
+                    : "Não foi possível salvar."}
+                </p>
+              )}
+            </form>
+          </div>
+        </section>
+      ) : null}
+      {removing && (
+        <section className="alert alert-danger" aria-labelledby="delete-content-title">
+          <h2 id="delete-content-title" className="h5">
+            Excluir conteúdo?
+          </h2>
+          <p>
+            {contentTitle(page, removing.section, recordContent(removing))}. Esta ação não pode ser
+            desfeita.
+          </p>
+          <div className="d-flex gap-2">
+            <button
+              className="btn btn-danger"
+              disabled={busy}
+              onClick={() => deleteMutation.mutate({ data: { page, id: removing.id } })}
+            >
+              Confirmar exclusão
+            </button>
+            <button
+              className="btn btn-outline-dark"
+              disabled={busy}
+              onClick={() => setRemoving(null)}
+            >
+              Cancelar exclusão
+            </button>
+          </div>
+          {deleteMutation.error && (
+            <p role="alert" className="mt-3">
+              {deleteMutation.error instanceof Error
+                ? deleteMutation.error.message
+                : "Não foi possível excluir."}
+            </p>
+          )}
+        </section>
+      )}
+      {Object.entries(definition.sections).map(([key, section]) => (
+        <section className="mb-5" key={key} aria-label={section.label}>
+          <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+            <h2 className="h4 fw-bold mb-0">{section.label}</h2>
+            <button
+              type="button"
+              className="btn btn-outline-primary"
+              disabled={busy || draft !== null}
+              onClick={() => begin(key)}
+            >
+              Adicionar em {section.label}
+            </button>
+          </div>
+          <div className="list-group">
+            {rows
+              .filter((row) => row.section === key)
+              .map((row) => (
+                <article
+                  key={row.id}
+                  data-testid={`content-row-${row.id}`}
+                  className="list-group-item lf-cms-row"
+                >
+                  <div className="lf-cms-row-copy">
+                    <h3 className="h6 fw-bold mb-2">
+                      {contentTitle(page, key, recordContent(row))}
+                    </h3>
+                    <span className={`badge ${row.published ? "bg-success" : "bg-secondary"}`}>
+                      {row.published ? "Publicado" : "Rascunho"}
+                    </span>
+                    <span className="small text-muted ms-3">Ordem: {row.position}</span>
+                  </div>
+                  <div className="d-flex gap-2">
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-outline-primary"
+                      disabled={busy || draft !== null}
+                      onClick={() => begin(key, row)}
+                      aria-label={`Editar ${contentTitle(page, key, recordContent(row))}`}
+                    >
+                      Editar
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-sm btn-outline-danger"
+                      disabled={busy || draft !== null}
+                      onClick={() => {
+                        deleteMutation.reset();
+                        setRemoving(row);
+                        setNotice("");
+                      }}
+                      aria-label={`Excluir ${contentTitle(page, key, recordContent(row))}`}
+                    >
+                      Excluir
+                    </button>
+                  </div>
+                </article>
+              ))}
+            {!rows.some((row) => row.section === key) && (
+              <p className="list-group-item text-muted mb-0">Nenhum conteúdo neste bloco.</p>
+            )}
+          </div>
+        </section>
+      ))}
+    </main>
+  );
+}

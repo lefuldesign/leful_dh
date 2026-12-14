@@ -45,3 +45,6 @@ use the editor.
 - Keep supplied brand media as descriptive CDN asset pointers in src/assets; use the official identity pointer for the Home brand showcase and derive the favicon from it; why: preserve reusable originals without large repo binaries.
 - Share IdentityManual between public /identidade-visual and the administrative manual, omitting internal links with publicView; why: one source of brand guidelines without exposing administrative navigation.
 - Never use automatic word hyphenation in site copy; adjust line width and layout instead; why: preserve the owner's whole-word editorial requirement.
+- Content managers use separate public.servicos, public.projetos and public.academy_itens tables with section-specific validated JSON content; why: preserve each legacy block's structure while allowing editorial CRUD without duplicating its presentation.
+- All /admin children and content writes verify public.user_roles admin permission; public readers explicitly filter published rows and RLS enforces the same boundary; why: login alone must never grant editorial access or expose drafts.
+- Public content routes use loader-backed Query reads; mutations invalidate both admin and public keys; why: edits must persist and appear on the next public navigation without reseeding deleted content.

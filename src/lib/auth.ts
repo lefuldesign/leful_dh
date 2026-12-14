@@ -1,4 +1,4 @@
-export const protectedPaths = ["/admin", "/admin/design-system", "/admin/identidade-visual", "/perfil"] as const;
+export const protectedPaths = ["/admin", "/admin/design-system", "/admin/identidade-visual", "/admin/servicos", "/admin/projetos", "/admin/academy", "/perfil"] as const;
 
 export type ProtectedPath = (typeof protectedPaths)[number];
 

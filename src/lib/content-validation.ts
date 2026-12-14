@@ -1,0 +1,117 @@
+import { z } from "zod";
+import { contentConfig, type ContentPage } from "./content-config";
+
+export const pageSchema = z.enum(["servicos", "projetos", "academy"]);
+export const iconNames = [
+  "FaShieldAlt",
+  "FaChalkboardTeacher",
+  "FaPuzzlePiece",
+  "FaBrain",
+  "FaFileContract",
+  "FaCode",
+  "FaUniversalAccess",
+  "FaLaptopCode",
+];
+export const styleNames = ["bg-primary", "bg-secondary", "bg-dark", "bg-alert"];
+export function isSafeLink(value: string, httpsOnly = false): boolean {
+  if (!value) return true;
+  if (/[\s\\\u0000-\u001f]/.test(value)) return false;
+  if (!httpsOnly && value.startsWith("/") && !value.startsWith("//")) return true;
+  try {
+    const url = new URL(value);
+    return url.protocol === "https:" && !url.username && !url.password;
+  } catch {
+    return false;
+  }
+}
+export function readField(content: Record<string, unknown>, key: string): unknown {
+  let current: unknown = content;
+  for (const part of key.split(".")) {
+    if (!current || typeof current !== "object" || Array.isArray(current)) return undefined;
+    current = (current as Record<string, unknown>)[part];
+  }
+  return current;
+}
+export function writeField(content: Record<string, unknown>, key: string, value: unknown): void {
+  const parts = key.split(".");
+  let target = content;
+  for (const part of parts.slice(0, -1)) {
+    const next = target[part];
+    if (!next || typeof next !== "object" || Array.isArray(next)) target[part] = {};
+    target = target[part] as Record<string, unknown>;
+  }
+  const last = parts.at(-1);
+  if (last) target[last] = value;
+}
+export function validateContent(
+  page: ContentPage,
+  section: string,
+  input: Record<string, unknown>,
+): Record<string, unknown> {
+  const definition = contentConfig[page].sections[section];
+  if (!definition) throw new Error("Bloco de conteúdo inválido.");
+  const output: Record<string, unknown> = {};
+  for (const field of definition.fields) {
+    const raw = readField(input, field.key);
+    let value: unknown;
+    if (field.kind === "lines") {
+      value = z
+        .array(z.string().trim().max(2000))
+        .max(100)
+        .parse(raw ?? []);
+    } else if (field.kind === "number") {
+      value = z
+        .number()
+        .int()
+        .min(1)
+        .max(5)
+        .parse(raw ?? 5);
+    } else {
+      const text = z
+        .string()
+        .trim()
+        .max(field.kind === "textarea" ? 10000 : 2000)
+        .parse(raw ?? "");
+      if (field.required && !text) throw new Error(`Preencha ${field.label.toLowerCase()}.`);
+      if (
+        (field.kind === "link" || field.kind === "https") &&
+        !isSafeLink(text, field.kind === "https")
+      )
+        throw new Error(`${field.label}: use um endereço HTTPS ou um caminho interno permitido.`);
+      if (field.kind === "color" && !/^#[0-9a-f]{6}$/i.test(text))
+        throw new Error("Use uma cor hexadecimal com seis dígitos.");
+      if (field.kind === "icon" && !iconNames.includes(text))
+        throw new Error("Escolha um ícone da lista.");
+      if (field.kind === "style" && !styleNames.includes(text))
+        throw new Error("Escolha um estilo da lista.");
+      value = text;
+    }
+    writeField(output, field.key, value);
+  }
+  if (page === "projetos" && !output["externalUrl"] && !output["linkInterno"])
+    throw new Error("Informe o destino interno ou o link externo do projeto.");
+  return output;
+}
+export const saveContentSchema = z
+  .object({
+    page: pageSchema,
+    id: z.uuid().optional(),
+    section: z.string().max(100),
+    content: z.record(z.string(), z.unknown()),
+    position: z.number().int().min(0).max(100000),
+    published: z.boolean(),
+  })
+  .transform((data) => ({
+    ...data,
+    content: validateContent(data.page, data.section, data.content),
+  }));
+export type SaveContentInput = z.input<typeof saveContentSchema>;
+export function contentTitle(
+  page: ContentPage,
+  section: string,
+  content: Record<string, unknown>,
+): string {
+  const key = contentConfig[page].sections[section]?.titleKey ?? "titulo";
+  const value = readField(content, key);
+  return typeof value === "string" ? value : "Sem título";
+}

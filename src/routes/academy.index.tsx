@@ -1,7 +1,13 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { publicContentOptions, groupContent } from "@/lib/content.functions";
+import { ContentError, ContentNotFound } from "@/components/admin/ContentError";
 import { createFileRoute } from "@tanstack/react-router";
 import Page from "@/legacy/pages/Academy.jsx";
 
 export const Route = createFileRoute("/academy/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(publicContentOptions("academy")),
+  errorComponent: ContentError,
+  notFoundComponent: ContentNotFound,
   head: () => ({
     meta: [
       { title: "Academy | LeFul" },
@@ -16,5 +22,6 @@ export const Route = createFileRoute("/academy/")({
 });
 
 function AcademyPage() {
-  return <Page />;
+  const { data } = useSuspenseQuery(publicContentOptions("academy"));
+  return <Page content={groupContent(data)} />;
 }
