@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from '@/lib/legacy-router';
+import { toast } from 'sonner';
 import Navbar from '../../../components/Navbar';
 import { Book } from 'react-bootstrap-icons';
 import '../../../Styles/CursoGC.css';
@@ -72,15 +73,15 @@ function Modulo1GC() {
   const handleComplete = () => {
     const newProgress = Math.min(progress + 25, 100);
     setProgress(newProgress);
-    alert(newProgress === 100 ? 'Módulo concluído!' : 'Progresso salvo!');
+    toast.success(newProgress === 100 ? 'Módulo concluído!' : 'Progresso salvo!');
   };
 
   const handleQuizClick = () => {
-    alert('Quiz será carregado aqui. Em uma implementação real, isso abriria um questionário interativo.');
+    toast.info('Quiz será carregado aqui. Em uma implementação real, isso abriria um questionário interativo.');
   };
 
   const handleForumClick = () => {
-    alert('Fórum será carregado aqui. Em uma implementação real, isso abriria uma discussão interativa.');
+    toast.info('Fórum será carregado aqui. Em uma implementação real, isso abriria uma discussão interativa.');
   };
 
   const scrollToSection = (e, sectionId) => {

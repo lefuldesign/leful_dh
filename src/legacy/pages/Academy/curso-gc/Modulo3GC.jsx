@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Link } from '@/lib/legacy-router';
+import { toast } from 'sonner';
 import '../../../Styles/CursoGC.css';
 import ePub from 'epubjs';
 import Navbar from '../../../components/Navbar';
@@ -86,14 +87,14 @@ function Modulo3GC() {
     setProgress(newProgress);
 
     if (newProgress === 100) {
-      alert('Parabéns! Você completou este módulo.');
+      toast.success('Parabéns! Você completou este módulo.');
     } else {
-      alert('Progresso salvo! Continue com o próximo tópico.');
+      toast.success('Progresso salvo! Continue com o próximo tópico.');
     }
   };
 
   const handleSaveProgress = () => {
-    alert('Progresso salvo com sucesso!');
+    toast.success('Progresso salvo com sucesso!');
   };
 
   const scrollToSection = (e, sectionId) => {

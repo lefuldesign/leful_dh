@@ -104,6 +104,21 @@ function Academy({ content = {} }) {
           </div>
         </section>
 
+        <section className="lf-featured-course lf-featured-course--gc" aria-labelledby="curso-gc-heading">
+          <div className="container py-5">
+            <div className="row align-items-center g-4">
+              <div className="col-lg-8">
+                <p className="lf-kicker">Curso de extensão · 9 módulos</p>
+                <h2 id="curso-gc-heading">Gestão do Conhecimento no Setor Público</h2>
+                <p className="mb-0">Fundamentos e práticas de Gestão do Conhecimento aplicadas ao setor público, com foco na criação de valor, compartilhamento de conhecimento e desenvolvimento de competências organizacionais.</p>
+              </div>
+              <div className="col-lg-4 text-lg-end">
+                <Link to="/academy/gestao-do-conhecimento" className="btn btn-lg lf-btn-orange">Conhecer o curso</Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Seção Metodologia Científica (DSR & Engenharia da Mediação) */}
         <section 
           id="metodologia"

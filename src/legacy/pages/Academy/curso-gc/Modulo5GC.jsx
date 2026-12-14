@@ -36,7 +36,7 @@ function Modulo5GC() {
   const handleComplete = () => {
     const newProgress = Math.min(progress + 25, 100);
     setProgress(newProgress);
-    alert(newProgress === 100 ? 'Módulo concluído!' : 'Progresso salvo!');
+    toast.success(newProgress === 100 ? 'Módulo concluído!' : 'Progresso salvo!');
   };
 
   return (

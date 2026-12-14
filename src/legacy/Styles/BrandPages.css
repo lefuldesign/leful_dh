@@ -331,3 +331,33 @@ body, body * { hyphens: none !important; word-break: normal; }
 .lf-slide-shape--dots { inset:0; background-image:radial-gradient(rgba(127,127,127,.35) 1.5px,transparent 1.5px); background-size:3cqw 3cqw; }
 .lf-present { position:fixed; inset:0; z-index:2000; background:#000; display:flex; align-items:center; justify-content:center; }
 .lf-present .lf-slide { width:min(100vw,177.78vh); }
+
+/* Curso Gestão do Conhecimento — vocabulário LeFul sobre o markup legado */
+.lf-featured-course--gc { background: linear-gradient(110deg,#0b6fa4 0%,#1e2229 60%); }
+body.lf-page--education { background-color: var(--lf-paper, #fff); font-family: inherit; }
+.lf-page--education .course-header { background: #1e2229 linear-gradient(120deg,rgba(30,34,41,.94) 55%,rgba(222,85,34,.85)); color: #fff; padding: 4.5rem 0 3.5rem; text-align: left; position: relative; overflow: hidden; }
+.lf-page--education .course-header::after { content: ""; position: absolute; right: 6%; bottom: -40px; width: 180px; height: 180px; background: #de5522; clip-path: polygon(50% 0,100% 100%,0 100%); opacity: .9; }
+.lf-page--education .course-header h1 { font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: clamp(2rem,4.5vw,3.4rem); color: #fff; max-width: 18ch; }
+.lf-page--education .course-header p { color: #e6e8eb; max-width: 60ch; }
+.lf-page--education .course-navigation { background: #fff; border-bottom: 1px solid var(--lf-line, #d8dce1); position: sticky; top: 0; z-index: 5; }
+.lf-page--education .course-navigation ul { flex-wrap: wrap; justify-content: flex-start; }
+.lf-page--education .course-navigation a { color: #1e2229; font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: .06em; font-size: .9rem; padding: 1rem 1.25rem; border-bottom: 3px solid transparent; }
+.lf-page--education .course-navigation a:hover, .lf-page--education .course-navigation a:focus-visible { background: #fff4ee; border-bottom-color: #de5522; }
+.lf-page--education .course-overview h2, .lf-page--education .course-container main h2 { font-family: 'Oswald', sans-serif; text-transform: uppercase; color: #1e2229; }
+.lf-page--education .info-box { background: #eef6fb; border: 0; border-left: 4px solid #0b6fa4; border-radius: 0; box-shadow: none; }
+.lf-page--education .course-container { counter-reset: lfmod; }
+.lf-page--education .course-container .module { background: transparent; border: 0; border-top: 1px solid var(--lf-line, #d8dce1); border-radius: 0; box-shadow: none; padding: 2rem 0 2rem 5.5rem; position: relative; counter-increment: lfmod; margin: 0; }
+.lf-page--education .course-container .module::before { content: counter(lfmod, decimal-leading-zero); position: absolute; left: 0; top: 1.6rem; font-family: 'Oswald', sans-serif; font-size: 3rem; line-height: 1; color: #0b6fa4; }
+.lf-page--education .course-container .module:nth-of-type(even)::before { color: #de5522; }
+.lf-page--education .course-container .module h3 { font-family: 'Oswald', sans-serif; text-transform: uppercase; font-size: 1.4rem; color: #1e2229; background: none; padding: 0; }
+.lf-page--education .resource-type { background: #fff; border: 1px solid var(--lf-line, #d8dce1); border-radius: 0; color: #1e2229; font-size: .8rem; }
+.lf-page--education .btn.primary { background: #de5522; border: 0; border-radius: 0; color: #fff; font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: .05em; padding: .75rem 1.4rem; }
+.lf-page--education .btn.primary:hover, .lf-page--education .btn.primary:focus-visible { background: #1e2229; color: #fff; }
+.lf-soon-badge { display: inline-block; margin-top: 1rem; padding: .5rem .9rem; border: 1px dashed #0b6fa4; color: #0b6fa4; font-family: 'Oswald', sans-serif; text-transform: uppercase; letter-spacing: .05em; font-size: .85rem; }
+.lf-page--education .module-header { background: #1e2229; color: #fff; }
+.lf-page--education .module-header h1 { font-family: 'Oswald', sans-serif; text-transform: uppercase; color: #fff; }
+.lf-page--education .module-sidebar { background: #fff; color: #1e2229; border-right: 1px solid var(--lf-line, #d8dce1); border-radius: 0; box-shadow: none; }
+.lf-page--education .module-menu a { color: #1e2229; border-left: 3px solid transparent; }
+.lf-page--education .module-menu li.active a { color: #de5522; border-left-color: #de5522; background: #fff4ee; }
+.lf-page--education .module-progress .progress-bar, .lf-page--education .progress-bar .progress { background: #de5522; }
+@media (max-width: 767.98px) { .lf-page--education .course-container .module { padding-left: 0; padding-top: 4.5rem; } }

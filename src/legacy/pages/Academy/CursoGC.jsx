@@ -215,9 +215,7 @@ function CursoGC() {
                 <span className="resource-type">💬 Fórum Temático</span>
                 <span className="resource-type">✅ Avaliação Formativa</span>
               </div>
-              <Link to="/modulo6GC" className="btn primary" style={{ marginTop: '1rem', display: 'inline-block' }}>
-                Acessar Módulo
-              </Link>
+              <span className="lf-soon-badge">Ementa do módulo · Em breve</span>
             </div>
           </div>
 
@@ -238,9 +236,7 @@ function CursoGC() {
                 <span className="resource-type">💬 Fórum Temático</span>
                 <span className="resource-type">✅ Avaliação Formativa</span>
               </div>
-              <Link to="/modulo7GC" className="btn primary" style={{ marginTop: '1rem', display: 'inline-block' }}>
-                Acessar Módulo
-              </Link>
+              <span className="lf-soon-badge">Ementa do módulo · Em breve</span>
             </div>
           </div>
 
@@ -261,9 +257,7 @@ function CursoGC() {
                 <span className="resource-type">💬 Fórum Temático</span>
                 <span className="resource-type">✅ Avaliação Formativa</span>
               </div>
-              <Link to="/modulo8GC" className="btn primary" style={{ marginTop: '1rem', display: 'inline-block' }}>
-                Acessar Módulo
-              </Link>
+              <span className="lf-soon-badge">Ementa do módulo · Em breve</span>
             </div>
           </div>
 
@@ -284,9 +278,7 @@ function CursoGC() {
                 <span className="resource-type">💬 Fórum Temático</span>
                 <span className="resource-type">✅ Avaliação Final</span>
               </div>
-              <Link to="/modulo9GC" className="btn primary" style={{ marginTop: '1rem', display: 'inline-block' }}>
-                Acessar Módulo
-              </Link>
+              <span className="lf-soon-badge">Ementa do módulo · Em breve</span>
             </div>
           </div>
         </section>

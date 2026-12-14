@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Link } from '@/lib/legacy-router';
+import { toast } from 'sonner';
 import Navbar from '../../../components/Navbar';
 import { Book } from 'react-bootstrap-icons';
 import '../../../Styles/CursoGC.css';
@@ -80,18 +81,18 @@ function Modulo2GC() {
     setProgress(newProgress);
     
     if (newProgress === 100) {
-      alert('Parabéns! Você completou este módulo.');
+      toast.success('Parabéns! Você completou este módulo.');
     } else {
-      alert('Progresso salvo! Continue com o próximo tópico.');
+      toast.success('Progresso salvo! Continue com o próximo tópico.');
     }
   };
 
   const handleQuizClick = () => {
-    alert('Quiz será carregado aqui. Em uma implementação real, isso abriria um questionário interativo.');
+    toast.info('Quiz será carregado aqui. Em uma implementação real, isso abriria um questionário interativo.');
   };
 
   const handleForumClick = () => {
-    alert('Fórum será carregado aqui. Em uma implementação real, isso abriria uma discussão interativa.');
+    toast.info('Fórum será carregado aqui. Em uma implementação real, isso abriria uma discussão interativa.');
   };
 
   const scrollToSection = (e, sectionId) => {

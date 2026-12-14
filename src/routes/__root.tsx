@@ -1,3 +1,4 @@
+import { Toaster } from "@/components/ui/sonner";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -142,7 +143,8 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        {/* Required: nested routes render here. Removing <Outlet />
+      <Toaster /> breaks all child routes. */}
         <div style={{ overflowX: "hidden" }}>
           <a href="#conteudo" className="skip-link">Pular para o conteúdo principal</a>
           <Navbar />

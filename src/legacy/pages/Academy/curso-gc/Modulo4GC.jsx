@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { Link } from '@/lib/legacy-router';
+import { toast } from 'sonner';
 import Navbar from '../../../components/Navbar';
 import '../../../Styles/CursoGC.css';
 import { Book, PlayFill, Headphones, Image, ClockHistory, ChatSquareText, PatchQuestion } from 'react-bootstrap-icons';
@@ -77,11 +78,11 @@ function Modulo4GC() {
   const handleCompleteModule = () => {
     const newProgress = Math.min(progress + 25, 100);
     setProgress(newProgress);
-    alert(newProgress === 100 ? 'Parabéns! Módulo concluído!' : 'Progresso salvo!');
+    toast.success(newProgress === 100 ? 'Parabéns! Módulo concluído!' : 'Progresso salvo!');
   };
 
   const handleSaveProgress = () => {
-    alert('Progresso salvo com sucesso!');
+    toast.success('Progresso salvo com sucesso!');
   };
 
   const scrollToSection = (e, sectionId) => {
