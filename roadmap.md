@@ -45,4 +45,11 @@
 - [x] Área do cliente (/cliente) com quadro A fazer / Fazendo / Feito; clientes cadastrados pelo admin em /admin/clientes
 - [x] Apresentação LeFul editável em /admin/apresentacao com modo apresentação
 - [ ] Upload direto de imagens/vídeos nos slides (hoje por endereço https)
-- [ ] Revisão de conteúdo das páginas antigas de cursos (cursogc, modulo*gc, unidade*curso) — aguardando decisão do Renan sobre manter ou redirecionar
+- [x] Manter e polir as páginas antigas de cursos, corrigir navegação e sinalizar recursos sem arquivos oficiais.
+
+## Polimento integral e navegação
+- [x] Inventariar páginas reais, aliases e layouts; verificar links internos.
+- [x] Criar detalhes dos projetos e das frentes publicadas, preservando a edição pelo painel.
+- [x] Corrigir destinos inexistentes das páginas antigas; não inventar recursos ausentes.
+- [x] Padronizar ícones flat, composição editorial e isolamento dos estilos dos cursos.
+- [x] Conferir todas as páginas públicas no computador e celular; verificar proteção das páginas privadas.

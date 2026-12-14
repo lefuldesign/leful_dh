@@ -1,5 +1,5 @@
 import React, { useState, useRef } from 'react';
-import { Link } from '@/lib/legacy-router';
+import { Link, useLocation } from '@/lib/legacy-router';
 import {
   FaCalendarCheck,
   FaPaperPlane,
@@ -9,7 +9,7 @@ import {
   FaExclamationCircle,
   FaCheckCircle,
   FaArrowRight,
-} from 'react-icons/fa';
+} from '@/legacy/components/FlatIcons';
 import { supabase } from '../integrations/supabase/client';
 import '../Styles/global.css';
 
@@ -18,13 +18,15 @@ import '../Styles/global.css';
 const EDGE_FUNCTION_NAME = 'resend-email';
 
 export default function Contato() {
+  const { state } = useLocation();
+  const assunto = typeof state?.assunto === "string" ? state.assunto : "";
   const [formData, setFormData] = useState({
     nome: '',
     email: '',
     empresa: '',
     telefone: '',
     tipoDemanda: '',
-    mensagem: '',
+    mensagem: assunto ? `Gostaria de conversar sobre: ${assunto}.` : '',
   });
 
   const [errors, setErrors] = useState({});
@@ -372,7 +374,7 @@ export default function Contato() {
                           empresa: '',
                           telefone: '',
                           tipoDemanda: '',
-                          mensagem: '',
+                          mensagem: assunto ? `Gostaria de conversar sobre: ${assunto}.` : '',
                         });
                       }}
                     >

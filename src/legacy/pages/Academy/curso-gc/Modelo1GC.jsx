@@ -1,50 +1,18 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { Book } from 'lucide-react';
+import { BrandImage } from '@/legacy/components/BrandImage';
+import { BookOpen, ChartNoAxesColumn, CircleCheck, Headphones, MessagesSquare, Pencil, Video } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
 import { Link } from '@/lib/legacy-router';
 import { toast } from 'sonner';
-import Navbar from '../../../components/Navbar';
-import { Book } from 'react-bootstrap-icons';
+
 import '../../../Styles/CursoGC.css';
 
 function Modulo1GC() {
   const [progress, setProgress] = useState(0);
   const [answers, setAnswers] = useState({ reflexao1: '', reflexao2: '' });
   const [activeSection, setActiveSection] = useState('video');
-  const ebookViewerRef = useRef(null);
 
   useEffect(() => {
-    // Initialize EPUB reader
-    const initializeEPUB = async () => {
-      try {
-        const { default: ePub } = await import('epubjs');
-        const book = ePub("/__l5e/assets-v1/d5a4a9ae-efd2-44ae-81e5-52cd86e08b91/Novo_EPUB3.epub");
-        const rendition = book.renderTo(ebookViewerRef.current, {
-          width: "100%",
-          height: "600px"
-        });
-
-        rendition.themes.register("custom", {
-          body: { 
-            background: "#f4f4f4", 
-            color: "#333", 
-            fontFamily: "Georgia, serif", 
-            padding: "1em",
-            lineHeight: "1.6"
-          }
-        });
-        rendition.themes.select("custom");
-        await rendition.display("chapter1");
-      } catch (error) {
-        console.error("Error loading EPUB:", error);
-        ebookViewerRef.current.innerHTML = `
-          <div class="unsupported-message">
-            <p>Erro ao carregar o eBook. Por favor, <a href="ebooks/Novo_EPUB3.pdf" download>baixe o PDF</a> para leitura.</p>
-          </div>
-        `;
-      }
-    };
-
-    initializeEPUB();
-
     // Handle scroll to update active section
     const handleScroll = () => {
       const sections = ['video', 'podcast', 'ebook', 'infografico', 'reflexao', 'forum', 'avaliacao'];
@@ -98,7 +66,7 @@ function Modulo1GC() {
   return (
     <div className="modulo1-page">
         <nav className="breadcrumb">
-            <Link to="/cursogc">Curso</Link> {">"} <Link to="/modulos">Módulos</Link> {">"} <span>Módulo 3</span>
+            <Link to="/cursogc">Curso</Link> {">"} <Link to="/academy/gestao-do-conhecimento#modulos">Módulos</Link> {">"} <span>Módulo 3</span>
         </nav>
 
       <header className="module-header" style={{ marginTop: '80px' }}>
@@ -147,14 +115,9 @@ function Modulo1GC() {
 
         <article className="module-content">
           <section id="video">
-            <h2>🎥 Vídeo-aula Expositiva</h2>
+            <h2><Video size={20} aria-hidden="true" className="lf-inline-icon" /> Vídeo-aula Expositiva</h2>
             <div className="video-container">
-              <iframe
-                src="https://www.youtube.com/embed/VIDEO_ID_1"
-                title="Introdução à GC"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-              ></iframe>
+              <p className="lf-resource-pending" role="status">Vídeo não disponibilizado. Consulte os textos e atividades desta unidade.</p>
             </div>
             <div className="learning-content">
               <h3>Conceitos Fundamentais</h3>
@@ -169,11 +132,8 @@ function Modulo1GC() {
           </section>
 
           <section id="podcast">
-            <h2>🎧 Podcast Temático</h2>
-            <audio controls>
-              <source src="/media/podcast-mod1.mp3" type="audio/mp3" />
-              Seu navegador não suporta o player de áudio.
-            </audio>
+            <h2><Headphones size={20} aria-hidden="true" className="lf-inline-icon" /> Podcast Temático</h2>
+            <p className="lf-resource-pending">Podcast indisponível. O arquivo de áudio ainda não foi disponibilizado.</p>
             <div className="info-box">
               <h4>Destaque do Podcast</h4>
               <p>"A Gestão do Conhecimento não é apenas sobre tecnologia, mas principalmente sobre pessoas e processos."</p>
@@ -181,8 +141,8 @@ function Modulo1GC() {
           </section>
 
           <section id="ebook">
-            <h2>📖 Leitura Interativa</h2>
-            <div ref={ebookViewerRef} className="ebook-viewer"></div>
+            <h2><BookOpen size={20} aria-hidden="true" className="lf-inline-icon" /> Leitura Interativa</h2>
+            <div className="ebook-viewer"><p className="lf-resource-pending">E-book indisponível. Continue pelos textos e atividades deste módulo.</p></div>
             <div className="two-columns">
               <div className="column">
                 <h3>Destaques do Capítulo</h3>
@@ -195,7 +155,7 @@ function Modulo1GC() {
               </div>
               <div className="column">
                 <div className="figure">
-                  <img src="/images/ebook-preview-mod1.jpg" alt="Preview do ebook" />
+                  <BrandImage src="/images/ebook-preview-mod1.jpg" alt="Preview do ebook" />
                   <p className="figure-caption">Figura 1: Capítulo 1 do eBook</p>
                 </div>
               </div>
@@ -203,8 +163,8 @@ function Modulo1GC() {
           </section>
 
           <section id="infografico">
-            <h2>📊 Infográfico</h2>
-            <img src="/images/infografico-mod1.jpg" alt="Infográfico GC" className="content-image" />
+            <h2><ChartNoAxesColumn size={20} aria-hidden="true" className="lf-inline-icon" /> Infográfico</h2>
+            <BrandImage src="/images/infografico-mod1.jpg" alt="Infográfico GC" className="content-image" />
             <div className="info-box">
               <h4>Principais Elementos</h4>
               <p>O infográfico resume visualmente os 4 componentes essenciais da GC: Pessoas, Processos, Conteúdo e Tecnologia.</p>
@@ -212,7 +172,7 @@ function Modulo1GC() {
           </section>
 
           <section id="reflexao">
-            <h2>📝 Atividades de Reflexão</h2>
+            <h2><Pencil size={20} aria-hidden="true" className="lf-inline-icon" /> Atividades de Reflexão</h2>
             <div className="case-question">
               <h4>1. O que significa 'conhecimento' no contexto da administração pública?</h4>
               <textarea
@@ -236,7 +196,7 @@ function Modulo1GC() {
           </section>
 
           <section id="forum">
-            <h2>💬 Fórum Temático</h2>
+            <h2><MessagesSquare size={20} aria-hidden="true" className="lf-inline-icon" /> Fórum Temático</h2>
             <p>Compartilhe com colegas: qual a importância da GC na sua atuação profissional?</p>
             <div className="forum-preview">
               <div className="forum-post">
@@ -247,7 +207,7 @@ function Modulo1GC() {
           </section>
 
           <section id="avaliacao">
-            <h2>✅ Avaliação Formativa</h2>
+            <h2><CircleCheck size={20} aria-hidden="true" className="lf-inline-icon" /> Avaliação Formativa</h2>
             <div className="activity">
               <h3>Quiz Rápido</h3>
               <p>Teste seus conhecimentos sobre os conceitos iniciais de GC.</p>

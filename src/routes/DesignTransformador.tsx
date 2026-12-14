@@ -5,9 +5,9 @@ export const Route = createFileRoute("/DesignTransformador")({
   head: () => ({
     meta: [
       { title: "Design Transformador | LeFul" },
-      { name: "description", content: "Design Transformador — LeFul: design, acessibilidade e gestão do conhecimento." },
+      { name: "description", content: "Design Transformador — LeFul: Design, Tecnologia e Educação, com acessibilidade como princípio." },
       { property: "og:title", content: "Design Transformador | LeFul" },
-      { property: "og:description", content: "Design Transformador — LeFul: design, acessibilidade e gestão do conhecimento." },
+      { property: "og:description", content: "Design Transformador — LeFul: Design, Tecnologia e Educação, com acessibilidade como princípio." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

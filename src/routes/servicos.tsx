@@ -5,7 +5,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import Page from "@/legacy/pages/Servicos.jsx";
 
 export const Route = createFileRoute("/servicos")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(publicContentOptions("servicos")),
+  loader: async ({ context }) => { await Promise.all([context.queryClient.ensureQueryData(publicContentOptions("servicos")), context.queryClient.ensureQueryData(publicContentOptions("projetos"))]); },
   errorComponent: ContentError,
   notFoundComponent: ContentNotFound,
   head: () => ({
@@ -23,5 +23,6 @@ export const Route = createFileRoute("/servicos")({
 
 function ServicosPage() {
   const { data } = useSuspenseQuery(publicContentOptions("servicos"));
-  return <Page content={groupContent(data)} />;
+  const { data: projects } = useSuspenseQuery(publicContentOptions("projetos"));
+  return <Page content={groupContent(data)} projectContent={groupContent(projects)} />;
 }

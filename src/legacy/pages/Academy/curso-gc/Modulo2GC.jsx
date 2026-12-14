@@ -1,8 +1,10 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { Book } from 'lucide-react';
+import { BrandImage } from '@/legacy/components/BrandImage';
+import { BookOpen } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
 import { Link } from '@/lib/legacy-router';
 import { toast } from 'sonner';
-import Navbar from '../../../components/Navbar';
-import { Book } from 'react-bootstrap-icons';
+
 import '../../../Styles/CursoGC.css';
 
 function Modulo2GC() {
@@ -12,42 +14,8 @@ function Modulo2GC() {
     question2: localStorage.getItem('modulo2-question2') || ''
   });
   const [activeSection, setActiveSection] = useState('section1');
-  const ebookViewerRef = useRef(null);
 
   useEffect(() => {
-    // Initialize EPUB reader
-    const initializeEPUB = async () => {
-      try {
-        const { default: ePub } = await import('epubjs');
-        const book = ePub("/__l5e/assets-v1/d5a4a9ae-efd2-44ae-81e5-52cd86e08b91/Novo_EPUB3.epub");
-        const rendition = book.renderTo(ebookViewerRef.current, {
-          width: "100%",
-          height: "600px"
-        });
-
-        rendition.themes.register("custom", {
-          body: { 
-            background: "#f4f4f4", 
-            color: "#333", 
-            fontFamily: "Georgia, serif", 
-            padding: "1em",
-            lineHeight: "1.6"
-          }
-        });
-        rendition.themes.select("custom");
-        await rendition.display("chapter2");
-      } catch (error) {
-        console.error("Error loading EPUB:", error);
-        ebookViewerRef.current.innerHTML = `
-          <div class="unsupported-message">
-            <p>Erro ao carregar o eBook. Por favor, <a href="ebooks/Novo_EPUB3.pdf" download>baixe o PDF</a> para leitura.</p>
-          </div>
-        `;
-      }
-    };
-
-    initializeEPUB();
-
     // Handle scroll to update active section
     const handleScroll = () => {
       const sections = ['section1', 'section2', 'section3', 'ebook', 'case-study', 'activities'];
@@ -108,7 +76,6 @@ function Modulo2GC() {
 
   return (
     <div className="modulo2-page">
-      <Navbar />
 
       <header className="module-header" style={{ marginTop: '80px' }}>
         <div className="container">
@@ -160,14 +127,7 @@ function Modulo2GC() {
             <h2>2.1 Conceito de Valor no Setor Público</h2>
             
             <div className="video-container">
-              <iframe 
-                width="560" 
-                height="315" 
-                src="https://www.youtube.com/embed/VIDEO_ID_2" 
-                title="Conceito de Valor no Setor Público"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowFullScreen
-              ></iframe>
+              <p className="lf-resource-pending" role="status">Vídeo não disponibilizado. Consulte os textos e atividades desta unidade.</p>
             </div>
             
             <div className="learning-content">
@@ -187,7 +147,7 @@ function Modulo2GC() {
                 </div>
                 <div className="column">
                   <div className="figure">
-                    <img src="/images/valor-publico.jpg" alt="Dimensões do Valor Público" />
+                    <BrandImage src="/images/valor-publico.jpg" alt="Dimensões do Valor Público" />
                     <p className="figure-caption">Figura 1: As quatro dimensões do valor no setor público</p>
                   </div>
                 </div>
@@ -210,7 +170,7 @@ function Modulo2GC() {
               </div>
               <div className="column">
                 <div className="figure">
-                  <img src="/images/criacao-valor.jpg" alt="Processo de criação de valor" />
+                  <BrandImage src="/images/criacao-valor.jpg" alt="Processo de criação de valor" />
                   <p className="figure-caption">Figura 2: Como a GC gera valor</p>
                 </div>
               </div>
@@ -218,10 +178,10 @@ function Modulo2GC() {
           </section>
 
           <section id="ebook">
-            <h2>📖 Leitura do Ebook</h2>
+            <h2><BookOpen size={20} aria-hidden="true" className="lf-inline-icon" /> Leitura do Ebook</h2>
             <p>Leia o capítulo completo sobre Criação de Valor no Setor Público diretamente aqui:</p>
             
-            <div ref={ebookViewerRef} className="ebook-viewer"></div>
+            <div className="ebook-viewer"><p className="lf-resource-pending">E-book indisponível. Continue pelos textos e atividades deste módulo.</p></div>
             
             <div className="two-columns">
               <div className="column">
@@ -235,7 +195,7 @@ function Modulo2GC() {
               </div>
               <div className="column">
                 <div className="figure">
-                  <img src="/images/ebook-preview-mod2.jpg" alt="Preview do ebook" />
+                  <BrandImage src="/images/ebook-preview-mod2.jpg" alt="Preview do ebook" />
                   <p className="figure-caption">Figura 3: Capítulo 2 do eBook</p>
                 </div>
               </div>
@@ -251,7 +211,7 @@ function Modulo2GC() {
                 <p>O Ministério da Saúde implementou um programa de GC para melhorar a gestão de pandemias após experiências com H1N1 e Ebola.</p>
                 
                 <div className="figure">
-                  <img src="/images/ministerio-saude.jpg" alt="Ministério da Saúde" />
+                  <BrandImage src="/images/ministerio-saude.jpg" alt="Ministério da Saúde" />
                   <p className="figure-caption">Figura 4: Sede do Ministério da Saúde</p>
                 </div>
               </div>

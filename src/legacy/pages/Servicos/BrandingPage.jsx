@@ -1,6 +1,7 @@
+import { BrandImage } from '@/legacy/components/BrandImage';
 import React from 'react';
 import { Link } from '@/lib/legacy-router';
-import { FaHeart, FaBullseye, FaPalette, FaChessQueen } from 'react-icons/fa';
+import { FaHeart, FaBullseye, FaPalette, FaChessQueen } from '@/legacy/components/FlatIcons';
 import '../../Styles/global.css';
 
 const BrandingPage = () => {
@@ -82,7 +83,8 @@ const BrandingPage = () => {
   ];
 
   return (
-    <main>
+    <main className="lf-legacy-detail">
+      <nav className="container lf-detail-breadcrumb" aria-label="Navegação estrutural"><Link to="/servicos">← Todos os serviços</Link></nav>
       {/* Hero Section */}
       <section 
         className="split-section" 
@@ -123,7 +125,7 @@ const BrandingPage = () => {
                 Falar com especialista
               </Link>
               <Link 
-                to="/portfolio/branding" 
+                to="/projetos" 
                 className="btn btn-outline-light"
                 style={{
                   padding: '15px 32px',
@@ -138,7 +140,7 @@ const BrandingPage = () => {
           </div>
           
           <div className="split-image">
-            <img
+            <BrandImage
               src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/site_leful_heroku%2Fimagens%2Fbranding-hero.jpg?alt=media&token=12345"
               alt="Processo criativo de desenvolvimento de marca"
               loading="lazy"
@@ -162,7 +164,7 @@ const BrandingPage = () => {
             {beneficios.map((beneficio, index) => (
               <div key={index} className="col-md-6 col-lg-3 mb-4">
                 <div 
-                  className="p-4 h-100 text-center"
+                  className="p-4 h-100 text-center lf-open-sheet"
                   style={{
                     backgroundColor: 'white',
                     borderRadius: '8px',
@@ -198,7 +200,7 @@ const BrandingPage = () => {
             {servicos.map((servico, index) => (
               <div key={index} className="col-md-4 mb-4">
                 <div 
-                  className="p-4 h-100"
+                  className="p-4 h-100 lf-open-sheet"
                   style={{
                     borderTop: '4px solid var(--primary-color)',
                     backgroundColor: '#f8f8f8',
@@ -239,7 +241,7 @@ const BrandingPage = () => {
             {cases.map((caseItem, index) => (
               <div key={index} className="col-md-6 mb-4">
                 <div className="card bg-dark border-0 h-100">
-                  <img 
+                  <BrandImage 
                     src={caseItem.imagem} 
                     className="card-img-top"
                     alt={`Case ${caseItem.titulo}`}
@@ -260,11 +262,11 @@ const BrandingPage = () => {
                   </div>
                   <div className="card-footer bg-transparent border-top-0">
                     <Link 
-                      to={`/cases/${caseItem.titulo.toLowerCase().replace(/\s+/g, '-')}`}
+                      to="/contato" state={{ assunto: caseItem.titulo }}
                       className="btn btn-outline-primary"
-                      aria-label={`Ver detalhes do case ${caseItem.titulo}`}
+                      aria-label={`Conversar sobre o case ${caseItem.titulo}`}
                     >
-                      Ver processo criativo
+                      Conversar sobre este projeto
                     </Link>
                   </div>
                 </div>
@@ -274,7 +276,7 @@ const BrandingPage = () => {
           
           <div className="text-center mt-5">
             <Link 
-              to="/portfolio/branding" 
+              to="/projetos" 
               className="btn btn-outline-light btn-lg"
               aria-label="Ver todos os projetos de branding"
             >
@@ -303,14 +305,14 @@ const BrandingPage = () => {
           </p>
           <div className="d-flex justify-content-center gap-3">
             <Link 
-              to="/agendamento" 
+              to="/Agendamento" 
               className="btn btn-primary btn-lg"
               aria-label="Agendar consultoria de branding"
             >
               Agendar consultoria
             </Link>
             <Link 
-              to="/branding/processo" 
+              to="#abordagem-heading" 
               className="btn btn-outline-primary btn-lg"
               aria-label="Conhecer nosso processo de branding"
             >

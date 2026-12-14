@@ -12,9 +12,9 @@ export const Route = createFileRoute("/_authenticated/perfil")({
   head: () => ({
     meta: [
       { title: "Meu perfil | LeFul" },
-      { name: "description", content: "Gerencie seu nome e foto de perfil na área administrativa LeFul." },
+      { name: "description", content: "Gerencie seu nome e foto de perfil na sua conta LeFul." },
       { property: "og:title", content: "Meu perfil | LeFul" },
-      { property: "og:description", content: "Gerencie seu nome e foto de perfil na área administrativa LeFul." },
+      { property: "og:description", content: "Gerencie seu nome e foto de perfil na sua conta LeFul." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
@@ -65,7 +65,7 @@ function ProfilePage() {
       <div className="container">
         <div className="row justify-content-center">
           <div className="col-lg-9 col-xl-8">
-            <nav aria-label="Navegação estrutural" className="mb-4"><Link to="/admin" className="text-decoration-none">← Voltar à administração</Link></nav>
+            <nav aria-label="Navegação estrutural" className="mb-4"><Link to="/minha-conta" className="text-decoration-none">← Voltar à minha conta</Link></nav>
             <section className="card border-0 shadow-lg lf-auth-card" aria-labelledby="profile-title">
               <div className="card-body p-4 p-md-5">
                 <span className="lf-badge lf-badge-blue mb-3">Conta pessoal</span>

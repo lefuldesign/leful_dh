@@ -1,6 +1,7 @@
+import { BrandImage } from '@/legacy/components/BrandImage';
 import React from 'react';
 import { Link } from '@/lib/legacy-router';
-import { FaMapMarkedAlt, FaLightbulb, FaDatabase, FaShareAlt, FaCheckCircle } from 'react-icons/fa';
+import { FaMapMarkedAlt, FaLightbulb, FaDatabase, FaShareAlt, FaCheckCircle } from '@/legacy/components/FlatIcons';
 import '../../Styles/global.css';
 
 const CasePlaceBe = () => {
@@ -121,7 +122,7 @@ const CasePlaceBe = () => {
               <p className="lead">{projeto.desafio}</p>
             </div>
             <div className="col-lg-6">
-              <img
+              <BrandImage
                 src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/cases%2Fplacebe-desafio.jpg?alt=media&token=12345"
                 alt="Espaço público subutilizado antes da intervenção"
                 className="img-fluid rounded shadow"
@@ -200,7 +201,7 @@ const CasePlaceBe = () => {
                 <p>
                   <strong>Técnicas aplicadas:</strong> Realizamos 12 sessões de design participativo com moradores, comerciantes e gestores públicos para co-criar a estrutura do PlaceBe.
                 </p>
-                <img 
+                <BrandImage 
                   src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/cases%2Fplacebe-imersao.jpg?alt=media&token=12345"
                   alt="Oficina de design participativo"
                   className="img-fluid rounded mt-3"
@@ -215,7 +216,7 @@ const CasePlaceBe = () => {
                 <p>
                   <strong>Abordagem:</strong> Desenvolvemos 3 versões iterativas do aplicativo, testando com grupos focais e incorporando feedbacks em ciclos quinzenais.
                 </p>
-                <img 
+                <BrandImage 
                   src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/cases%2Fplacebe-prototipo.jpg?alt=media&token=12345"
                   alt="Testes de usabilidade com protótipos"
                   className="img-fluid rounded mt-3"
@@ -230,7 +231,7 @@ const CasePlaceBe = () => {
                 <p>
                   <strong>Metodologia:</strong> Implementamos nosso framework de "Placemaking em 5 Atos" com intervenções temporárias que evoluíram para mudanças permanentes.
                 </p>
-                <img 
+                <BrandImage 
                   src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/cases%2Fplacebe-ativacao.jpg?alt=media&token=12345"
                   alt="Intervenção em espaço público"
                   className="img-fluid rounded mt-3"
@@ -245,7 +246,7 @@ const CasePlaceBe = () => {
                 <p>
                   <strong>Inovação:</strong> Criamos um modelo híbrido de gestão que combina plataforma digital com conselhos locais para tomada de decisão contínua.
                 </p>
-                <img 
+                <BrandImage 
                   src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/cases%2Fplacebe-governanca.jpg?alt=media&token=12345"
                   alt="Reunião de governança comunitária"
                   className="img-fluid rounded mt-3"
@@ -278,7 +279,7 @@ const CasePlaceBe = () => {
             <div className="col-lg-6 mb-4">
               <div className="p-4 h-100 bg-white rounded shadow-sm">
                 <h3 className="text-primary mb-4">Antes</h3>
-                <img 
+                <BrandImage 
                   src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/cases%2Fplacebe-antes.jpg?alt=media&token=12345"
                   alt="Espaço público antes da intervenção"
                   className="img-fluid rounded"
@@ -290,7 +291,7 @@ const CasePlaceBe = () => {
             <div className="col-lg-6 mb-4">
               <div className="p-4 h-100 bg-white rounded shadow-sm">
                 <h3 className="text-primary mb-4">Depois</h3>
-                <img 
+                <BrandImage 
                   src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/cases%2Fplacebe-depois.jpg?alt=media&token=12345"
                   alt="Espaço público após a intervenção"
                   className="img-fluid rounded"
@@ -320,7 +321,7 @@ const CasePlaceBe = () => {
               Fale com nossos especialistas
             </Link>
             <Link 
-              to="/metodologia/placemaking" 
+              to="#metodologia-heading" 
               className="btn btn-outline-primary btn-lg px-4"
               aria-label="Conheça nossa metodologia de placemaking"
             >

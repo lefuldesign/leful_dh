@@ -1,9 +1,11 @@
-import React, { useEffect, useState, useRef } from 'react';
+import { Book, Play as PlayFill, Headphones, Image, History as ClockHistory, MessagesSquare as ChatSquareText, CircleHelp as PatchQuestion } from 'lucide-react';
+import { BrandImage } from '@/legacy/components/BrandImage';
+import { BookOpen } from 'lucide-react';
+import React, { useState } from 'react';
 import { Link } from '@/lib/legacy-router';
 import { toast } from 'sonner';
-import Navbar from '../../../components/Navbar';
 import '../../../Styles/CursoGC.css';
-import { Book, PlayFill, Headphones, Image, ClockHistory, ChatSquareText, PatchQuestion } from 'react-bootstrap-icons';
+
 
 function Modulo4GC() {
   const [progress, setProgress] = useState(0);
@@ -11,60 +13,8 @@ function Modulo4GC() {
     question1: localStorage.getItem('module4-question1') || '',
     question2: localStorage.getItem('module4-question2') || ''
   });
-  const ebookViewerRef = useRef(null);
 
-  useEffect(() => {
-    const initEPUB = async () => {
-      try {
-        const { default: ePub } = await import('epubjs');
-        const book = ePub("/__l5e/assets-v1/d5a4a9ae-efd2-44ae-81e5-52cd86e08b91/Novo_EPUB3.epub");
-        
-        const storedLocation = localStorage.getItem("epub4-location");
 
-        const rendition = book.renderTo(ebookViewerRef.current, {
-          width: '100%',
-          height: '600px'
-        });
-
-        rendition.themes.register('custom', {
-          body: {
-            background: '#f4f4f4',
-            color: '#333',
-            fontFamily: 'Georgia, serif',
-            padding: '1em',
-            lineHeight: '1.6'
-          },
-          a: {
-            color: '#0077cc'
-          }
-        });
-        rendition.themes.select('custom');
-        
-        await rendition.display(storedLocation || 'chapter4');
-
-        book.on("relocated", (location) => {
-          localStorage.setItem("epub4-location", location.start.cfi);
-        });
-
-        const handleKeyDown = (e) => {
-          if (e.key === "ArrowRight") {
-            rendition.next();
-          } else if (e.key === "ArrowLeft") {
-            rendition.prev();
-          }
-        };
-
-        document.addEventListener("keydown", handleKeyDown);
-
-        return () => {
-          document.removeEventListener("keydown", handleKeyDown);
-        };
-      } catch (error) {
-        console.error('Erro ao carregar EPUB:', error);
-      }
-    };
-    initEPUB();
-  }, []);
 
   const handleAnswerChange = (e, question) => {
     const newAnswers = {
@@ -98,7 +48,6 @@ function Modulo4GC() {
 
   return (
     <div className="modulo4-page">
-      <Navbar />
       <header className="module-header">
         <div className="container">
           <nav className="breadcrumb">
@@ -150,12 +99,7 @@ function Modulo4GC() {
             <h2>4.1 Componentes da Infraestrutura de GC</h2>
             
             <div className="video-container">
-              <iframe 
-                src="https://www.youtube.com/embed/VIDEO_ID_INFRAESTRUTURA" 
-                title="Componentes da Infraestrutura de GC" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowFullScreen>
-              </iframe>
+              <p className="lf-resource-pending" role="status">Vídeo não disponibilizado. Consulte os textos e atividades desta unidade.</p>
             </div>
             
             <div className="two-columns">
@@ -175,7 +119,7 @@ function Modulo4GC() {
               </div>
               <div className="column">
                 <div className="figure">
-                  <img src="/images/infraestrutura-gc.jpg" alt="Componentes da Infraestrutura de GC" />
+                  <BrandImage src="/images/infraestrutura-gc.jpg" alt="Componentes da Infraestrutura de GC" />
                   <p className="figure-caption">Figura 1: Modelo de infraestrutura para Gestão do Conhecimento</p>
                 </div>
               </div>
@@ -197,34 +141,26 @@ function Modulo4GC() {
                 
                 <div className="info-box">
                   <h4>Ouça nosso podcast sobre sistemas de GC</h4>
-                  <audio controls style={{ width: '100%', marginTop: '1rem' }}>
-                    <source src="/podcasts/sistemas-gc.mp3" type="audio/mpeg" />
-                    Seu navegador não suporta o elemento de áudio.
-                  </audio>
+                  <p className="lf-resource-pending">Podcast indisponível. O arquivo de áudio ainda não foi disponibilizado.</p>
                 </div>
               </div>
               <div className="column">
                 <div className="figure">
-                  <img src="/images/sistemas-informacao.jpg" alt="Exemplo de sistema para GC" />
+                  <BrandImage src="/images/sistemas-informacao.jpg" alt="Exemplo de sistema para GC" />
                   <p className="figure-caption">Figura 2: Interface de um sistema de GC baseado em repositório</p>
                 </div>
               </div>
             </div>
             
             <div className="video-container">
-              <iframe 
-                src="https://www.youtube.com/embed/VIDEO_ID_SISTEMAS" 
-                title="Sistemas de Informação para GC" 
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowFullScreen>
-              </iframe>
+              <p className="lf-resource-pending" role="status">Vídeo não disponibilizado. Consulte os textos e atividades desta unidade.</p>
             </div>
           </section>
 
           <section id="ebook">
             <h2><Book /> Leitura do Ebook</h2>
             <p>Explore o capítulo completo sobre infraestrutura da GC diretamente no visualizador abaixo:</p>
-            <div ref={ebookViewerRef} className="ebook-viewer"></div>
+            <div className="ebook-viewer"><p className="lf-resource-pending">E-book indisponível. Continue pelos textos e atividades deste módulo.</p></div>
             
             <div className="two-columns">
               <div className="column">
@@ -238,7 +174,7 @@ function Modulo4GC() {
               </div>
               <div className="column">
                 <div className="figure">
-                  <img src="/images/ebook-preview4.jpg" alt="Preview do capítulo 4" />
+                  <BrandImage src="/images/ebook-preview4.jpg" alt="Preview do capítulo 4" />
                   <p className="figure-caption">Figura 3: Visualização do capítulo no ebook</p>
                 </div>
               </div>
@@ -252,28 +188,28 @@ function Modulo4GC() {
                 <div className="timeline-year">2000-2005</div>
                 <div className="timeline-content">
                   Primeiras implementações de sistemas de gestão documental em órgãos públicos
-                  <img src="/images/sistema-2000.jpg" alt="Sistema de 2000" className="content-image" />
+                  <BrandImage src="/images/sistema-2000.jpg" alt="Sistema de 2000" className="content-image" />
                 </div>
               </div>
               <div className="timeline-item">
                 <div className="timeline-year">2006-2010</div>
                 <div className="timeline-content">
                   Adoção de intranets corporativas e portais de conhecimento
-                  <img src="/images/intranet-2010.jpg" alt="Intranet de 2010" className="content-image" />
+                  <BrandImage src="/images/intranet-2010.jpg" alt="Intranet de 2010" className="content-image" />
                 </div>
               </div>
               <div className="timeline-item">
                 <div className="timeline-year">2011-2015</div>
                 <div className="timeline-content">
                   Surgimento de plataformas colaborativas e comunidades de prática
-                  <img src="/images/plataforma-2015.jpg" alt="Plataforma de 2015" className="content-image" />
+                  <BrandImage src="/images/plataforma-2015.jpg" alt="Plataforma de 2015" className="content-image" />
                 </div>
               </div>
               <div className="timeline-item">
                 <div className="timeline-year">2016-Presente</div>
                 <div className="timeline-content">
                   Integração com analytics, IA e sistemas de gestão de aprendizagem
-                  <img src="/images/ia-gc.jpg" alt="Sistema com IA" className="content-image" />
+                  <BrandImage src="/images/ia-gc.jpg" alt="Sistema com IA" className="content-image" />
                 </div>
               </div>
             </div>
@@ -287,7 +223,7 @@ function Modulo4GC() {
                 <h4>Contexto</h4>
                 <p>O Ministério da Saúde enfrentava desafios na gestão do conhecimento devido à alta rotatividade de servidores e à dispersão de informações em diversos sistemas desconectados.</p>
                 <div className="figure">
-                  <img src="/images/ministerio-saude.jpg" alt="Ministério da Saúde" />
+                  <BrandImage src="/images/ministerio-saude.jpg" alt="Ministério da Saúde" />
                   <p className="figure-caption">Figura 4: Sede do Ministério da Saúde</p>
                 </div>
               </div>
@@ -360,42 +296,42 @@ function Modulo4GC() {
           </section>
 
           <section id="recursos" className="module-resources">
-            <h2>📚 Recursos Adicionais</h2>
+            <h2><BookOpen size={20} aria-hidden="true" className="lf-inline-icon" /> Recursos Adicionais</h2>
             
             <div className="resource-list">
               <div className="resource-item">
                 <h3><PlayFill /> Vídeos Recomendados</h3>
                 <ul>
-                  <li><a href="#">Tecnologias para Gestão do Conhecimento</a> (15min)</li>
-                  <li><a href="#">Case: Sistema de GC no Governo Federal</a> (22min)</li>
-                  <li><a href="#">Infraestrutura de TI para GC</a> (18min)</li>
+                  <li><span className="lf-resource-pending">Tecnologias para Gestão do Conhecimento <small>· Indisponível</small></span> (15min)</li>
+                  <li><span className="lf-resource-pending">Case: Sistema de GC no Governo Federal <small>· Indisponível</small></span> (22min)</li>
+                  <li><span className="lf-resource-pending">Infraestrutura de TI para GC <small>· Indisponível</small></span> (18min)</li>
                 </ul>
               </div>
               
               <div className="resource-item">
                 <h3><Headphones /> Podcasts</h3>
                 <ul>
-                  <li><a href="#">Episódio 14: Infraestrutura de GC</a> (35min)</li>
-                  <li><a href="#">Entrevista com Especialista em Sistemas</a> (28min)</li>
-                  <li><a href="#">Integração de Sistemas</a> (42min)</li>
+                  <li><span className="lf-resource-pending">Episódio 14: Infraestrutura de GC <small>· Indisponível</small></span> (35min)</li>
+                  <li><span className="lf-resource-pending">Entrevista com Especialista em Sistemas <small>· Indisponível</small></span> (28min)</li>
+                  <li><span className="lf-resource-pending">Integração de Sistemas <small>· Indisponível</small></span> (42min)</li>
                 </ul>
               </div>
               
               <div className="resource-item">
                 <h3><Image /> Infográficos</h3>
                 <ul>
-                  <li><a href="#">Componentes da Infraestrutura de GC</a></li>
-                  <li><a href="#">Evolução dos Sistemas de Informação</a></li>
-                  <li><a href="#">Fluxo de Conhecimento em Organizações</a></li>
+                  <li><span className="lf-resource-pending">Componentes da Infraestrutura de GC <small>· Indisponível</small></span></li>
+                  <li><span className="lf-resource-pending">Evolução dos Sistemas de Informação <small>· Indisponível</small></span></li>
+                  <li><span className="lf-resource-pending">Fluxo de Conhecimento em Organizações <small>· Indisponível</small></span></li>
                 </ul>
               </div>
               
               <div className="resource-item">
                 <h3><Book /> Artigos e Publicações</h3>
                 <ul>
-                  <li><a href="#">Framework para GC no Setor Público</a> (PDF)</li>
-                  <li><a href="#">Avaliação de Sistemas de GC</a> (Artigo Científico)</li>
-                  <li><a href="#">Guia de Implementação</a> (Ministério da Economia)</li>
+                  <li><span className="lf-resource-pending">Framework para GC no Setor Público <small>· Indisponível</small></span> (PDF)</li>
+                  <li><span className="lf-resource-pending">Avaliação de Sistemas de GC <small>· Indisponível</small></span> (Artigo Científico)</li>
+                  <li><span className="lf-resource-pending">Guia de Implementação <small>· Indisponível</small></span> (Ministério da Economia)</li>
                 </ul>
               </div>
             </div>

@@ -1,6 +1,7 @@
+import { BrandImage } from '@/legacy/components/BrandImage';
 import React from 'react';
 import { Link } from '@/lib/legacy-router';
-import { FaHandshake, FaLightbulb, FaUserTie, FaMapMarkedAlt } from 'react-icons/fa';
+import { FaHandshake, FaLightbulb, FaUserTie, FaMapMarkedAlt } from '@/legacy/components/FlatIcons';
 import '../../Styles/global.css';
 
 const CaseFotografiaEmpoderamento = () => {
@@ -104,7 +105,7 @@ const CaseFotografiaEmpoderamento = () => {
               </p>
             </div>
             <div className="col-lg-6">
-              <img
+              <BrandImage
                 src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/cases%2Ffotografia-processo.jpg?alt=media&token=12345"
                 alt="Metodologia LeFul aplicada ao projeto de fotografia"
                 className="img-fluid rounded shadow"
@@ -183,7 +184,7 @@ const CaseFotografiaEmpoderamento = () => {
                 <p>
                   <strong>Como alcançamos:</strong> Através de oficinas de mapeamento afetivo onde os participantes fotografaram e discutiram elementos identitários da região, criando uma narrativa visual coletiva.
                 </p>
-                <img 
+                <BrandImage 
                   src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/cases%2Fpertencimento.jpg?alt=media&token=12345"
                   alt="Oficina de mapeamento afetivo"
                   className="img-fluid rounded mt-3"
@@ -198,7 +199,7 @@ const CaseFotografiaEmpoderamento = () => {
                 <p>
                   <strong>Como construímos:</strong> Aplicamos nosso framework de "Design de Organizações Criativas" com: modelo de governança participativa, plano de negócios gradual e sistema de mentoria entre pares.
                 </p>
-                <img 
+                <BrandImage 
                   src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/cases%2Fcoletivo.jpg?alt=media&token=12345"
                   alt="Reunião do coletivo fotográfico"
                   className="img-fluid rounded mt-3"
@@ -213,7 +214,7 @@ const CaseFotografiaEmpoderamento = () => {
                 <p>
                   <strong>Como desenvolvemos:</strong> Criamos uma estratégia de contrapartidas criativas usando nossa metodologia "Value Design", transformando produtos fotográficos em experiências para apoiadores.
                 </p>
-                <img 
+                <BrandImage 
                   src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/cases%2Ffinanciamento.jpg?alt=media&token=12345"
                   alt="Campanha de financiamento coletivo"
                   className="img-fluid rounded mt-3"
@@ -228,7 +229,7 @@ const CaseFotografiaEmpoderamento = () => {
                 <p>
                   <strong>Como implementamos:</strong> Através do "Design de Fluxos de Valor" criamos múltiplas fontes: venda de imagens, oficinas pagas, produtos derivados e parcerias com o trade turístico local.
                 </p>
-                <img 
+                <BrandImage 
                   src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/cases%2Frenda.jpg?alt=media&token=12345"
                   alt="Participantes vendendo produtos fotográficos"
                   className="img-fluid rounded mt-3"

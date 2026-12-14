@@ -1,3 +1,4 @@
+import { BrandImage } from '@/legacy/components/BrandImage';
 import React from 'react';
 
 function Manifesto() {
@@ -6,7 +7,7 @@ function Manifesto() {
       {/* Cabeçalho Institucional */}
       <header id="topo" className="text-white py-5" style={{ background: 'rgba(51, 51, 51, 1)' }}>
         <div className="container px-4 text-center">
-          <img 
+          <BrandImage 
             src='https://uycxgjzhawzvblaqlpdc.supabase.co/storage/v1/object/public/img/Marca_LeFul0.png'
             alt="Identidade Visual Oficial da LeFul Design House" 
             className="img-fluid mb-4"
@@ -51,7 +52,7 @@ function Manifesto() {
               <div className="container py-5">
                 <div className="row align-items-center">
                   <div className="col-md-4 text-center mb-4 mb-md-0">
-                    <img
+                    <BrandImage
                       src='https://uycxgjzhawzvblaqlpdc.supabase.co/storage/v1/object/public/img/Mani01.png'
                       alt="Acessibilidade como inteligência intrínseca"
                       className="img-fluid"
@@ -82,7 +83,7 @@ function Manifesto() {
               <div className="container py-5">
                 <div className="row align-items-center">
                   <div className="col-md-4 text-center mb-4 mb-md-0 order-md-2">
-                    <img
+                    <BrandImage
                       src='https://uycxgjzhawzvblaqlpdc.supabase.co/storage/v1/object/public/img/Mani02.png'
                       alt="Engenharia da Mediação: Sensação, Associação e Síntese"
                       className="img-fluid"
@@ -113,7 +114,7 @@ function Manifesto() {
               <div className="container py-5">
                 <div className="row align-items-center">
                   <div className="col-md-4 text-center mb-4 mb-md-0">
-                    <img
+                    <BrandImage
                       src='https://uycxgjzhawzvblaqlpdc.supabase.co/storage/v1/object/public/img/Main03.png'
                       alt="Superação do capacitismo e centralidade na diversidade humana"
                       className="img-fluid"
@@ -144,7 +145,7 @@ function Manifesto() {
               <div className="container py-5">
                 <div className="row align-items-center">
                   <div className="col-md-4 text-center mb-4 mb-md-0 order-md-2">
-                    <img
+                    <BrandImage
                       src='https://uycxgjzhawzvblaqlpdc.supabase.co/storage/v1/object/public/img/Mani04.png'
                       alt="Conformidade técnica, ABNT NBR 17225 e Artigo 63 LBI"
                       className="img-fluid"
@@ -175,7 +176,7 @@ function Manifesto() {
               <div className="container py-5">
                 <div className="row align-items-center">
                   <div className="col-md-4 text-center mb-4 mb-md-0">
-                    <img
+                    <BrandImage
                       src='https://uycxgjzhawzvblaqlpdc.supabase.co/storage/v1/object/public/img/Mani05.png'
                       alt="Metodologia proprietária CADUX e Jornada da Acessibilidade"
                       className="img-fluid"
@@ -206,7 +207,7 @@ function Manifesto() {
               <div className="container py-5">
                 <div className="row align-items-center">
                   <div className="col-md-4 text-center mb-4 mb-md-0 order-md-2">
-                    <img
+                    <BrandImage
                       src='https://uycxgjzhawzvblaqlpdc.supabase.co/storage/v1/object/public/img/Mani06.png'
                       alt="Web Agêntica, Sistemas Inteligentes de Mediação e IA Ética"
                       className="img-fluid"
@@ -237,7 +238,7 @@ function Manifesto() {
               <div className="container py-5">
                 <div className="row align-items-center">
                   <div className="col-md-4 text-center mb-4 mb-md-0">
-                    <img
+                    <BrandImage
                       src='https://uycxgjzhawzvblaqlpdc.supabase.co/storage/v1/object/public/img/Mani07.png'
                       alt="Gestão do conhecimento e transferência contínua de competências"
                       className="img-fluid"
@@ -268,7 +269,7 @@ function Manifesto() {
               <div className="container py-5">
                 <div className="row align-items-center">
                   <div className="col-md-4 text-center mb-4 mb-md-0 order-md-2">
-                    <img
+                    <BrandImage
                       src='https://uycxgjzhawzvblaqlpdc.supabase.co/storage/v1/object/public/img/Mani08.png'
                       alt="Engenharia prescritiva com foco em entrega acionável de código"
                       className="img-fluid"
@@ -313,7 +314,7 @@ function Manifesto() {
 
               <div className="d-flex flex-column align-items-center">
                 <a href="#topo" className="mb-2" aria-label="Voltar ao início do manifesto">
-                  <img
+                  <BrandImage
                     src='https://uycxgjzhawzvblaqlpdc.supabase.co/storage/v1/object/public/img/seta-cima.png'
                     alt="Seta de retorno ao topo"
                     width="44"

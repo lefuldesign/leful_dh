@@ -1,6 +1,7 @@
+import { BrandImage } from '@/legacy/components/BrandImage';
 import React from 'react';
 import { Link } from '@/lib/legacy-router';
-import { FaLightbulb, FaChartBar, FaUsersCog, FaObjectGroup } from 'react-icons/fa';
+import { FaLightbulb, FaChartBar, FaUsersCog, FaObjectGroup } from '@/legacy/components/FlatIcons';
 import '../../Styles/global.css';
 
 const DesignTransformador = () => {
@@ -77,7 +78,8 @@ const DesignTransformador = () => {
   ];
 
   return (
-    <main>
+    <main className="lf-legacy-detail">
+      <nav className="container lf-detail-breadcrumb" aria-label="Navegação estrutural"><Link to="/servicos">← Todos os serviços</Link></nav>
       {/* Hero Section */}
       <section 
         className="split-section" 
@@ -118,7 +120,7 @@ const DesignTransformador = () => {
                 Falar com consultor
               </Link>
               <Link 
-                to="/metodologia" 
+                to="/manifesto" 
                 className="btn btn-outline-light"
                 style={{
                   padding: '15px 32px',
@@ -133,7 +135,7 @@ const DesignTransformador = () => {
           </div>
           
           <div className="split-image">
-            <img
+            <BrandImage
               src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/site_leful_heroku%2Fimagens%2Festrategia-negocios.jpg?alt=media&token=12345"
               alt="Equipe analisando estratégia de negócios"
               loading="lazy"
@@ -181,7 +183,7 @@ const DesignTransformador = () => {
             {servicos.map((servico, index) => (
               <div key={index} className="col-md-6 col-lg-3 mb-4">
                 <div 
-                  className="p-4 h-100"
+                  className="p-4 h-100 lf-open-sheet"
                   style={{
                     backgroundColor: '#f8f8f8',
                     borderRadius: '8px',
@@ -220,7 +222,7 @@ const DesignTransformador = () => {
             {cases.map((caseItem, index) => (
               <div key={index} className="col-md-6 mb-4">
                 <div className="card bg-dark border-0 h-100">
-                  <img 
+                  <BrandImage 
                     src={caseItem.imagem} 
                     className="card-img-top"
                     alt={`Case ${caseItem.titulo}`}
@@ -274,14 +276,14 @@ const DesignTransformador = () => {
           </p>
           <div className="d-flex justify-content-center gap-3">
             <Link 
-              to="/agendamento" 
+              to="/Agendamento" 
               className="btn btn-primary btn-lg"
               aria-label="Agendar consultoria estratégica"
             >
               Agendar consultoria
             </Link>
             <Link 
-              to="/portfolio" 
+              to="/projetos" 
               className="btn btn-outline-primary btn-lg"
               aria-label="Ver portfolio completo"
             >

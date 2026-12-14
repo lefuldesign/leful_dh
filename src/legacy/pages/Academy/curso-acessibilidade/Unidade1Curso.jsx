@@ -1,6 +1,7 @@
+import { BrandImage } from '@/legacy/components/BrandImage';
 import React from 'react';
 import { Link } from '@/lib/legacy-router';
-import { FaUniversalAccess, FaBookOpen, FaVideo, FaHeadphones, FaChartBar, FaUsers, FaLaptopCode, FaLightbulb, FaProjectDiagram, FaFileAlt, FaQuestionCircle, FaComments } from 'react-icons/fa';
+import { FaUniversalAccess, FaBookOpen, FaVideo, FaHeadphones, FaChartBar, FaUsers, FaLaptopCode, FaLightbulb, FaProjectDiagram, FaFileAlt, FaQuestionCircle, FaComments } from '@/legacy/components/FlatIcons';
 import '../../../Styles/Academy.css';
 
 const Unidade1Curso = () => {
@@ -166,7 +167,7 @@ const Unidade1Curso = () => {
           <div className="container container-fluid">
             <div className="row align-items-center">
               <div className="col-12 col-md-6 order-md-2">
-                <img
+                <BrandImage
                   src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/site_leful_heroku%2Fimagens%2Funidade1-hero.png?alt=media&token=12345"
                   className="img-fluid"
                   alt="Ilustração representando acessibilidade digital"
@@ -231,7 +232,7 @@ const Unidade1Curso = () => {
         >
           <div className="split-container">
             <div className="split-image">
-              <img
+              <BrandImage
                 src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/site_leful_heroku%2Fimagens%2Funidade1-plano.png?alt=media&token=54321"
                 alt="Diagrama do plano de ensino da unidade"
                 loading="lazy"
@@ -317,7 +318,7 @@ const Unidade1Curso = () => {
                       <div className="d-flex justify-content-between align-items-center mt-4">
                         <span className="badge bg-light text-dark">{recurso.duracao}</span>
                         <Link 
-                          to={recurso.link} 
+                          to={["#video-aula", "#forum"].includes(recurso.link) ? recurso.link : "#recursos"} 
                           className="text-decoration-none"
                           style={{ color: '#EB5F2C' }}
                           aria-label={`Acessar ${recurso.tipo}: ${recurso.titulo}`}
@@ -344,12 +345,7 @@ const Unidade1Curso = () => {
             <div className="row align-items-center">
               <div className="col-md-6 mb-4 mb-md-0">
                 <div className="ratio ratio-16x9">
-                  <iframe 
-                    src="https://www.youtube.com/embed/VIDEO_ID" 
-                    title="Vídeo-aula: História da Acessibilidade Digital"
-                    allowFullScreen
-                    aria-label="Vídeo-aula sobre história da acessibilidade digital"
-                  ></iframe>
+                  <p className="lf-resource-pending" role="status">Vídeo não disponibilizado. Consulte os textos e atividades desta unidade.</p>
                 </div>
               </div>
               <div className="col-md-6">
@@ -377,7 +373,7 @@ const Unidade1Curso = () => {
                 </ul>
                 <div className="mt-4">
                   <Link 
-                    to="#transcricao" 
+                    to="#video-aula" 
                     className="btn btn-outline-dark"
                     aria-label="Acessar transcrição da vídeo-aula"
                   >
@@ -413,7 +409,7 @@ const Unidade1Curso = () => {
                       <div className="d-flex justify-content-between align-items-center mt-4">
                         <span className="text-muted small">Prazo: {atividade.prazo}</span>
                         <Link 
-                          to={atividade.link} 
+                          to={atividade.link === "#forum" ? "#forum" : "#atividades"} 
                           className="btn btn-sm btn-outline-primary"
                           aria-label={`Acessar atividade: ${atividade.titulo}`}
                         >
@@ -465,7 +461,7 @@ const Unidade1Curso = () => {
                 
                 <div className="d-flex flex-column flex-md-row justify-content-center gap-3 mt-4">
                   <Link 
-                    to="#forum-detalhes" 
+                    to="#forum" 
                     className="btn btn-primary px-5 py-3"
                     style={{ backgroundColor: '#EB5F2C', border: 'none' }}
                     aria-label="Acessar fórum de discussão"
@@ -473,7 +469,7 @@ const Unidade1Curso = () => {
                     Acessar Fórum
                   </Link>
                   <Link 
-                    to="#diretrizes-forum" 
+                    to="#forum" 
                     className="btn btn-outline-light px-5 py-3"
                     aria-label="Ver diretrizes de participação"
                   >

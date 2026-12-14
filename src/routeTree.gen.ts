@@ -51,6 +51,8 @@ import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated
 import { Route as AcademyIndexRouteImport } from './routes/academy.index'
 import { Route as AcademyArtigowebagenticaRouteImport } from './routes/academy.artigowebagentica'
 import { Route as AcademyGestaoDoConhecimentoRouteImport } from './routes/academy.gestao-do-conhecimento'
+import { Route as ProjetosSlugRouteImport } from './routes/projetos_.$slug'
+import { Route as ServicosSlugRouteImport } from './routes/servicos_.$slug'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminAcademyRouteImport } from './routes/_authenticated/admin.academy'
 import { Route as AuthenticatedAdminApresentacaoRouteImport } from './routes/_authenticated/admin.apresentacao'
@@ -273,6 +275,16 @@ const AcademyGestaoDoConhecimentoRoute =
     path: '/academy/gestao-do-conhecimento',
     getParentRoute: () => rootRouteImport,
   } as any)
+const ProjetosSlugRoute = ProjetosSlugRouteImport.update({
+  id: '/projetos_/$slug',
+  path: '/projetos/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServicosSlugRoute = ServicosSlugRouteImport.update({
+  id: '/servicos_/$slug',
+  path: '/servicos/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedAdminIndexRoute = AuthenticatedAdminIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -374,6 +386,8 @@ export interface FileRoutesByFullPath {
   '/perfil': typeof AuthenticatedPerfilRoute
   '/academy/artigowebagentica': typeof AcademyArtigowebagenticaRoute
   '/academy/gestao-do-conhecimento': typeof AcademyGestaoDoConhecimentoRoute
+  '/projetos/$slug': typeof ProjetosSlugRoute
+  '/servicos/$slug': typeof ServicosSlugRoute
   '/academy/': typeof AcademyIndexRoute
   '/admin/academy': typeof AuthenticatedAdminAcademyRoute
   '/admin/apresentacao': typeof AuthenticatedAdminApresentacaoRoute
@@ -426,6 +440,8 @@ export interface FileRoutesByTo {
   '/perfil': typeof AuthenticatedPerfilRoute
   '/academy/artigowebagentica': typeof AcademyArtigowebagenticaRoute
   '/academy/gestao-do-conhecimento': typeof AcademyGestaoDoConhecimentoRoute
+  '/projetos/$slug': typeof ProjetosSlugRoute
+  '/servicos/$slug': typeof ServicosSlugRoute
   '/academy': typeof AcademyIndexRoute
   '/admin/academy': typeof AuthenticatedAdminAcademyRoute
   '/admin/apresentacao': typeof AuthenticatedAdminApresentacaoRoute
@@ -481,6 +497,8 @@ export interface FileRoutesById {
   '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
   '/academy/artigowebagentica': typeof AcademyArtigowebagenticaRoute
   '/academy/gestao-do-conhecimento': typeof AcademyGestaoDoConhecimentoRoute
+  '/projetos_/$slug': typeof ProjetosSlugRoute
+  '/servicos_/$slug': typeof ServicosSlugRoute
   '/academy/': typeof AcademyIndexRoute
   '/_authenticated/admin/academy': typeof AuthenticatedAdminAcademyRoute
   '/_authenticated/admin/apresentacao': typeof AuthenticatedAdminApresentacaoRoute
@@ -536,6 +554,8 @@ export interface FileRouteTypes {
     | '/perfil'
     | '/academy/artigowebagentica'
     | '/academy/gestao-do-conhecimento'
+    | '/projetos/$slug'
+    | '/servicos/$slug'
     | '/academy/'
     | '/admin/academy'
     | '/admin/apresentacao'
@@ -588,6 +608,8 @@ export interface FileRouteTypes {
     | '/perfil'
     | '/academy/artigowebagentica'
     | '/academy/gestao-do-conhecimento'
+    | '/projetos/$slug'
+    | '/servicos/$slug'
     | '/academy'
     | '/admin/academy'
     | '/admin/apresentacao'
@@ -642,6 +664,8 @@ export interface FileRouteTypes {
     | '/_authenticated/perfil'
     | '/academy/artigowebagentica'
     | '/academy/gestao-do-conhecimento'
+    | '/projetos_/$slug'
+    | '/servicos_/$slug'
     | '/academy/'
     | '/_authenticated/admin/academy'
     | '/_authenticated/admin/apresentacao'
@@ -693,6 +717,8 @@ export interface RootRouteChildren {
   Unidade2cursoRoute: typeof Unidade2cursoRoute
   AcademyArtigowebagenticaRoute: typeof AcademyArtigowebagenticaRoute
   AcademyGestaoDoConhecimentoRoute: typeof AcademyGestaoDoConhecimentoRoute
+  ProjetosSlugRoute: typeof ProjetosSlugRoute
+  ServicosSlugRoute: typeof ServicosSlugRoute
   AcademyIndexRoute: typeof AcademyIndexRoute
   AcademyJanelasParaOFuturoSlugRoute: typeof AcademyJanelasParaOFuturoSlugRoute
   AcademyJanelasParaOFuturoIndexRoute: typeof AcademyJanelasParaOFuturoIndexRoute
@@ -994,6 +1020,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AcademyGestaoDoConhecimentoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/projetos_/$slug': {
+      id: '/projetos_/$slug'
+      path: '/projetos/$slug'
+      fullPath: '/projetos/$slug'
+      preLoaderRoute: typeof ProjetosSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicos_/$slug': {
+      id: '/servicos_/$slug'
+      path: '/servicos/$slug'
+      fullPath: '/servicos/$slug'
+      preLoaderRoute: typeof ServicosSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/admin/': {
       id: '/_authenticated/admin/'
       path: '/'
@@ -1148,6 +1188,8 @@ const rootRouteChildren: RootRouteChildren = {
   Unidade2cursoRoute: Unidade2cursoRoute,
   AcademyArtigowebagenticaRoute: AcademyArtigowebagenticaRoute,
   AcademyGestaoDoConhecimentoRoute: AcademyGestaoDoConhecimentoRoute,
+  ProjetosSlugRoute: ProjetosSlugRoute,
+  ServicosSlugRoute: ServicosSlugRoute,
   AcademyIndexRoute: AcademyIndexRoute,
   AcademyJanelasParaOFuturoSlugRoute: AcademyJanelasParaOFuturoSlugRoute,
   AcademyJanelasParaOFuturoIndexRoute: AcademyJanelasParaOFuturoIndexRoute,

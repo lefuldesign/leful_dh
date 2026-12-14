@@ -5,9 +5,9 @@ export const Route = createFileRoute("/BrandingPage")({
   head: () => ({
     meta: [
       { title: "Branding | LeFul" },
-      { name: "description", content: "Branding — LeFul: design, acessibilidade e gestão do conhecimento." },
+      { name: "description", content: "Branding — LeFul: Design, Tecnologia e Educação, com acessibilidade como princípio." },
       { property: "og:title", content: "Branding | LeFul" },
-      { property: "og:description", content: "Branding — LeFul: design, acessibilidade e gestão do conhecimento." },
+      { property: "og:description", content: "Branding — LeFul: Design, Tecnologia e Educação, com acessibilidade como princípio." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

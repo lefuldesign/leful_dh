@@ -1,3 +1,5 @@
+import { BookOpen, Video, Users, ArrowRight } from 'lucide-react';
+import { BrandImage } from '@/legacy/components/BrandImage';
 import { useState } from 'react';
 import { Link } from '@/lib/legacy-router';
 
@@ -15,6 +17,7 @@ const cores = [
 const secoes = [
   ['cores', 'Cores'],
   ['tipografia', 'Tipografia'],
+  ['icones', 'Ícones flat'],
   ['composicao', 'Composição por página'],
   ['botoes', 'Botões'],
   ['cards', 'Cards'],
@@ -65,6 +68,7 @@ function DesignSystem() {
           </nav>
 
           <div className="col-lg-9">
+            <section id="icones" className="mb-5" aria-labelledby="icones-heading"><h2 id="icones-heading">Ícones flat</h2><p>Uma família vetorial monocromática, com traço uniforme de 1,7 px. Sem emojis, volumes, gradientes ou fundos decorativos. Use ícones com rótulos textuais; os elementos decorativos não devem ser anunciados por leitores de tela.</p><div className="d-flex gap-4 align-items-center"><BookOpen size={28} aria-hidden="true" /><Video size={28} aria-hidden="true" /><Users size={28} aria-hidden="true" /><ArrowRight size={28} aria-hidden="true" /></div></section>
             <section id="cores" className="mb-5" aria-labelledby="cores-t">
               <h2 id="cores-t" className="fw-bold mb-3">Cores</h2>
               <p>Cada cor indica a cor de texto que garante contraste mínimo de 4.5:1.</p>
@@ -209,7 +213,7 @@ function DesignSystem() {
                   <p className="mb-0" style={{ maxWidth: '36rem' }}>Círculo laranja e matriz azul nos cantos: assinatura geométrica da LeFul.</p>
                 </div>
               </Exemplo>
-              <Exemplo titulo="Selos e moldura de mídia" codigo={`<span className="lf-badge">WCAG 2.2 AA</span>\n<span className="lf-badge lf-badge-blue">Novo</span>\n<div className="lf-frame"><img src="…" alt="Descrição" /></div>`}>
+              <Exemplo titulo="Selos e moldura de mídia" codigo={`<span className="lf-badge">WCAG 2.2 AA</span>\n<span className="lf-badge lf-badge-blue">Novo</span>\n<div className="lf-frame"><BrandImage src="…" alt="Descrição" /></div>`}>
                 <div className="d-flex flex-wrap align-items-center gap-4">
                   <span className="lf-badge">WCAG 2.2 AA</span>
                   <span className="lf-badge lf-badge-blue">Novo</span>

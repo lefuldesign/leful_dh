@@ -1,37 +1,14 @@
-import React, { useEffect, useState, useRef } from 'react';
-import Navbar from '../../../components/Navbar';
+import { toast } from 'sonner';
+import { BrandImage } from '@/legacy/components/BrandImage';
+import { BookOpen, CircleCheck, MessagesSquare } from 'lucide-react';
+import React, { useState } from 'react';
 import '../../../Styles/CursoGC.css';
-import { Book } from 'react-bootstrap-icons';
+
 
 function Modulo5GC() {
   const [progress, setProgress] = useState(0);
-  const ebookViewerRef = useRef(null);
 
-  useEffect(() => {
-    const initEPUB = async () => {
-      try {
-        const { default: ePub } = await import('epubjs');
-        const book = ePub("/__l5e/assets-v1/d5a4a9ae-efd2-44ae-81e5-52cd86e08b91/Novo_EPUB3.epub");
-        const rendition = book.renderTo(ebookViewerRef.current, {
-          width: '100%',
-          height: '600px'
-        });
-        rendition.themes.register('custom', {
-          body: {
-            background: '#f4f4f4',
-            color: '#333',
-            fontFamily: 'Georgia, serif',
-            padding: '1em'
-          }
-        });
-        rendition.themes.select('custom');
-        await rendition.display('chapter5');
-      } catch (error) {
-        console.error('Erro ao carregar EPUB:', error);
-      }
-    };
-    initEPUB();
-  }, []);
+
 
   const handleComplete = () => {
     const newProgress = Math.min(progress + 25, 100);
@@ -41,7 +18,6 @@ function Modulo5GC() {
 
   return (
     <div className="modulo5-page">
-      <Navbar />
       <header className="module-header">
         <div className="container">
           <h1>Módulo 5: Cultura Organizacional e GC</h1>
@@ -93,7 +69,7 @@ function Modulo5GC() {
               </div>
               <div className="column">
                 <div className="figure">
-                  <img src="/images/lideranca-gc.jpg" alt="Liderança em GC" />
+                  <BrandImage src="/images/lideranca-gc.jpg" alt="Liderança em GC" />
                   <p className="figure-caption">Figura: A liderança como pilar da cultura de GC</p>
                 </div>
               </div>
@@ -101,9 +77,9 @@ function Modulo5GC() {
           </section>
 
           <section id="ebook">
-            <h2>📖 Leitura do Ebook</h2>
+            <h2><BookOpen size={20} aria-hidden="true" className="lf-inline-icon" /> Leitura do Ebook</h2>
             <p>Explore o capítulo completo sobre cultura organizacional e GC diretamente no visualizador abaixo:</p>
-            <div ref={ebookViewerRef} className="ebook-viewer"></div>
+            <div className="ebook-viewer"><p className="lf-resource-pending">E-book indisponível. Continue pelos textos e atividades deste módulo.</p></div>
           </section>
 
           <section id="atividades" className="module-activities">
@@ -117,12 +93,12 @@ function Modulo5GC() {
               <textarea rows="4" placeholder="Escreva sua resposta aqui..." style={{ width: '100%', marginTop: '1rem' }}></textarea>
             </div>
             <div className="activity">
-              <h3>💬 Fórum</h3>
+              <h3><MessagesSquare size={20} aria-hidden="true" className="lf-inline-icon" /> Fórum</h3>
               <p>Como promover uma cultura de GC mesmo em ambientes resistentes?</p>
               <button className="btn forum-btn">Participar da discussão</button>
             </div>
             <div className="activity">
-              <h3>✅ Quiz</h3>
+              <h3><CircleCheck size={20} aria-hidden="true" className="lf-inline-icon" /> Quiz</h3>
               <p>Teste seu conhecimento sobre dimensões culturais e práticas de liderança em GC.</p>
               <button className="btn quiz-btn">Iniciar Quiz</button>
             </div>

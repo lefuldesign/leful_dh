@@ -1,6 +1,7 @@
+import { BrandImage } from '@/legacy/components/BrandImage';
 import React from 'react';
 import { Link } from '@/lib/legacy-router';
-import { FaUserCheck, FaLayerGroup, FaChartLine, FaMobileAlt } from 'react-icons/fa';
+import { FaUserCheck, FaLayerGroup, FaChartLine, FaMobileAlt } from '@/legacy/components/FlatIcons';
 import '../../Styles/global.css';
 
 const ExperienciasDigitais = () => {
@@ -69,7 +70,8 @@ const ExperienciasDigitais = () => {
   ];
 
   return (
-    <main>
+    <main className="lf-legacy-detail">
+      <nav className="container lf-detail-breadcrumb" aria-label="Navegação estrutural"><Link to="/servicos">← Todos os serviços</Link></nav>
       {/* Hero Section */}
       <section 
         className="split-section" 
@@ -111,7 +113,7 @@ const ExperienciasDigitais = () => {
           </div>
           
           <div className="split-image">
-            <img
+            <BrandImage
               src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/site_leful_heroku%2Fimagens%2Fux-research.jpg?alt=media&token=12345"
               alt="Equipe realizando teste de usabilidade"
               loading="lazy"
@@ -135,7 +137,7 @@ const ExperienciasDigitais = () => {
             {servicos.map((servico, index) => (
               <div key={index} className="col-md-6 col-lg-3 mb-4">
                 <div 
-                  className="p-4 h-100"
+                  className="p-4 h-100 lf-open-sheet"
                   style={{
                     backgroundColor: 'white',
                     borderRadius: '8px',
@@ -220,7 +222,7 @@ const ExperienciasDigitais = () => {
                     boxShadow: '0 10px 30px rgba(0,0,0,0.2)'
                   }}
                 >
-                  <img 
+                  <BrandImage 
                     src={caseItem.imagem} 
                     alt={caseItem.titulo}
                     className="img-fluid"
@@ -231,9 +233,9 @@ const ExperienciasDigitais = () => {
                     <p>{caseItem.descricao}</p>
                     <p className="text-primary font-weight-bold">{caseItem.resultado}</p>
                     <Link 
-                      to={`/projetos/${caseItem.titulo.toLowerCase().replace(/\s+/g, '-')}`}
+                      to="/contato" state={{ assunto: caseItem.titulo }}
                       className="btn btn-outline-primary"
-                      aria-label={`Ver detalhes do projeto ${caseItem.titulo}`}
+                      aria-label={`Conversar sobre este projeto ${caseItem.titulo}`}
                     >
                       Ver estudo de caso
                     </Link>

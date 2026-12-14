@@ -7,7 +7,7 @@ import {
   FaCheckCircle,
   FaExclamationTriangle,
   FaArrowRight 
-} from 'react-icons/fa';
+} from '@/legacy/components/FlatIcons';
 import { Link } from '@/lib/legacy-router';
 import '../Styles/global.css';
 

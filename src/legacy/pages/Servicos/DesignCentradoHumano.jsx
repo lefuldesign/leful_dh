@@ -1,6 +1,7 @@
+import { BrandImage } from '@/legacy/components/BrandImage';
 import React from 'react';
 import { Link } from '@/lib/legacy-router';
-import { FaUserShield, FaChartLine, FaUserCheck, FaRoute, FaPalette } from 'react-icons/fa';
+import { FaUserShield, FaChartLine, FaUserCheck, FaRoute, FaPalette } from '@/legacy/components/FlatIcons';
 import '../../Styles/global.css';
 
 const DesignCentradoHumano = () => {
@@ -45,7 +46,8 @@ const DesignCentradoHumano = () => {
   ];
 
   return (
-    <main className="service-detail-page">
+    <main className="service-detail-page lf-legacy-detail">
+      <nav className="container lf-detail-breadcrumb" aria-label="Navegação estrutural"><Link to="/servicos">← Todos os serviços</Link></nav>
       {/* Hero Section */}
       <section 
         className="service-hero" 
@@ -75,7 +77,7 @@ const DesignCentradoHumano = () => {
               </Link>
             </div>
             <div className="col-lg-6">
-              <img
+              <BrandImage
                 src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/site_leful_heroku%2Fimagens%2Fdch-hero.jpg?alt=media&token=12345"
                 alt="Pesquisa com usuários em ambiente controlado"
                 className="img-fluid rounded shadow"
@@ -229,11 +231,11 @@ const DesignCentradoHumano = () => {
                     <p>{caseItem.resultado}</p>
                   </div>
                   <Link 
-                    to={`/cases/${caseItem.titulo.toLowerCase().replace(/\s+/g, '-')}`}
+                    to="/contato" state={{ assunto: caseItem.titulo }}
                     className="btn btn-outline-primary"
-                    aria-label={`Ver detalhes do case ${caseItem.titulo}`}
+                    aria-label={`Conversar sobre o case ${caseItem.titulo}`}
                   >
-                    Ver Estudo Completo
+                    Conversar sobre este projeto
                   </Link>
                 </div>
               </div>
@@ -267,7 +269,7 @@ const DesignCentradoHumano = () => {
               Falar com Especialista
             </Link>
             <Link 
-              to="/metodologia/dch" 
+              to="#metodologia-heading" 
               className="btn btn-outline-primary btn-lg px-4"
               aria-label="Conhecer nossa metodologia detalhada"
             >

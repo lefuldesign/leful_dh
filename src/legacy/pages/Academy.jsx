@@ -1,3 +1,4 @@
+import { BrandImage } from '@/legacy/components/BrandImage';
 import React from 'react';
 import { Link } from '@/lib/legacy-router';
 import heroImage from '@/assets/leful-symbol-relief.jpg.asset.json';
@@ -10,7 +11,7 @@ import {
   FaFileAlt, 
   FaDiceD6, 
   FaBrain 
-} from 'react-icons/fa';
+} from '@/legacy/components/FlatIcons';
 import '../Styles/Academy.css';
 
 function Academy({ content = {} }) {
@@ -40,7 +41,7 @@ function Academy({ content = {} }) {
           <div className="container container-fluid">
             <div className="row align-items-center">
               <div className="col-12 col-md-6 order-md-2 text-center">
-                <img
+                <BrandImage
                   src='https://uycxgjzhawzvblaqlpdc.supabase.co/storage/v1/object/public/img/QR_code.png'
                   className="img-fluid"
                   alt="LeFul Academy - Núcleo de Pesquisa, Desenvolvimento e Extensão Científica"

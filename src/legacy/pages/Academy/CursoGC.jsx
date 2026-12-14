@@ -1,24 +1,12 @@
-import React, { useEffect, useState } from 'react';
+import { BrandImage } from '@/legacy/components/BrandImage';
+import { BookOpen, ChartNoAxesColumn, CircleCheck, Clock, GraduationCap, Headphones, MessagesSquare, Pencil, Puzzle, Users, Video } from 'lucide-react';
+import React from 'react';
 import { Link } from '@/lib/legacy-router';
 import '../../Styles/CursoGC.css';
 import '../../Styles/global.css';
-import { Book, PlayFill, Headphones, Image, ClockHistory, ChatSquareText, PatchQuestion } from 'react-bootstrap-icons';
+
 
 function CursoGC() {
-  const [progressData] = useState({
-    completedModules: [1, 2],
-    currentModule: 3,
-    quizScores: {
-      module1: 85,
-      module2: 90
-    }
-  });
-
-  useEffect(() => {
-    // Configuração inicial
-    console.log('Progresso do aluno:', progressData);
-  }, [progressData]);
-
   return (
     <div className="course-container">
       <header className="course-header">
@@ -35,7 +23,7 @@ function CursoGC() {
             <li><Link to="#modulos">Módulos</Link></li>
             <li><Link to="#resources">Recursos</Link></li>
             <li><Link to="#instructors">Instrutores</Link></li>
-            <li><Link to="/inscricaogc">Inscreva-se</Link></li>
+            <li><Link to="/InscricaoGC">Inscreva-se</Link></li>
           </ul>
         </div>
       </nav>
@@ -57,22 +45,22 @@ function CursoGC() {
           
           <div className="course-features">
             <div className="feature">
-              <i className="icon">📚</i>
+              <i className="icon"><BookOpen size={20} aria-hidden="true" className="lf-inline-icon" /></i>
               <h3>9 Módulos Completos</h3>
               <p>Cobrindo desde conceitos básicos até implementação prática</p>
             </div>
             <div className="feature">
-              <i className="icon">🎓</i>
+              <i className="icon"><GraduationCap size={20} aria-hidden="true" className="lf-inline-icon" /></i>
               <h3>Certificado</h3>
               <p>Receba um certificado ao concluir o curso</p>
             </div>
             <div className="feature">
-              <i className="icon">🕒</i>
+              <i className="icon"><Clock size={20} aria-hidden="true" className="lf-inline-icon" /></i>
               <h3>Aprendizado Flexível</h3>
               <p>Estude no seu próprio ritmo</p>
             </div>
             <div className="feature">
-              <i className="icon">👥</i>
+              <i className="icon"><Users size={20} aria-hidden="true" className="lf-inline-icon" /></i>
               <h3>Comunidade</h3>
               <p>Interação com colegas e especialistas</p>
             </div>
@@ -92,15 +80,15 @@ function CursoGC() {
                 <li>Relacionar GC com inovação e transformação institucional</li>
               </ul>
               <div className="resources">
-                <span className="resource-type">🎥 Vídeo-aulas</span>
-                <span className="resource-type">🎧 Podcasts</span>
-                <span className="resource-type">📖 Capítulo Interativo</span>
-                <span className="resource-type">📊 Infográficos</span>
-                <span className="resource-type">📝 Atividades Reflexivas</span>
-                <span className="resource-type">💬 Fórum Temático</span>
-                <span className="resource-type">✅ Avaliação Formativa</span>
+                <span className="resource-type"><Video size={20} aria-hidden="true" className="lf-inline-icon" /> Vídeo-aulas</span>
+                <span className="resource-type"><Headphones size={20} aria-hidden="true" className="lf-inline-icon" /> Podcasts</span>
+                <span className="resource-type"><BookOpen size={20} aria-hidden="true" className="lf-inline-icon" /> Capítulo Interativo</span>
+                <span className="resource-type"><ChartNoAxesColumn size={20} aria-hidden="true" className="lf-inline-icon" /> Infográficos</span>
+                <span className="resource-type"><Pencil size={20} aria-hidden="true" className="lf-inline-icon" /> Atividades Reflexivas</span>
+                <span className="resource-type"><MessagesSquare size={20} aria-hidden="true" className="lf-inline-icon" /> Fórum Temático</span>
+                <span className="resource-type"><CircleCheck size={20} aria-hidden="true" className="lf-inline-icon" /> Avaliação Formativa</span>
               </div>
-              <Link to="/modulo1GC" className="btn primary" style={{ marginTop: '1rem', display: 'inline-block' }}>
+              <Link to="/modulo1gc" className="btn primary" style={{ marginTop: '1rem', display: 'inline-block' }}>
                 Acessar Módulo
               </Link>
             </div>
@@ -116,14 +104,14 @@ function CursoGC() {
                 <li>Identificar oportunidades de cocriação e coprodução de valor</li>
               </ul>
               <div className="resources">
-                <span className="resource-type">🎥 Vídeo-aula</span>
-                <span className="resource-type">🎧 Podcasts</span>
-                <span className="resource-type">📖 Capítulo Interativo</span>
-                <span className="resource-type">🧩 Caso Prático</span>
-                <span className="resource-type">💬 Fórum Temático</span>
-                <span className="resource-type">✅ Avaliação Formativa</span>
+                <span className="resource-type"><Video size={20} aria-hidden="true" className="lf-inline-icon" /> Vídeo-aula</span>
+                <span className="resource-type"><Headphones size={20} aria-hidden="true" className="lf-inline-icon" /> Podcasts</span>
+                <span className="resource-type"><BookOpen size={20} aria-hidden="true" className="lf-inline-icon" /> Capítulo Interativo</span>
+                <span className="resource-type"><Puzzle size={20} aria-hidden="true" className="lf-inline-icon" /> Caso Prático</span>
+                <span className="resource-type"><MessagesSquare size={20} aria-hidden="true" className="lf-inline-icon" /> Fórum Temático</span>
+                <span className="resource-type"><CircleCheck size={20} aria-hidden="true" className="lf-inline-icon" /> Avaliação Formativa</span>
               </div>
-              <Link to="/modulo2GC" className="btn primary" style={{ marginTop: '1rem', display: 'inline-block' }}>
+              <Link to="/modulo2gc" className="btn primary" style={{ marginTop: '1rem', display: 'inline-block' }}>
                 Acessar Módulo
               </Link>
             </div>
@@ -139,14 +127,14 @@ function CursoGC() {
                 <li>Relacionar GC com políticas públicas brasileiras</li>
               </ul>
               <div className="resources">
-                <span className="resource-type">🎥 Vídeo-aula</span>
-                <span className="resource-type">🎧 Podcasts</span>
-                <span className="resource-type">📖 Capítulo Interativo</span>
-                <span className="resource-type">🧩 Caso Prático</span>
-                <span className="resource-type">💬 Fórum Temático</span>
-                <span className="resource-type">✅ Avaliação Formativa</span>
+                <span className="resource-type"><Video size={20} aria-hidden="true" className="lf-inline-icon" /> Vídeo-aula</span>
+                <span className="resource-type"><Headphones size={20} aria-hidden="true" className="lf-inline-icon" /> Podcasts</span>
+                <span className="resource-type"><BookOpen size={20} aria-hidden="true" className="lf-inline-icon" /> Capítulo Interativo</span>
+                <span className="resource-type"><Puzzle size={20} aria-hidden="true" className="lf-inline-icon" /> Caso Prático</span>
+                <span className="resource-type"><MessagesSquare size={20} aria-hidden="true" className="lf-inline-icon" /> Fórum Temático</span>
+                <span className="resource-type"><CircleCheck size={20} aria-hidden="true" className="lf-inline-icon" /> Avaliação Formativa</span>
               </div>
-              <Link to="/modulo3GC" className="btn primary" style={{ marginTop: '1rem', display: 'inline-block' }}>
+              <Link to="/modulo3gc" className="btn primary" style={{ marginTop: '1rem', display: 'inline-block' }}>
                 Acessar Módulo
               </Link>
             </div>
@@ -162,14 +150,14 @@ function CursoGC() {
                 <li>Planejar a implementação de tecnologias de apoio</li>
               </ul>
               <div className="resources">
-                <span className="resource-type">🎥 Vídeo-aula</span>
-                <span className="resource-type">🎧 Podcasts</span>
-                <span className="resource-type">📖 Capítulo Interativo</span>
-                <span className="resource-type">🧩 Caso Prático</span>
-                <span className="resource-type">💬 Fórum Temático</span>
-                <span className="resource-type">✅ Avaliação Formativa</span>
+                <span className="resource-type"><Video size={20} aria-hidden="true" className="lf-inline-icon" /> Vídeo-aula</span>
+                <span className="resource-type"><Headphones size={20} aria-hidden="true" className="lf-inline-icon" /> Podcasts</span>
+                <span className="resource-type"><BookOpen size={20} aria-hidden="true" className="lf-inline-icon" /> Capítulo Interativo</span>
+                <span className="resource-type"><Puzzle size={20} aria-hidden="true" className="lf-inline-icon" /> Caso Prático</span>
+                <span className="resource-type"><MessagesSquare size={20} aria-hidden="true" className="lf-inline-icon" /> Fórum Temático</span>
+                <span className="resource-type"><CircleCheck size={20} aria-hidden="true" className="lf-inline-icon" /> Avaliação Formativa</span>
               </div>
-              <Link to="/modulo4GC" className="btn primary" style={{ marginTop: '1rem', display: 'inline-block' }}>
+              <Link to="/modulo4gc" className="btn primary" style={{ marginTop: '1rem', display: 'inline-block' }}>
                 Acessar Módulo
               </Link>
             </div>
@@ -185,14 +173,14 @@ function CursoGC() {
                 <li>Promover comportamentos de compartilhamento de conhecimento</li>
               </ul>
               <div className="resources">
-                <span className="resource-type">🎥 Vídeo-aula</span>
-                <span className="resource-type">🎧 Podcasts</span>
-                <span className="resource-type">📖 Capítulo Interativo</span>
-                <span className="resource-type">🧩 Caso Prático</span>
-                <span className="resource-type">💬 Fórum Temático</span>
-                <span className="resource-type">✅ Avaliação Formativa</span>
+                <span className="resource-type"><Video size={20} aria-hidden="true" className="lf-inline-icon" /> Vídeo-aula</span>
+                <span className="resource-type"><Headphones size={20} aria-hidden="true" className="lf-inline-icon" /> Podcasts</span>
+                <span className="resource-type"><BookOpen size={20} aria-hidden="true" className="lf-inline-icon" /> Capítulo Interativo</span>
+                <span className="resource-type"><Puzzle size={20} aria-hidden="true" className="lf-inline-icon" /> Caso Prático</span>
+                <span className="resource-type"><MessagesSquare size={20} aria-hidden="true" className="lf-inline-icon" /> Fórum Temático</span>
+                <span className="resource-type"><CircleCheck size={20} aria-hidden="true" className="lf-inline-icon" /> Avaliação Formativa</span>
               </div>
-              <Link to="/modulo5GC" className="btn primary" style={{ marginTop: '1rem', display: 'inline-block' }}>
+              <Link to="/modulo5gc" className="btn primary" style={{ marginTop: '1rem', display: 'inline-block' }}>
                 Acessar Módulo
               </Link>
             </div>
@@ -208,12 +196,12 @@ function CursoGC() {
                 <li>Criar planos de comunicação para iniciativas de GC</li>
               </ul>
               <div className="resources">
-                <span className="resource-type">🎥 Vídeo-aula</span>
-                <span className="resource-type">🎧 Podcasts</span>
-                <span className="resource-type">📖 Capítulo Interativo</span>
-                <span className="resource-type">🧩 Caso Prático</span>
-                <span className="resource-type">💬 Fórum Temático</span>
-                <span className="resource-type">✅ Avaliação Formativa</span>
+                <span className="resource-type"><Video size={20} aria-hidden="true" className="lf-inline-icon" /> Vídeo-aula</span>
+                <span className="resource-type"><Headphones size={20} aria-hidden="true" className="lf-inline-icon" /> Podcasts</span>
+                <span className="resource-type"><BookOpen size={20} aria-hidden="true" className="lf-inline-icon" /> Capítulo Interativo</span>
+                <span className="resource-type"><Puzzle size={20} aria-hidden="true" className="lf-inline-icon" /> Caso Prático</span>
+                <span className="resource-type"><MessagesSquare size={20} aria-hidden="true" className="lf-inline-icon" /> Fórum Temático</span>
+                <span className="resource-type"><CircleCheck size={20} aria-hidden="true" className="lf-inline-icon" /> Avaliação Formativa</span>
               </div>
               <span className="lf-soon-badge">Ementa do módulo · Em breve</span>
             </div>
@@ -229,12 +217,12 @@ function CursoGC() {
                 <li>Comunicar resultados e impactos das iniciativas</li>
               </ul>
               <div className="resources">
-                <span className="resource-type">🎥 Vídeo-aula</span>
-                <span className="resource-type">🎧 Podcasts</span>
-                <span className="resource-type">📖 Capítulo Interativo</span>
-                <span className="resource-type">🧩 Caso Prático</span>
-                <span className="resource-type">💬 Fórum Temático</span>
-                <span className="resource-type">✅ Avaliação Formativa</span>
+                <span className="resource-type"><Video size={20} aria-hidden="true" className="lf-inline-icon" /> Vídeo-aula</span>
+                <span className="resource-type"><Headphones size={20} aria-hidden="true" className="lf-inline-icon" /> Podcasts</span>
+                <span className="resource-type"><BookOpen size={20} aria-hidden="true" className="lf-inline-icon" /> Capítulo Interativo</span>
+                <span className="resource-type"><Puzzle size={20} aria-hidden="true" className="lf-inline-icon" /> Caso Prático</span>
+                <span className="resource-type"><MessagesSquare size={20} aria-hidden="true" className="lf-inline-icon" /> Fórum Temático</span>
+                <span className="resource-type"><CircleCheck size={20} aria-hidden="true" className="lf-inline-icon" /> Avaliação Formativa</span>
               </div>
               <span className="lf-soon-badge">Ementa do módulo · Em breve</span>
             </div>
@@ -250,12 +238,12 @@ function CursoGC() {
                 <li>Criar ambientes propícios à inovação baseada em conhecimento</li>
               </ul>
               <div className="resources">
-                <span className="resource-type">🎥 Vídeo-aula</span>
-                <span className="resource-type">🎧 Podcasts</span>
-                <span className="resource-type">📖 Capítulo Interativo</span>
-                <span className="resource-type">🧩 Caso Prático</span>
-                <span className="resource-type">💬 Fórum Temático</span>
-                <span className="resource-type">✅ Avaliação Formativa</span>
+                <span className="resource-type"><Video size={20} aria-hidden="true" className="lf-inline-icon" /> Vídeo-aula</span>
+                <span className="resource-type"><Headphones size={20} aria-hidden="true" className="lf-inline-icon" /> Podcasts</span>
+                <span className="resource-type"><BookOpen size={20} aria-hidden="true" className="lf-inline-icon" /> Capítulo Interativo</span>
+                <span className="resource-type"><Puzzle size={20} aria-hidden="true" className="lf-inline-icon" /> Caso Prático</span>
+                <span className="resource-type"><MessagesSquare size={20} aria-hidden="true" className="lf-inline-icon" /> Fórum Temático</span>
+                <span className="resource-type"><CircleCheck size={20} aria-hidden="true" className="lf-inline-icon" /> Avaliação Formativa</span>
               </div>
               <span className="lf-soon-badge">Ementa do módulo · Em breve</span>
             </div>
@@ -271,12 +259,12 @@ function CursoGC() {
                 <li>Apresentar resultados e lições aprendidas</li>
               </ul>
               <div className="resources">
-                <span className="resource-type">🎥 Vídeo-aula</span>
-                <span className="resource-type">🎧 Podcasts</span>
-                <span className="resource-type">📖 Capítulo Interativo</span>
-                <span className="resource-type">🧩 Projeto Final</span>
-                <span className="resource-type">💬 Fórum Temático</span>
-                <span className="resource-type">✅ Avaliação Final</span>
+                <span className="resource-type"><Video size={20} aria-hidden="true" className="lf-inline-icon" /> Vídeo-aula</span>
+                <span className="resource-type"><Headphones size={20} aria-hidden="true" className="lf-inline-icon" /> Podcasts</span>
+                <span className="resource-type"><BookOpen size={20} aria-hidden="true" className="lf-inline-icon" /> Capítulo Interativo</span>
+                <span className="resource-type"><Puzzle size={20} aria-hidden="true" className="lf-inline-icon" /> Projeto Final</span>
+                <span className="resource-type"><MessagesSquare size={20} aria-hidden="true" className="lf-inline-icon" /> Fórum Temático</span>
+                <span className="resource-type"><CircleCheck size={20} aria-hidden="true" className="lf-inline-icon" /> Avaliação Final</span>
               </div>
               <span className="lf-soon-badge">Ementa do módulo · Em breve</span>
             </div>
@@ -289,25 +277,25 @@ function CursoGC() {
             <div className="resource-item">
               <h3>Biblioteca Digital</h3>
               <ul>
-                <li><a href="#">Artigos científicos sobre GC</a></li>
-                <li><a href="#">Relatórios de casos de implementação</a></li>
-                <li><a href="#">Legislação relacionada</a></li>
+                <li><span className="lf-resource-pending">Artigos científicos sobre GC <small>· Indisponível</small></span></li>
+                <li><span className="lf-resource-pending">Relatórios de casos de implementação <small>· Indisponível</small></span></li>
+                <li><span className="lf-resource-pending">Legislação relacionada <small>· Indisponível</small></span></li>
               </ul>
             </div>
             <div className="resource-item">
               <h3>Ferramentas Úteis</h3>
               <ul>
-                <li><a href="#">Modelos de documentos</a></li>
-                <li><a href="#">Checklists de implementação</a></li>
-                <li><a href="#">Ferramentas de diagnóstico</a></li>
+                <li><span className="lf-resource-pending">Modelos de documentos <small>· Indisponível</small></span></li>
+                <li><span className="lf-resource-pending">Checklists de implementação <small>· Indisponível</small></span></li>
+                <li><span className="lf-resource-pending">Ferramentas de diagnóstico <small>· Indisponível</small></span></li>
               </ul>
             </div>
             <div className="resource-item">
               <h3>Comunidade</h3>
               <ul>
-                <li><a href="#">Fórum de discussão geral</a></li>
-                <li><a href="#">Grupos por área de atuação</a></li>
-                <li><a href="#">Eventos e webinars</a></li>
+                <li><span className="lf-resource-pending">Fórum de discussão geral <small>· Indisponível</small></span></li>
+                <li><span className="lf-resource-pending">Grupos por área de atuação <small>· Indisponível</small></span></li>
+                <li><span className="lf-resource-pending">Eventos e webinars <small>· Indisponível</small></span></li>
               </ul>
             </div>
           </div>
@@ -317,17 +305,17 @@ function CursoGC() {
           <h2>Instrutores</h2>
           <div className="instructor-grid">
             <div className="instructor">
-              <img src="C:\Users\Renan\Documents\Renan\LeFul\Prospecção\Diagramacao\Grego\Imagens_Livro" alt="Prof. Gregorio Varvakis" />
+              <BrandImage src="C:\Users\Renan\Documents\Renan\LeFul\Prospecção\Diagramacao\Grego\Imagens_Livro" alt="Prof. Gregorio Varvakis" />
               <h3>Prof. Gregório Varvakis</h3>
               <p>Doutor em Manufacturing Engineering com 15 anos de experiência em GC</p>
             </div>
             <div className="instructor">
-              <img src="/images/instructor2.jpg" alt="Prof. Klaus North" />
+              <BrandImage src="/images/instructor2.jpg" alt="Prof. Klaus North" />
               <h3>Prof. Klaus North</h3>
               <p>Especialista em Gestão do Conhecimento para organizações internacionais</p>
             </div>
             <div className="instructor">
-              <img src="/images/instructor3.jpg" alt="Prof. Mariana Oliveira" />
+              <BrandImage src="/images/instructor3.jpg" alt="Prof. Mariana Oliveira" />
               <h3>Prof. Fulano de Tal</h3>
               <p>Consultora em Gestão do Conhecimento para organizações internacionais</p>
             </div>

@@ -1,5 +1,6 @@
+import { BrandImage } from '@/legacy/components/BrandImage';
 import React from 'react';
-import { FaVideo, FaHeadphones, FaLaptopCode, FaBookOpen, FaQuestionCircle, FaComments, FaPencilAlt, FaChevronLeft, FaChevronRight } from 'react-icons/fa';
+import { FaVideo, FaHeadphones, FaLaptopCode, FaBookOpen, FaQuestionCircle, FaComments, FaPencilAlt, FaChevronLeft, FaChevronRight } from '@/legacy/components/FlatIcons';
 import { Link } from '@/lib/legacy-router';
 import '../../../Styles/Academy.css';
 
@@ -114,7 +115,7 @@ const Unidade2Curso = () => {
         <div className="container">
           <div className="row align-items-center">
             <div className="col-12 col-md-6 order-md-2">
-              <img
+              <BrandImage
                 src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/site_leful_heroku%2Fimagens%2Funidade2-curso.png?alt=media&token=87654321"
                 className="img-fluid"
                 alt="Ilustração representando diversidade e acessibilidade digital"
@@ -275,13 +276,7 @@ const Unidade2Curso = () => {
                     <h3 className="h5 mb-3">{recurso.titulo}</h3>
                     <p className="small">{recurso.descricao}</p>
                     <p className="text-muted small">Duração: {recurso.duracao}</p>
-                    <Link 
-                      to={recurso.link} 
-                      className="btn btn-sm btn-outline-primary mt-2"
-                      aria-label={`Acessar ${recurso.tipo}: ${recurso.titulo}`}
-                    >
-                      Acessar
-                    </Link>
+                    <span className="lf-resource-pending">Material ainda não disponibilizado</span>
                   </div>
                 </div>
               </div>
@@ -315,13 +310,7 @@ const Unidade2Curso = () => {
                     </div>
                     <h3 className="h5 mb-3">{atividade.titulo}</h3>
                     <p>{atividade.descricao}</p>
-                    <Link 
-                      to={atividade.link} 
-                      className="btn btn-sm btn-primary mt-3"
-                      aria-label={`Acessar atividade ${atividade.tipo}: ${atividade.titulo}`}
-                    >
-                      Realizar atividade
-                    </Link>
+                    <span className="lf-resource-pending">Atividade interativa ainda não disponibilizada</span>
                   </div>
                 </div>
               </div>
@@ -335,19 +324,19 @@ const Unidade2Curso = () => {
         <div className="container">
           <div className="d-flex justify-content-between">
             <Link 
-              to="/curso-acessibilidade/unidade-1" 
+              to="/unidade1curso" 
               className="btn btn-outline-primary px-4 py-2"
               aria-label="Voltar para Unidade 1"
             >
               <FaChevronLeft className="me-2" /> Unidade Anterior
             </Link>
             <Link 
-              to="/curso-acessibilidade/unidade-3" 
+              to="/cursoacessibilidade#estrutura" 
               className="btn btn-primary px-4 py-2"
               style={{ backgroundColor: '#EB5F2C', border: 'none' }}
               aria-label="Avançar para Unidade 3"
             >
-              Próxima Unidade <FaChevronRight className="ms-2" />
+              Ver estrutura do curso <FaChevronRight className="ms-2" />
             </Link>
           </div>
         </div>

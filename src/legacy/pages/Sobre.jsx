@@ -1,3 +1,4 @@
+import { BrandImage } from '@/legacy/components/BrandImage';
 import React from 'react';
 import { 
   FaAward, 
@@ -9,7 +10,7 @@ import {
   FaUniversity, 
   FaLinkedin, 
   FaExternalLinkAlt 
-} from 'react-icons/fa';
+} from '@/legacy/components/FlatIcons';
 import { Link } from '@/lib/legacy-router';
 import '../Styles/Sobre.css';
 import architectureAsset from '@/assets/leful-architecture.jpg.asset.json';
@@ -217,7 +218,7 @@ export default function Sobre() {
         <div className="row align-items-center justify-content-center g-5">
           <div className="col-12 col-md-5 col-lg-4 text-center">
             <div className="lideranca-foto-wrapper shadow-lg rounded p-3 bg-light border">
-              <img 
+              <BrandImage 
                 src={lideranca.foto} 
                 alt={lideranca.nome} 
                 className="img-fluid rounded mb-3"
@@ -275,7 +276,7 @@ export default function Sobre() {
         <div className="row align-items-center g-5">
           <div className="col-12 col-lg-5">
             <figure className="mb-0">
-              <img
+              <BrandImage
                 src={architectureAsset.url}
                 alt="Símbolo da LeFul Design House aplicado em parede de concreto com grafismos de circuito"
                 className="img-fluid rounded shadow"

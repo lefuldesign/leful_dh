@@ -5,9 +5,9 @@ export const Route = createFileRoute("/agendamento-confirmado")({
   head: () => ({
     meta: [
       { title: "Agendamento confirmado | LeFul" },
-      { name: "description", content: "Agendamento confirmado — LeFul: design, acessibilidade e gestão do conhecimento." },
+      { name: "description", content: "Agendamento confirmado — LeFul: Design, Tecnologia e Educação, com acessibilidade como princípio." },
       { property: "og:title", content: "Agendamento confirmado | LeFul" },
-      { property: "og:description", content: "Agendamento confirmado — LeFul: design, acessibilidade e gestão do conhecimento." },
+      { property: "og:description", content: "Agendamento confirmado — LeFul: Design, Tecnologia e Educação, com acessibilidade como princípio." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

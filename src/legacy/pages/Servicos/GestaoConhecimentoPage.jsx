@@ -1,6 +1,7 @@
+import { BrandImage } from '@/legacy/components/BrandImage';
 import React from 'react';
 import { Link } from '@/lib/legacy-router';
-import { FaBrain, FaProjectDiagram, FaChartBar, FaSearch, FaLightbulb } from 'react-icons/fa';
+import { FaBrain, FaProjectDiagram, FaChartBar, FaSearch, FaLightbulb } from '@/legacy/components/FlatIcons';
 import '../../Styles/global.css';
 
 const GestaoConhecimentoPage = () => {
@@ -64,7 +65,8 @@ const GestaoConhecimentoPage = () => {
   ];
 
   return (
-    <main className="service-detail-page">
+    <main className="service-detail-page lf-legacy-detail">
+      <nav className="container lf-detail-breadcrumb" aria-label="Navegação estrutural"><Link to="/servicos">← Todos os serviços</Link></nav>
       {/* Hero Section */}
       <section 
         className="service-hero" 
@@ -94,7 +96,7 @@ const GestaoConhecimentoPage = () => {
               </Link>
             </div>
             <div className="col-lg-6">
-              <img
+              <BrandImage
                 src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/site_leful_heroku%2Fimagens%2Fgc-hero.jpg?alt=media&token=12345"
                 alt="Equipe analisando fluxos de conhecimento em painel interativo"
                 className="img-fluid rounded shadow"
@@ -277,11 +279,11 @@ const GestaoConhecimentoPage = () => {
           
           <div className="text-center mt-5">
             <Link 
-              to="/cases/gestao-conhecimento" 
+              to="/CasePlaceBe" 
               className="btn btn-outline-primary"
               aria-label="Ver todos os cases de Gestão do Conhecimento"
             >
-              Ver Todos os Cases
+              Conhecer o case PlaceBe
             </Link>
           </div>
         </div>
@@ -312,11 +314,11 @@ const GestaoConhecimentoPage = () => {
               Falar com Especialista
             </Link>
             <Link 
-              to="/gestao-conhecimento/whitepaper" 
+              to="/academy/gestao-do-conhecimento" 
               className="btn btn-outline-primary btn-lg px-4"
-              aria-label="Baixar whitepaper sobre Gestão do Conhecimento"
+              aria-label="Conhecer o curso sobre Gestão do Conhecimento"
             >
-              Baixar Whitepaper
+              Conhecer o curso
             </Link>
           </div>
         </div>

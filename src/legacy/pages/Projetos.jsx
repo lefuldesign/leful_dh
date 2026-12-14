@@ -1,9 +1,11 @@
+import { catalogSlug } from '@/lib/catalog-navigation';
+import { BrandImage } from '@/legacy/components/BrandImage';
 import React, { useState, useMemo } from 'react';
 import { 
   FaShieldAlt, 
   FaExternalLinkAlt, 
   FaCheckCircle 
-} from 'react-icons/fa';
+} from '@/legacy/components/FlatIcons';
 import { Link } from '@/lib/legacy-router';
 import '../Styles/Projetos.css';
 
@@ -74,7 +76,7 @@ export default function Projetos({ content = {} }) {
                   {/* Topo do Card com Altura de Imagem Fixa e Padronizada */}
                   <div className="project-img-wrapper">
                     <div className="lf-project-art" aria-hidden="true"><span /><i /></div>
-                    <img 
+                    <BrandImage 
                       src={p.image} 
                       alt={p.title} 
                       className="project-img-fixed"
@@ -122,7 +124,7 @@ export default function Projetos({ content = {} }) {
 
                     {/* Botão de Ação Alinhado na Base */}
                     <div className="project-footer-action">
-                      {p.externalUrl ? (
+                      {p.externalUrl && (
                         <a 
                           href={p.externalUrl} 
                           target="_blank" 
@@ -130,12 +132,11 @@ export default function Projetos({ content = {} }) {
                           className="btn btn-sm btn-outline-primary fw-bold w-100"
                         >{pageText.text_008 ?? "Acessar Aplicação"} <FaExternalLinkAlt className="ms-1" size={10} />
                         </a>
-                      ) : (
+                      )}
                         <Link 
-                          to={p.linkInterno}
+                          to={`/projetos/${catalogSlug(p)}`}
                           className="btn btn-sm btn-outline-dark fw-bold w-100"
                         >{pageText.text_009 ?? "Ver Detalhes do Projeto"} </Link>
-                      )}
                     </div>
                   </div>
                 </article>

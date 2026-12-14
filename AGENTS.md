@@ -54,3 +54,6 @@ use the editor.
 - Internal pages get colour rhythm (orange/blue surfaces, brand-photo heroes, triangle/dot shapes) only through BrandPages.css page scopes; why: match the Home's energy without touching legacy markup.
 - Account portals: /minha-conta is the post-login hub for every role; clients (role `client`) are created only by admins via supabaseAdmin in portal.functions.ts, students self-register at /cadastro; why: client accounts are contracted work, students are open enrolment.
 - Slide decks are one jsonb array in public.slide_decks validated by slideDeckSchema and sanitised with sanitizeSlideHtml; why: free-form formatting without a new editor dependency.
+- Render legacy pictograms through FlatIcons (Lucide aliases) and failed editorial images through BrandImage; why: one flat family and explicit missing-media feedback without changing CMS icon identifiers.
+- Catalog detail routes use title--id URLs, resolve by immutable id, and read the same published Query data as their listings; why: edits remain live and title changes do not break incoming links.
+- Scope legacy course CSS beneath .lf-gc and service-list CSS beneath .servicos-page; why: route styles remain loaded after navigation and must not change unrelated pages.

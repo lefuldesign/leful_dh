@@ -1,6 +1,7 @@
+import { BrandImage } from '@/legacy/components/BrandImage';
 import React from 'react';
 import { Link } from '@/lib/legacy-router';
-import { FaUniversalAccess, FaBookOpen, FaVideo, FaHeadphones, FaChartBar, FaUsers, FaLaptopCode, FaLightbulb, FaProjectDiagram } from 'react-icons/fa';
+import { FaUniversalAccess, FaBookOpen, FaVideo, FaHeadphones, FaChartBar, FaUsers, FaLaptopCode, FaLightbulb, FaProjectDiagram } from '@/legacy/components/FlatIcons';
 import '../../Styles/Academy.css';
 
 const CursoAcessibilidade = () => {
@@ -172,7 +173,7 @@ const CursoAcessibilidade = () => {
           <div className="container container-fluid">
             <div className="row align-items-center">
               <div className="col-12 col-md-6 order-md-2">
-                <img
+                <BrandImage
                   src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/site_leful_heroku%2Fimagens%2Fcurso-acessibilidade.png?alt=media&token=12345"
                   className="img-fluid"
                   alt="Ilustração representando acessibilidade digital"
@@ -232,7 +233,7 @@ const CursoAcessibilidade = () => {
         >
           <div className="split-container">
             <div className="split-image">
-              <img
+              <BrandImage
                 src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/site_leful_heroku%2Fimagens%2Fcurso-detalhes.png?alt=media&token=54321"
                 alt="Diagrama do curso de acessibilidade digital"
                 loading="lazy"
@@ -295,7 +296,7 @@ const CursoAcessibilidade = () => {
             </div>
             
             <div className="row g-4">
-              {unidades.map((unidade) => (
+              {unidades.map((unidade, index) => (
                 <div key={unidade.id} className="col-md-6 col-lg-4">
                   <div className="card h-100 border-0 model-card" style={{ backgroundColor: 'rgba(255, 255, 255, 0.9)' }}>
                     <div className="card-body p-4">
@@ -325,14 +326,14 @@ const CursoAcessibilidade = () => {
                       </div>
                       
                       <div className="mt-4 pt-2">
-                        <Link 
-                          to={`/unidade1curso`} 
+                        {index < 2 ? <Link 
+                          to={index === 0 ? "/unidade1curso" : "/unidade2curso"} 
                           className="text-decoration-none"
                           style={{ color: '#EB5F2C' }}
-                          aria-label={`Saiba mais sobre ${unidades.titulo}`}
+                          aria-label={`Saiba mais sobre ${unidade.titulo}`}
                         >
                           Ver detalhes da unidade →
-                        </Link>
+                        </Link> : <span className="lf-soon-badge">Ementa da unidade · Em breve</span>}
                       </div>
                     </div>
                   </div>

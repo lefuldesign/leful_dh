@@ -1,3 +1,4 @@
+import { BrandImage } from '@/legacy/components/BrandImage';
 import { Link } from '@/lib/legacy-router';
 import { useAuth } from '@/lib/auth-context';
 
@@ -16,7 +17,7 @@ function Navbar() {
     <nav className="navbar navbar-expand-lg navbar-dark fixed-top" style={{ backgroundColor: 'rgba(51, 51, 51, 1)' }}>
       <div className="container-fluid container">
         <Link className="navbar-brand" style={{ color: '#FFFFFF' }} to="/">
-          <img 
+          <BrandImage 
             src="https://uycxgjzhawzvblaqlpdc.supabase.co/storage/v1/object/public/img/Marca_LeFul0.png"
             alt="Identidade visual da LeFul Design House" 
             width="50" 

@@ -1,3 +1,5 @@
+import { serviceDestination, caseDestination, servicePages } from '@/lib/catalog-navigation';
+import { BrandImage } from '@/legacy/components/BrandImage';
 import React, { useState, useEffect } from 'react';
 import { 
   FaUniversalAccess, 
@@ -13,13 +15,13 @@ import {
   FaPuzzlePiece, 
   FaLaptopCode, 
   FaCheckCircle 
-} from 'react-icons/fa';
+} from '@/legacy/components/FlatIcons';
 import { Link } from '@/lib/legacy-router';
 import '../Styles/Servicos.css';
 const contentIcons = { FaShieldAlt, FaChalkboardTeacher, FaPuzzlePiece, FaBrain, FaFileContract, FaCode, FaUniversalAccess, FaLaptopCode };
 function renderContentIcon(name, size = 28) { const Icon = contentIcons[name] ?? FaShieldAlt; return <Icon size={size} />; }
 
-export default function Servicos({ content = {} }) {
+export default function Servicos({ content = {}, projectContent = {} }) {
   const pageText = content.pageCopy?.[0] ?? {};
 
   // Slides Hero - Foco em Soluções Corporativas de Alto Impacto
@@ -69,7 +71,7 @@ export default function Servicos({ content = {} }) {
                 <h1 className="fw-bold">{item.title}</h1>
                 <p className="lead">{item.description}</p>
                 <Link 
-                  to={item.link} 
+                  to={serviceDestination(item, areasAtuacaoData)} 
                   className="btn btn-primary btn-lg fw-bold shadow-sm"
                   aria-label={`${item.buttonText} - ${item.title}`}
                 >
@@ -142,8 +144,8 @@ export default function Servicos({ content = {} }) {
                 </div>
                 
                 <div className="mt-auto">
-                  {area.cta.link && area.cta.texto && <Link to={area.cta.link} className="btn btn-primary w-100 fw-bold">
-                    {area.cta.texto} <FaArrowRight className="ms-2" />
+                  {area.cta.link && area.cta.texto && <Link to={serviceDestination({ ...area, link: area.cta.link }, areasAtuacaoData)} className="btn btn-primary w-100 fw-bold">
+                    <span>{area.cta.texto}<small className="d-block fw-normal">Conheça o escopo deste serviço</small></span> <FaArrowRight className="ms-2" />
                   </Link>}
                 </div>
               </div>
@@ -211,6 +213,7 @@ export default function Servicos({ content = {} }) {
                     <div 
                       className={`p-3 rounded border text-center h-100 cursor-pointer transition ${activeStep === index ? 'bg-primary text-white shadow' : 'bg-light text-dark'}`}
                       onClick={() => setActiveStep(index)}
+                      onKeyDown={(event) => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); setActiveStep(index); } }}
                       style={{ cursor: 'pointer', transition: 'all 0.3s ease' }}
                       role="button"
                       tabIndex={0}
@@ -271,7 +274,7 @@ export default function Servicos({ content = {} }) {
             <div key={caseItem.id} className="col-12 col-md-6">
               <div className="case-card lf-case-sheet overflow-hidden h-100 d-flex flex-column">
                 <div className="case-image position-relative" style={{ height: '220px', overflow: 'hidden' }}>
-                  <img 
+                  <BrandImage 
                     src={caseItem.imagem} 
                     alt={caseItem.titulo} 
                     className="w-100 h-100" 
@@ -292,7 +295,7 @@ export default function Servicos({ content = {} }) {
                     </div>
                   </div>
                   <div className="mt-auto">
-                    <Link to={caseItem.link} className="btn btn-outline-primary w-100 fw-bold">{pageText.text_020 ?? "Conhecer Projeto"} <FaArrowRight className="ms-2" />
+                    <Link to={caseItem.link && caseItem.link !== "/projetos" ? caseItem.link : caseDestination(caseItem.titulo, projectContent.projects ?? [])} className="btn btn-outline-primary w-100 fw-bold">{pageText.text_020 ?? "Conhecer Projeto"} <FaArrowRight className="ms-2" />
                     </Link>
                   </div>
                 </div>
@@ -327,7 +330,7 @@ export default function Servicos({ content = {} }) {
                   "{depoimento.texto}"
                 </blockquote>
                 <div className="depoimento-author d-flex align-items-center mt-auto pt-3 border-top border-secondary border-opacity-25">
-                  {depoimento.autor.foto && <img src={depoimento.autor.foto} alt={depoimento.autor.nome} width={56} height={56} loading="lazy" className="rounded-circle me-3" style={{ objectFit: "cover" }} />}
+                  {depoimento.autor.foto && <BrandImage src={depoimento.autor.foto} alt={depoimento.autor.nome} width={56} height={56} loading="lazy" className="rounded-circle me-3" style={{ objectFit: "cover" }} />}
                   <div>
                     <strong className="text-white d-block">{depoimento.autor.nome}</strong>
                     <span className="small" style={{ color: '#70D0FB' }}>{depoimento.autor.cargo} • {depoimento.autor.empresa}</span>
@@ -365,6 +368,7 @@ export default function Servicos({ content = {} }) {
       {processos.length > 0 && <ProcessoSection processos={processos} />}
       {cases.length > 0 && <CasesSection cases={cases} />}
       {depoimentos.length > 0 && <DepoimentosSection depoimentos={depoimentos} />}
+      <section className="lf-service-directory py-5"><div className="container"><p className="lf-kicker">Design · Tecnologia · Educação</p><h2>Explore nossas especialidades</h2><nav className="lf-directory" aria-label="Especialidades da LeFul">{servicePages.map(page => <Link key={page.to} to={page.to}><span>{page.title}</span><FaArrowRight size={18} aria-hidden="true" /></Link>)}</nav></div></section>
       <CTASection />
     </main>
   );

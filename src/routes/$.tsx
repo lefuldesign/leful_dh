@@ -1,8 +1,8 @@
-import { createFileRoute, redirect } from "@tanstack/react-router";
-
-// Unknown paths go home, as on the original site.
-export const Route = createFileRoute("/$")({
-  beforeLoad: () => {
-    throw redirect({ to: "/", replace: true });
-  },
+import { createFileRoute, Link } from '@tanstack/react-router';
+export const Route = createFileRoute('/$')({
+  head: () => ({ meta: [{ title: 'Página não encontrada | LeFul' }, { name: 'robots', content: 'noindex' }] }),
+  component: MissingPage,
 });
+function MissingPage() {
+  return <main className="lf-feedback"><p className="lf-kicker">LeFul · 404</p><h1>Página não encontrada</h1><p>Este endereço não está disponível. Continue explorando os serviços, projetos e cursos da LeFul.</p><nav className="d-flex flex-wrap gap-3 justify-content-center" aria-label="Continue explorando"><Link to="/servicos" className="btn btn-outline-primary">Serviços</Link><Link to="/projetos" className="btn btn-outline-primary">Projetos</Link><Link to="/academy" className="btn lf-btn-orange">Academy</Link></nav></main>;
+}

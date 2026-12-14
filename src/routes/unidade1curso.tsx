@@ -5,9 +5,9 @@ export const Route = createFileRoute("/unidade1curso")({
   head: () => ({
     meta: [
       { title: "Unidade 1 — Curso de Acessibilidade | LeFul" },
-      { name: "description", content: "Unidade 1 — Curso de Acessibilidade — LeFul: design, acessibilidade e gestão do conhecimento." },
+      { name: "description", content: "Unidade 1 — Curso de Acessibilidade — LeFul: Design, Tecnologia e Educação, com acessibilidade como princípio." },
       { property: "og:title", content: "Unidade 1 — Curso de Acessibilidade | LeFul" },
-      { property: "og:description", content: "Unidade 1 — Curso de Acessibilidade — LeFul: design, acessibilidade e gestão do conhecimento." },
+      { property: "og:description", content: "Unidade 1 — Curso de Acessibilidade — LeFul: Design, Tecnologia e Educação, com acessibilidade como princípio." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

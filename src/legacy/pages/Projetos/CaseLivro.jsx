@@ -1,5 +1,6 @@
+import { BrandImage } from '@/legacy/components/BrandImage';
 import React from 'react';
-import { FaBook, FaFilePdf, FaTablet, FaPrint, FaPalette, FaUsers, FaFont, FaImage } from 'react-icons/fa';
+import { FaBook, FaFilePdf, FaTablet, FaPrint, FaPalette, FaUsers, FaFont, FaImage } from '@/legacy/components/FlatIcons';
 import { Link } from '@/lib/legacy-router';
 import '../../Styles/LivroDesign.css';
 
@@ -37,7 +38,7 @@ const LivroDesign = () => {
   };
 
   return (
-    <main className="livro-design-page">
+    <main className="livro-design-page lf-legacy-detail">
       {/* Hero Section */}
       <section 
         className="hero-section"
@@ -230,7 +231,7 @@ const LivroDesign = () => {
             <div className="col-md-6">
               <div className="card border-0 shadow-sm">
                 <div className="card-body p-0">
-                  <img 
+                  <BrandImage 
                     src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/site_leful_heroku%2Fimagens%2Flivro-mockup-capa.jpg?alt=media&token=12345" 
                     alt="Mockup da capa do livro"
                     className="img-fluid rounded-top"
@@ -247,7 +248,7 @@ const LivroDesign = () => {
             <div className="col-md-6">
               <div className="card border-0 shadow-sm">
                 <div className="card-body p-0">
-                  <img 
+                  <BrandImage 
                     src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/site_leful_heroku%2Fimagens%2Flivro-mockup-pagina.jpg?alt=media&token=54321" 
                     alt="Mockup de página interna"
                     className="img-fluid rounded-top"

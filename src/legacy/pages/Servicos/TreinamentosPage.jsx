@@ -1,6 +1,7 @@
+import { BrandImage } from '@/legacy/components/BrandImage';
 import React from 'react';
 import { Link } from '@/lib/legacy-router';
-import { FaChalkboardTeacher, FaUsers, FaLightbulb, FaCertificate, FaRegCalendarAlt } from 'react-icons/fa';
+import { FaChalkboardTeacher, FaUsers, FaLightbulb, FaCertificate, FaRegCalendarAlt } from '@/legacy/components/FlatIcons';
 import '../../Styles/global.css';
 
 const TreinamentosPage = () => {
@@ -83,7 +84,8 @@ const TreinamentosPage = () => {
   ];
 
   return (
-    <main>
+    <main className="lf-legacy-detail">
+      <nav className="container lf-detail-breadcrumb" aria-label="Navegação estrutural"><Link to="/servicos">← Todos os serviços</Link></nav>
       {/* Hero Section */}
       <section 
         className="split-section" 
@@ -112,7 +114,7 @@ const TreinamentosPage = () => {
             
             <div className="d-flex gap-3">
               <Link 
-                to="/calendario" 
+                to="/Agendamento" 
                 className="btn btn-primary"
                 style={{
                   padding: '15px 32px',
@@ -124,7 +126,7 @@ const TreinamentosPage = () => {
                 Ver calendário
               </Link>
               <Link 
-                to="/empresas" 
+                to="#corporativo-heading" 
                 className="btn btn-outline-light"
                 style={{
                   padding: '15px 32px',
@@ -139,7 +141,7 @@ const TreinamentosPage = () => {
           </div>
           
           <div className="split-image">
-            <img
+            <BrandImage
               src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/site_leful_heroku%2Fimagens%2Fworkshop-hero.jpg?alt=media&token=12345"
               alt="Workshop LeFul em andamento com participantes engajados"
               loading="lazy"
@@ -163,7 +165,7 @@ const TreinamentosPage = () => {
             {programas.map((programa, index) => (
               <div key={index} className="col-md-4 mb-4">
                 <div 
-                  className="p-4 h-100"
+                  className="p-4 h-100 lf-open-sheet"
                   style={{
                     backgroundColor: 'white',
                     borderRadius: '8px',
@@ -193,11 +195,11 @@ const TreinamentosPage = () => {
                   </ul>
                   
                   <Link 
-                    to={`/treinamentos/${programa.titulo.toLowerCase().replace(/\s+/g, '-')}`}
+                    to="/contato" state={{ assunto: programa.titulo }}
                     className="btn btn-outline-primary mt-4 w-100"
-                    aria-label={`Saiba mais sobre ${programa.titulo}`}
+                    aria-label={`Consultar formação: ${programa.titulo}`}
                   >
-                    Saiba mais
+                    Consultar esta formação
                   </Link>
                 </div>
               </div>
@@ -221,7 +223,7 @@ const TreinamentosPage = () => {
             {eventos.map((evento, index) => (
               <div key={index} className="col-md-4 mb-4">
                 <div 
-                  className="p-4 h-100"
+                  className="p-4 h-100 lf-open-sheet"
                   style={{
                     borderLeft: '4px solid var(--primary-color)',
                     backgroundColor: '#f8f8f8',
@@ -240,7 +242,7 @@ const TreinamentosPage = () => {
                     <strong>Vagas:</strong> {evento.vagas}
                   </p>
                   <Link 
-                    to="/inscricao" 
+                    to="/contato" 
                     className="btn btn-primary mt-3"
                     aria-label={`Inscreva-se no evento ${evento.titulo}`}
                   >
@@ -253,7 +255,7 @@ const TreinamentosPage = () => {
           
           <div className="text-center mt-5">
             <Link 
-              to="/calendario" 
+              to="/Agendamento" 
               className="btn btn-outline-primary btn-lg"
               aria-label="Ver todos os eventos e treinamentos"
             >
@@ -277,9 +279,9 @@ const TreinamentosPage = () => {
           <div className="row">
             {depoimentos.map((depoimento, index) => (
               <div key={index} className="col-md-6 mb-4">
-                <div className="p-4 h-100" style={{ backgroundColor: '#2c3e50', borderRadius: '8px' }}>
+                <div className="p-4 h-100 lf-open-sheet" style={{ backgroundColor: '#2c3e50', borderRadius: '8px' }}>
                   <div className="d-flex align-items-center mb-4">
-                    <img 
+                    <BrandImage 
                       src={depoimento.avatar} 
                       alt={depoimento.nome}
                       style={{

@@ -1,3 +1,4 @@
+import { BrandImage } from '@/legacy/components/BrandImage';
 import React from 'react';
 import { Link } from '@/lib/legacy-router';
 import { 
@@ -12,7 +13,7 @@ import {
   FaEnvelope, 
   FaFilePdf, 
   FaExternalLinkAlt 
-} from 'react-icons/fa';
+} from '@/legacy/components/FlatIcons';
 import '../Styles/global.css';
 
 function Politica() {
@@ -375,7 +376,7 @@ function Politica() {
                 {/* Botão Voltar ao Topo */}
                  <div className="d-flex flex-column align-items-center mt-5">
                 <a href="#topo" className="mb-2" aria-label="Voltar ao início do manifesto">
-                  <img
+                  <BrandImage
                     src='https://uycxgjzhawzvblaqlpdc.supabase.co/storage/v1/object/public/img/seta-cima.png'
                     alt="Seta de retorno ao topo"
                     width="44"

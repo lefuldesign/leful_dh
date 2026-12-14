@@ -68,6 +68,7 @@ function SlidesEditor() {
 
   return (
     <main className="p-3 p-lg-4">
+      <h1 className="h2 mb-4">Apresentação LeFul</h1>
       <div className="d-flex flex-wrap gap-2 align-items-center mb-3">
         <label htmlFor="deck-title" className="visually-hidden">Título da apresentação</label>
         <input id="deck-title" className="form-control w-auto flex-grow-1 fw-bold" value={title} onChange={(e) => setTitle(e.target.value)} />

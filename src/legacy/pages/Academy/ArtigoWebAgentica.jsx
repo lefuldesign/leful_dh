@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from '@/lib/legacy-router';
-import { FaVideo, FaArrowLeft, FaFileAlt, FaUniversalAccess, FaBook, FaExternalLinkAlt, FaQuoteRight } from 'react-icons/fa';
+import { FaVideo, FaArrowLeft, FaFileAlt, FaUniversalAccess, FaBook, FaExternalLinkAlt, FaQuoteRight } from '@/legacy/components/FlatIcons';
 import '../../Styles/global.css';
 
 export default function ArtigoWebAgentica() {

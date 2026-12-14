@@ -1,6 +1,7 @@
+import { BrandImage } from '@/legacy/components/BrandImage';
 import React from 'react';
 import { Link } from '@/lib/legacy-router';
-import { FaChalkboardTeacher, FaUserGraduate, FaHandsHelping, FaAward, FaLightbulb, FaChartBar } from 'react-icons/fa';
+import { FaChalkboardTeacher, FaUserGraduate, FaHandsHelping, FaAward, FaLightbulb, FaChartBar } from '@/legacy/components/FlatIcons';
 import '../../Styles/global.css';
 
 const EducacaoDesignPage = () => {
@@ -95,7 +96,8 @@ const EducacaoDesignPage = () => {
   ];
 
   return (
-    <main className="service-detail-page">
+    <main className="service-detail-page lf-legacy-detail">
+      <nav className="container lf-detail-breadcrumb" aria-label="Navegação estrutural"><Link to="/servicos">← Todos os serviços</Link></nav>
       {/* Hero Section */}
       <section 
         className="service-hero" 
@@ -118,14 +120,14 @@ const EducacaoDesignPage = () => {
               </p>
               <div className="d-flex gap-3 mt-4">
                 <Link 
-                  to="/calendario" 
+                  to="/academy" 
                   className="btn btn-primary btn-lg"
                   aria-label="Ver calendário de programas educacionais"
                 >
                   Ver Calendário
                 </Link>
                 <Link 
-                  to="/empresas" 
+                  to="#corporativo-heading" 
                   className="btn btn-outline-light btn-lg"
                   aria-label="Soluções corporativas em educação em design"
                 >
@@ -134,7 +136,7 @@ const EducacaoDesignPage = () => {
               </div>
             </div>
             <div className="col-lg-6">
-              <img
+              <BrandImage
                 src="https://firebasestorage.googleapis.com/v0/b/leful-design-house-4b637.appspot.com/o/site_leful_heroku%2Fimagens%2Fed-hero.jpg?alt=media&token=12345"
                 alt="Workshop de educação em design com participantes engajados"
                 className="img-fluid rounded shadow"
@@ -195,11 +197,11 @@ const EducacaoDesignPage = () => {
                   </ul>
                   
                   <Link 
-                    to={`/educacao-design/${programa.titulo.toLowerCase().replace(/\s+/g, '-')}`}
+                    to="/contato" state={{ assunto: programa.titulo }}
                     className="btn btn-outline-primary w-100"
-                    aria-label={`Saiba mais sobre ${programa.titulo}`}
+                    aria-label={`Consultar formação: ${programa.titulo}`}
                   >
-                    Detalhes
+                    Consultar esta formação
                   </Link>
                 </div>
               </div>
@@ -279,11 +281,11 @@ const EducacaoDesignPage = () => {
                   </div>
                   
                   <Link 
-                    to={`/cases/${caseItem.titulo.toLowerCase().replace(/\s+/g, '-')}`}
+                    to="/contato" state={{ assunto: caseItem.titulo }}
                     className="btn btn-outline-primary"
-                    aria-label={`Ver detalhes do case ${caseItem.titulo}`}
+                    aria-label={`Conversar sobre o case ${caseItem.titulo}`}
                   >
-                    Ver Estudo Completo
+                    Conversar sobre este projeto
                   </Link>
                 </div>
               </div>
