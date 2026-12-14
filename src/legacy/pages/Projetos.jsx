@@ -66,18 +66,20 @@ export default function Projetos({ content = {} }) {
       {/* Grid Padronizado de Projetos (Cards com mesma proporção e altura) */}
       <section className="py-5" style={{ backgroundColor: '#F8FAFC' }}>
         <div className="container">
-          <div className="row g-4">
+          <div className="row g-5 lf-project-gallery">
             {filteredProjects.length === 0 && <p className="text-center text-muted" role="status">{pageText.text_007 ?? "Nenhum projeto publicado nesta categoria."}</p>}
             {filteredProjects.map((p) => (
-              <div key={p.id} className="col-12 col-md-6 col-lg-4 d-flex">
-                <article className="project-card-box w-100">
+              <div key={p.id} className="col-12 col-md-6 d-flex">
+                <article className="project-card-box lf-project-sheet w-100">
                   {/* Topo do Card com Altura de Imagem Fixa e Padronizada */}
                   <div className="project-img-wrapper">
+                    <div className="lf-project-art" aria-hidden="true"><span /><i /></div>
                     <img 
                       src={p.image} 
                       alt={p.title} 
                       className="project-img-fixed"
                       loading="lazy"
+                      onError={(event) => { event.currentTarget.style.display = 'none'; }}
                     />
                     <div 
                       className="project-tag-floating"
@@ -142,7 +144,7 @@ export default function Projetos({ content = {} }) {
           </div>
 
           {/* Box de Chancelas Formais na Base */}
-          <div className="mt-5 p-4 rounded-3 text-center border shadow-sm bg-white">
+          <div className="lf-project-credentials mt-5 py-4 text-center">
             <div className="d-flex justify-content-center align-items-center gap-2 mt-3 mb-3">
               <FaShieldAlt className="text-primary" size={22} />
               <h3 className="h6 fw-bold mb-0 text-dark">{pageText.text_010 ?? "Garantia de Autenticidade e Rigor Metodológico"}</h3>

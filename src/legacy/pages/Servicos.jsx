@@ -116,10 +116,10 @@ export default function Servicos({ content = {} }) {
         </div>
         
         <div className="row g-4">
-          {areas.map((area) => (
+          {areas.map((area, index) => (
             <div key={area.id} className="col-12 col-md-6">
-              <div className="especialidade-card h-100 p-4 rounded shadow-sm border bg-white d-flex flex-column">
-                <div className="card-icon mb-3 text-primary">{renderContentIcon(area.icone)}</div>
+              <div className="especialidade-card lf-service-sheet h-100 d-flex flex-column">
+                <div className="lf-sheet-heading"><span className="lf-index" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span><div className="card-icon text-primary">{renderContentIcon(area.icone)}</div></div>
                 <h3 className="card-title h4 fw-bold mb-2">{area.titulo}</h3>
                 <p className="card-desc text-muted small mb-3">{area.descricao}</p>
                 
@@ -167,7 +167,7 @@ export default function Servicos({ content = {} }) {
         <div className="row g-4">
           {solucoes.map((solucao, index) => (
             <div key={index} className="col-12 col-sm-6 col-lg-3">
-              <div className="solucao-card h-100 p-4 bg-white rounded shadow-sm border">
+              <div className="solucao-card lf-solution-sheet h-100">
                 <div className="solucao-icon text-primary mb-3" style={{ fontSize: '2rem' }}>
                   {renderContentIcon(solucao.icone)}
                 </div>
@@ -269,7 +269,7 @@ export default function Servicos({ content = {} }) {
         <div className="row g-4 justify-content-center">
           {cases.map((caseItem) => (
             <div key={caseItem.id} className="col-12 col-md-6">
-              <div className="case-card bg-white rounded shadow-sm border overflow-hidden h-100 d-flex flex-column">
+              <div className="case-card lf-case-sheet overflow-hidden h-100 d-flex flex-column">
                 <div className="case-image position-relative" style={{ height: '220px', overflow: 'hidden' }}>
                   <img 
                     src={caseItem.imagem} 
@@ -285,7 +285,7 @@ export default function Servicos({ content = {} }) {
                 </div>
                 <div className="case-content p-4 d-flex flex-column flex-grow-1">
                   <p className="text-muted small mb-3">{caseItem.descricao}</p>
-                  <div className="case-stats p-3 bg-light rounded border mb-4">
+                  <div className="case-stats lf-case-stat mb-4">
                     <div className="stat-item text-center">
                       <span className="stat-value fw-bold text-primary h4 d-block mb-0">{caseItem.metrica.valor}</span>
                       <span className="stat-label small text-muted">{caseItem.metrica.label}</span>
@@ -317,7 +317,7 @@ export default function Servicos({ content = {} }) {
         <div className="row g-4 justify-content-center">
           {depoimentos.map((depoimento) => (
             <div key={depoimento.id} className="col-12 col-md-6">
-              <div className="p-4 rounded border h-100 d-flex flex-column" style={{ backgroundColor: 'rgba(255,255,255,0.05)', borderColor: 'rgba(255,255,255,0.15)' }}>
+              <div className="lf-quote-sheet h-100 d-flex flex-column" style={{ backgroundColor: 'rgba(255,255,255,0.05)', borderColor: 'rgba(255,255,255,0.15)' }}>
                 <div className="depoimento-rating mb-3 text-warning">
                   {[...Array(depoimento.avaliacao)].map((_, i) => (
                     <FaStar key={i} className="star me-1" />

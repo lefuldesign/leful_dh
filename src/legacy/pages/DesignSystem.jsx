@@ -103,12 +103,28 @@ function DesignSystem() {
               <div className="row g-3">
                 {[
                   ['Sobre', 'Apresentação institucional, espaços de respiro e narrativa sobre a casa de projetos.'],
-                  ['Serviços', 'Ofertas claras, detalhes de escopo e destaque laranja para orientar a escolha.'],
-                  ['Projetos', 'Imagens proporcionais, categorias visíveis e contexto antes dos resultados.'],
-                  ['Academy', 'Azul como orientação, leitura confortável e distinção entre cursos, artigos e livros.'],
+                  ['Serviços', 'Fichas abertas numeradas, entregáveis legíveis e ações sublinhadas. Sem caixas, sombras ou molduras coloridas.'],
+                  ['Projetos', 'Galeria em duas colunas, imagens amplas e legendas abertas. Metadados e entregáveis separados por linhas finas.'],
+                  ['Academy', 'Índice editorial de publicações, fólios de pesquisa sobre grafite e faixas de formação. Cada formato tem sua própria hierarquia.'],
+                  ['Contato', 'Uma composição única: canais à esquerda e formulário à direita. Aviso acadêmico integrado, sem caixas sobrepostas.'],
                 ].map(([title, description]) => <div className="col-md-6" key={title}><article className="card h-100 lf-admin-card"><div className="card-body p-4"><h3 className="h5 fw-bold">{title}</h3><p className="mb-0">{description}</p></div></article></div>)}
               </div>
               <p className="small text-muted mt-3">Use um grafismo principal por composição. O conteúdo determina o layout; não aplique a mesma estrutura a todas as páginas.</p>
+              <Exemplo titulo="Composição aberta — ficha de serviço" codigo={`/* BrandPages.css · dentro da página Serviços */\n<article className="lf-service-sheet">\n  <div className="lf-sheet-heading">\n    <span className="lf-index" aria-hidden="true">01</span>\n  </div>\n  <h3>Título da oferta</h3>\n  <p>Descrição e entregáveis editáveis no painel.</p>\n</article>`}>
+                <div className="lf-page" data-page="/servicos">
+                  <article className="especialidade-card lf-service-sheet">
+                    <div className="lf-sheet-heading"><span className="lf-index" aria-hidden="true">01</span></div>
+                    <h3>Design, do contexto à experiência</h3>
+                    <p className="mb-0">Exemplo de composição: hierarquia tipográfica, espaço de leitura e separação sutil, sem moldura decorativa.</p>
+                  </article>
+                </div>
+              </Exemplo>
+              <Exemplo titulo="Aviso institucional integrado" codigo={`<aside className="lf-panel-notice">\n  <strong>Título do aviso</strong>\n  <p>Orientação complementar e canal de contato.</p>\n</aside>`}>
+                <aside className="lf-panel-notice">
+                  <strong>Informação complementar</strong>
+                  <p className="mb-0 mt-2">O triângulo é decorativo; a orientação permanece no texto. Use uma linha fina, sem caixa ou sombra.</p>
+                </aside>
+              </Exemplo>
             </section>
 
             <section id="botoes" className="mb-5" aria-labelledby="bot-t">

@@ -28,3 +28,8 @@
 - [x] Salvar textos com permissão administrativa e aplicação nas páginas públicas.
 - [x] Verificar campos, cancelamento, apresentação e links no computador e celular; leitura e salvamento cobertos por testes.
 - [ ] Conferir gravação real de um novo texto institucional: aguarda edição do proprietário; testes não sobrescreveram seus textos.
+
+## Redesenho visual LeFul
+- [x] Substituir molduras genéricas por serviços numerados, galeria de projetos e apresentação editorial da Academy.
+- [x] Refazer a apresentação do contato e aviso acadêmico sem molduras sobrepostas.
+- [x] Documentar os padrões no Design System e conferir as quatro páginas no computador e celular (1280px e 390px; filtros e validação do contato exercitados; 25 testes passaram).

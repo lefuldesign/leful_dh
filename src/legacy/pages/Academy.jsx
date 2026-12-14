@@ -105,17 +105,17 @@ function Academy({ content = {} }) {
                 <p className="lead text-dark fs-6" style={{ lineHeight: '1.7' }}>{pageText.text_012 ?? "Diferente de abordagens opinativas de agências, a LeFul Academy opera sob os três ciclos da"} <strong>{pageText.text_013 ?? "Design Science Research (Dresch et al., 2015)"}</strong>{pageText.text_014 ?? ": Relevância, Rigor e Design. Projetamos e avaliamos artefatos prescritivos que solucionam desafios complexos de exclusão e navegabilidade."} </p>
 
                 <div className="mt-4">
-                  <div className="p-3 mb-3 bg-white rounded shadow-sm border-start border-primary border-4">
+                  <div className="lf-cycle-row mb-3">
                     <h3 className="h6 fw-bold mb-1 text-dark">{pageText.text_015 ?? "1. Ciclo de Relevância (Contexto & Problema Real)"}</h3>
                     <p className="small text-muted mb-0">{pageText.text_016 ?? "Mapeamento de barreiras atitudinais, sensoriais e comunicacionais vivenciadas por pessoas com deficiência e identificação de riscos do Art. 63 da LBI."} </p>
                   </div>
 
-                  <div className="p-3 mb-3 bg-white rounded shadow-sm border-start border-info border-4">
+                  <div className="lf-cycle-row mb-3">
                     <h3 className="h6 fw-bold mb-1 text-dark">{pageText.text_017 ?? "2. Ciclo de Rigor (Bases Teóricas & Normas ABNT)"}</h3>
                     <p className="small text-muted mb-0">{pageText.text_018 ?? "Fundamentação nos 156 critérios da ABNT NBR 17225:2025, padrões WCAG 2.2 e na epistemologia da Mídia do Conhecimento."} </p>
                   </div>
 
-                  <div className="p-3 mb-3 bg-white rounded shadow-sm border-start border-warning border-4">
+                  <div className="lf-cycle-row mb-3">
                     <h3 className="h6 fw-bold mb-1 text-dark">{pageText.text_019 ?? "3. Ciclo de Design (Construção & Validação Pragmática)"}</h3>
                     <p className="small text-muted mb-0">{pageText.text_020 ?? "Projetação de artefatos funcionais (CADUX, CoIn e Jornada da Acessibilidade) validados empiricamente com personas e especialistas em testes simulados."} </p>
                   </div>
@@ -123,23 +123,23 @@ function Academy({ content = {} }) {
               </div>
 
               <div className="col-12 col-lg-6 text-center">
-                <div className="p-4 bg-white rounded shadow-sm border">
+                <div className="lf-knowledge-map p-4">
                   <h3 className="h5 fw-bold text-dark mb-3">{pageText.text_021 ?? "Ciclo da Espiral do Conhecimento Inclusivo"}</h3>
                   <p className="small text-muted mb-4">{pageText.text_022 ?? "Aplicação da matriz SECI (Nonaka & Takeuchi, 1995) para transformar o saber tácito da exclusão em competência explícita de engenharia de software:"} </p>
                   <div className="row g-2 text-start">
-                    <div className="col-6 p-2 bg-light rounded border">
+                    <div className="col-6 p-3 lf-knowledge-cell">
                       <strong className="text-primary small d-block">{pageText.text_023 ?? "Socialização:"}</strong>
                       <span className="small text-muted" style={{ fontSize: '0.78rem' }}>{pageText.text_024 ?? "Co-design e vivência direta com pessoas usuárias com deficiência."}</span>
                     </div>
-                    <div className="col-6 p-2 bg-light rounded border">
+                    <div className="col-6 p-3 lf-knowledge-cell">
                       <strong className="text-primary small d-block">{pageText.text_025 ?? "Externalização:"}</strong>
                       <span className="small text-muted" style={{ fontSize: '0.78rem' }}>{pageText.text_026 ?? "Sistematização de heurísticas em modelos visuais e cartas conceituais."}</span>
                     </div>
-                    <div className="col-6 p-2 bg-light rounded border">
+                    <div className="col-6 p-3 lf-knowledge-cell">
                       <strong className="text-primary small d-block">{pageText.text_027 ?? "Combinação:"}</strong>
                       <span className="small text-muted" style={{ fontSize: '0.78rem' }}>{pageText.text_028 ?? "Cruzamento das dimensões de UX com os requisitos da NBR 17225."}</span>
                     </div>
-                    <div className="col-6 p-2 bg-light rounded border">
+                    <div className="col-6 p-3 lf-knowledge-cell">
                       <strong className="text-primary small d-block">{pageText.text_029 ?? "Internalização:"}</strong>
                       <span className="small text-muted" style={{ fontSize: '0.78rem' }}>{pageText.text_030 ?? "Adoção natural da acessibilidade nos Design Systems pelas equipes."}</span>
                     </div>
@@ -168,7 +168,7 @@ function Academy({ content = {} }) {
             <div className="row g-4">
               {modelos.map((item, idx) => (
                 <div key={idx} className="col-md-4">
-                  <div className="card h-100 border-0 shadow-sm p-4 text-dark" style={{ backgroundColor: '#FFFFFF', borderRadius: '6px' }}>
+                  <div className="card lf-framework-sheet h-100 p-4 text-dark" style={{ backgroundColor: '#FFFFFF', borderRadius: '6px' }}>
                     <div className="d-flex align-items-center justify-content-between mb-3">
                       <span className="display-6 fw-bold" style={{ color: '#009FE3' }}>{item.numero}</span>
                       <span className="badge bg-light text-muted border">{pageText.text_035 ?? "Metodologia Validada"}</span>
@@ -218,8 +218,9 @@ function Academy({ content = {} }) {
             
             <div className="row g-4">
               {publicacoes.map((pub, idx) => (
-                <div key={idx} className="col-md-6">
-                  <div className="card h-100 border rounded shadow-sm p-4 bg-light">
+                <div key={idx} className="col-12">
+                  <div className="card lf-publication-sheet h-100">
+                    <span className="lf-index lf-publication-index" aria-hidden="true">{String(idx + 1).padStart(2, "0")}</span>
                     <div className="d-flex justify-content-between align-items-center mb-2">
                       <span className="badge bg-primary text-white">{pub.tipo}</span>
                       <span className="badge bg-white text-dark border fw-bold">{pub.destaque}</span>
@@ -269,7 +270,7 @@ function Academy({ content = {} }) {
             <div className="row g-4 justify-content-center">
               {workshops.map((workshop) => (
                 <div className="col-lg-6" key={workshop.id}>
-                  <div className="card border-0 shadow-sm h-100 rounded overflow-hidden">
+                  <div className="card lf-workshop-sheet h-100 overflow-hidden">
                     <div className="p-4" style={{ backgroundColor: '#2B2E34', color: 'white' }}>
                       <span className="badge bg-primary mb-2">{workshop.tipo}</span>
                       <h3 className="h4 fw-bold text-white mb-2">{workshop.titulo}</h3>

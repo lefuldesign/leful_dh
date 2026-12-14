@@ -70,8 +70,6 @@
 
 /* Individual page treatments build on their family's visual vocabulary. */
 .lf-page[data-page="/sobre"] .sobre-hero-section { border-bottom-color: var(--brand-orange) !important; }
-.lf-page[data-page="/servicos"] .especialidade-card, .lf-page[data-page="/servicos"] .solucao-card { border-top: 3px solid var(--brand-orange) !important; border-radius: .6rem; }
-.lf-page[data-page="/projetos"] .project-card-box { border-radius: .75rem; border-bottom: 3px solid var(--brand-orange) !important; }
 .lf-page[data-page="/contato"] .contato-hero { border-bottom: 4px solid var(--brand-blue); }
 .lf-page[data-page="/manifesto"] h2 { border-left: 4px solid var(--brand-orange); padding-left: 1rem; }
 .lf-page[data-page="/politica"] h2 { letter-spacing: -.02em; }
@@ -88,7 +86,6 @@ body, body * { hyphens: none !important; word-break: normal; }
 .lf-page--portfolio .projetos-hero .lead { max-width: 65ch !important; line-height: 1.75 !important; }
 .lf-page[data-page="/sobre"] .card { padding: .35rem; }
 .lf-page[data-page="/servicos"] .especialidades-section { background: var(--lf-surface); }
-.lf-page[data-page="/servicos"] .especialidade-card { box-shadow: 0 8px 28px var(--lf-grid-line) !important; }
 .lf-page[data-page="/projetos"] .project-body-content { padding: 1.5rem; }
 .lf-page[data-page="/projetos"] .project-title-text { font-size: 1.2rem; line-height: 1.4; }
 .lf-page[data-page="/academy"] .card { box-shadow: 0 8px 28px var(--lf-grid-line); }
@@ -110,3 +107,122 @@ body, body * { hyphens: none !important; word-break: normal; }
 @media(max-width:767.98px){
   .lf-page[data-page="/academy"] #academy-heading > span:last-child{font-size:1.65rem!important;line-height:1.35;display:inline-block;margin-top:.75rem}
 }
+
+/* Open editorial compositions: one vocabulary, distinct content treatments. */
+:root {
+  --lf-muted: #595f66;
+  --lf-on-ink: #fff;
+  --lf-dark-line: #575b62;
+  --lf-dark-muted: #d0d4d8;
+  --lf-display: 'Oswald', 'Arial Narrow', sans-serif;
+}
+.lf-index { font-family: var(--lf-display); font-weight: 300; font-size: 3.5rem; line-height: 1; color: var(--brand-blue); font-variant-numeric: tabular-nums; }
+.lf-sheet-heading { display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; }
+.lf-page[data-page="/servicos"] .especialidades-section { background: var(--lf-paper); }
+.lf-page[data-page="/servicos"] .lf-service-sheet {
+  padding: 2.5rem 1.5rem 2.5rem 0; border: 0; border-top: 1px solid var(--lf-line);
+  border-radius: 0; box-shadow: none; background: transparent; overflow: visible;
+}
+.lf-page[data-page="/servicos"] .lf-service-sheet::before { display: none; }
+.lf-page[data-page="/servicos"] .lf-service-sheet:hover,
+.lf-page[data-page="/servicos"] .lf-solution-sheet:hover,
+.lf-page[data-page="/servicos"] .lf-case-sheet:hover { transform: none; box-shadow: none; }
+.lf-page[data-page="/servicos"] .lf-service-sheet .card-icon { width: 44px; height: 44px; border-radius: 0; background: none; margin: 0; }
+.lf-page[data-page="/servicos"] .lf-service-sheet h3 { font-size: clamp(1.5rem,2.4vw,2rem); color: var(--lf-ink); }
+.lf-page[data-page="/servicos"] .lf-service-sheet p { font-size: 1rem; max-width: 52ch; }
+.lf-page[data-page="/servicos"] .lf-service-sheet .feature-list { margin-block: 1rem; }
+.lf-page[data-page="/servicos"] .lf-service-sheet li { line-height: 1.7; }
+.lf-page[data-page="/servicos"] .lf-service-sheet .badge { background: transparent !important; border: 0 !important; border-radius: 0; border-bottom: 1px solid var(--lf-line) !important; padding: .5rem 0; margin-right: .8rem; white-space: normal; text-align: left; }
+.lf-page[data-page="/servicos"] .lf-service-sheet .btn,
+.lf-page[data-page="/servicos"] .lf-case-sheet .btn,
+.lf-page[data-page="/projetos"] .project-footer-action .btn {
+  display: flex; justify-content: space-between; align-items: center; gap: 1rem; text-align: left;
+  background: transparent; color: var(--brand-blue); border: 0; border-bottom: 1px solid var(--brand-blue); border-radius: 0;
+  padding: .8rem 0; box-shadow: none; transform: none;
+}
+.lf-page[data-page="/servicos"] .lf-service-sheet .btn:hover,
+.lf-page[data-page="/servicos"] .lf-case-sheet .btn:hover,
+.lf-page[data-page="/projetos"] .project-footer-action .btn:hover { color: var(--brand-blue-dark); border-color: var(--brand-orange); }
+.lf-page[data-page="/servicos"] .solucoes-section { background: var(--lf-surface) !important; }
+.lf-page[data-page="/servicos"] .lf-solution-sheet { border: 0; border-radius: 0; background: none; box-shadow: none; padding: 1.5rem 0; text-align: left; border-top: 1px solid var(--lf-line); }
+.lf-page[data-page="/servicos"] .lf-solution-sheet .solucao-icon { margin-left: 0; background: none; border-radius: 0; width: 44px; justify-content: start; }
+.lf-page[data-page="/servicos"] .lf-solution-sheet h4 { color: var(--lf-ink); }
+.lf-page[data-page="/servicos"] .lf-case-sheet { border: 0; border-radius: 0; box-shadow: none; background: transparent; }
+.lf-page[data-page="/servicos"] .lf-case-sheet .case-content { padding-inline: 0; }
+.lf-page[data-page="/servicos"] .lf-case-stat { padding: 1.2rem 0; background: none; border-block: 1px solid var(--lf-line); border-radius: 0; }
+.lf-page[data-page="/servicos"] .lf-quote-sheet { padding: 2rem 0; background: none !important; border: 0; border-top: 1px solid var(--lf-dark-line); }
+.lf-page[data-page="/servicos"] .step-content { border: 0 !important; border-radius: 0; box-shadow: none !important; border-top: 1px solid var(--lf-line) !important; background: transparent !important; }
+
+/* Portfolio: generous images and unboxed captions rather than dashboard cards. */
+.lf-page[data-page="/projetos"] .projetos-hero { background: var(--lf-ink) !important; border-bottom: 0; }
+.lf-page[data-page="/projetos"] .lf-project-gallery { row-gap: 4rem !important; }
+.lf-page[data-page="/projetos"] .lf-project-sheet { background: transparent; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
+.lf-page[data-page="/projetos"] .lf-project-sheet:hover { transform: none; box-shadow: none; }
+.lf-page[data-page="/projetos"] .project-img-wrapper { height: auto; aspect-ratio: 16 / 10; background: var(--lf-surface); }
+.lf-page[data-page="/projetos"] .project-tag-floating { border-radius: 0; top: auto; left: 0; bottom: 0; padding: .55rem .9rem; box-shadow: none; max-width: 100%; white-space: normal; }
+.lf-page[data-page="/projetos"] .project-body-content { padding: 1.5rem 0 0; }
+.lf-page[data-page="/projetos"] .project-title-text { font-size: clamp(1.5rem,2.5vw,2rem); line-height: 1.3; color: var(--lf-ink); }
+.lf-page[data-page="/projetos"] .project-headline-text { font-size: 1rem; color: var(--brand-blue); line-height: 1.6; margin-block: .5rem; }
+.lf-page[data-page="/projetos"] .project-description-text { display: block; overflow: visible; font-size: .95rem; color: var(--lf-muted); }
+.lf-page[data-page="/projetos"] .project-meta-box { border: 0; border-top: 1px solid var(--lf-line); border-radius: 0; background: transparent; padding: 1rem 0; }
+.lf-page[data-page="/projetos"] .project-inpi-label { color: var(--lf-ink); font-size: .8rem; }
+.lf-page[data-page="/projetos"] .project-deliverable-item { font-size: .85rem; line-height: 1.6; align-items: baseline; }
+.lf-page[data-page="/projetos"] .project-footer-action { border: 0; }
+.lf-page[data-page="/projetos"] .lf-project-credentials { border-block: 1px solid var(--lf-line); background: none; }
+.lf-page[data-page="/projetos"] .lf-project-credentials .badge { border: 0 !important; background: none !important; white-space: normal; }
+
+/* Academy: publication index, dark research folios and practical course bands. */
+.lf-page[data-page="/academy"] .lf-cycle-row { padding: 1.2rem 0; border-top: 1px solid var(--lf-line); }
+.lf-page[data-page="/academy"] .lf-cycle-row p { font-size: .9rem; }
+.lf-page[data-page="/academy"] .lf-knowledge-map { background: var(--lf-paper); border: 0; position: relative; }
+.lf-page[data-page="/academy"] .lf-knowledge-map::before { content: ''; display: block; width: 48px; height: 48px; border: 8px solid var(--brand-orange); border-radius: 50%; margin: 0 auto 1.5rem; }
+.lf-page[data-page="/academy"] .lf-knowledge-cell { border-top: 1px solid var(--lf-line); }
+.lf-page[data-page="/academy"] .lf-knowledge-cell span { font-size: .85rem !important; }
+.lf-page[data-page="/academy"] .lf-framework-sheet { background: transparent !important; border: 0; border-top: 1px solid var(--lf-dark-line) !important; border-radius: 0 !important; box-shadow: none !important; padding-inline: 0 !important; color: var(--lf-on-ink) !important; }
+.lf-page[data-page="/academy"] .lf-framework-sheet h3,
+.lf-page[data-page="/academy"] .lf-framework-sheet strong { color: var(--lf-on-ink) !important; }
+.lf-page[data-page="/academy"] .lf-framework-sheet .text-muted,
+.lf-page[data-page="/academy"] .lf-framework-sheet .text-secondary { color: var(--lf-dark-muted) !important; }
+.lf-page[data-page="/academy"] .lf-framework-sheet .badge { background: transparent !important; color: var(--lf-dark-muted) !important; border-color: var(--lf-dark-line) !important; white-space: normal; text-align: right; }
+.lf-page[data-page="/academy"] .lf-framework-sheet .border-top { border-color: var(--lf-dark-line) !important; }
+.lf-page[data-page="/academy"] .lf-publication-sheet {
+  position: relative; border: 0; border-top: 1px solid var(--lf-line); border-radius: 0; box-shadow: none !important;
+  background: transparent; padding: 2rem 0 2rem 6rem; max-width: 100%;
+}
+.lf-publication-index { position: absolute; top: 2rem; left: 0; }
+.lf-page[data-page="/academy"] .lf-publication-sheet h3 { font-size: clamp(1.2rem,2vw,1.55rem); line-height: 1.5; min-height: 0 !important; max-width: 58ch; }
+.lf-page[data-page="/academy"] .lf-publication-sheet p { font-size: .95rem; max-width: 80ch; }
+.lf-page[data-page="/academy"] .lf-publication-sheet > .d-flex { justify-content: start !important; gap: 1rem; flex-wrap: wrap; }
+.lf-page[data-page="/academy"] .lf-publication-sheet .badge { border: 0 !important; border-radius: 0; padding: .45rem 0; background: transparent !important; color: var(--brand-blue) !important; white-space: normal; text-align: left; }
+.lf-page[data-page="/academy"] .lf-publication-sheet a { color: var(--brand-blue) !important; }
+.lf-page[data-page="/academy"] .lf-workshop-sheet { border: 0; border-radius: 0; box-shadow: none !important; border-left: 0; }
+.lf-page[data-page="/academy"] .lf-workshop-sheet > .p-4 { background: var(--lf-ink) !important; border-top: 4px solid var(--brand-orange); }
+.lf-page[data-page="/academy"] .lf-workshop-sheet .card-body { background: var(--lf-paper) !important; }
+
+/* Contact: a single composition, not a box inside a box. */
+.lf-page[data-page="/contato"] .lf-contact-details { padding: 1rem 2rem 1rem 0; }
+.lf-page[data-page="/contato"] .lf-contact-form-panel { padding: 1rem 0 1rem 2.5rem; border-left: 1px solid var(--lf-line); }
+.lf-page[data-page="/contato"] form { padding: 1.5rem 0 0; background: none; border: 0; border-radius: 0; box-shadow: none; }
+.lf-page[data-page="/contato"] .lf-contact-details > .badge { background: transparent !important; border: 0 !important; text-align: left; padding: 0; letter-spacing: .06em; white-space: normal; }
+.lf-panel-notice { border: 0; border-top: 1px solid var(--lf-line); background: transparent; padding: 1.5rem 0 0; position: relative; }
+.lf-panel-notice::before { content: ''; display: block; width: 24px; height: 24px; background: var(--brand-orange); clip-path: polygon(0 100%,50% 0,100% 100%); margin-bottom: 1rem; }
+.lf-panel-notice code { font: inherit; font-weight: 600; color: var(--brand-blue); overflow-wrap: anywhere; }
+.lf-page[data-page="/contato"] .lf-contact-details a { overflow-wrap: anywhere; }
+.lf-page[data-page="/contato"] .form-control,
+.lf-page[data-page="/contato"] .form-select { border-radius: 0; border-color: var(--lf-line); min-height: 44px; background-color: var(--lf-paper); }
+.lf-page[data-page="/contato"] .form-control:focus,
+.lf-page[data-page="/contato"] .form-select:focus { outline: 2px solid var(--brand-blue); outline-offset: 2px; box-shadow: none; }
+@media(max-width:767.98px) {
+  .lf-page[data-page="/servicos"] .lf-service-sheet { padding-right: 0; }
+  .lf-index { font-size: 2.75rem; }
+  .lf-page[data-page="/academy"] .lf-publication-sheet { padding-left: 0; padding-top: 5.5rem; }
+  .lf-publication-index { top: 1.5rem; }
+  .lf-page[data-page="/contato"] .lf-contact-details { padding: 0 0 2rem; }
+  .lf-page[data-page="/contato"] .lf-contact-form-panel { padding: 2rem 0 0; border-left: 0; border-top: 1px solid var(--lf-line); }
+}
+/* Brand geometry remains behind editorial images when their source is unavailable. */
+.lf-page[data-page="/projetos"] .lf-project-art { position: absolute; inset: 0; background-color: var(--lf-ink); background-image: linear-gradient(var(--lf-dark-line) 1px,transparent 1px),linear-gradient(90deg,var(--lf-dark-line) 1px,transparent 1px); background-size: 48px 48px; }
+.lf-project-art span { position: absolute; width: 35%; aspect-ratio: 1; border: 16px solid var(--brand-orange); border-radius: 50%; left: 18%; top: 18%; }
+.lf-project-art i { position: absolute; width: 34%; aspect-ratio: 1; background: var(--brand-blue); clip-path: polygon(0 100%,50% 0,100% 100%); right: 14%; top: 22%; }
+.lf-page[data-page="/projetos"] .project-img-fixed { position: relative; }
+.lf-page[data-page="/projetos"] .hero-divider-bar { display: none; }

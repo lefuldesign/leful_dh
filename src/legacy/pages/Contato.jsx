@@ -212,7 +212,7 @@ export default function Contato() {
           <div className="row g-4 justify-content-center">
             {/* Box Lateral */}
             <div className="col-12 col-lg-4">
-              <div className="p-4 bg-white rounded-3 border shadow-sm h-100 d-flex flex-column">
+              <div className="lf-contact-details h-100 d-flex flex-column">
                 <span className="badge bg-light text-primary border mb-3 fw-bold small">
                   CONSULTORIA B2B &amp; P&amp;D
                 </span>
@@ -284,7 +284,7 @@ export default function Contato() {
                   </div>
                 </div>
 
-                <div className="p-3 bg-light rounded border-start border-primary border-3 mt-auto">
+                <div className="lf-panel-notice mt-auto">
                   <strong className="small text-dark d-block mb-1">
                     Demandas Acadêmicas &amp; Bancas:
                   </strong>
@@ -302,7 +302,7 @@ export default function Contato() {
 
             {/* Box do Formulário */}
             <div className="col-12 col-lg-8">
-              <div className="p-4 p-md-5 bg-white rounded-3 border shadow-sm">
+              <div className="lf-contact-form-panel">
                 <div className="d-flex justify-content-between align-items-start mb-3 flex-wrap gap-2">
                   <div>
                     <h2 className="h4 fw-bold text-dark mb-1">
