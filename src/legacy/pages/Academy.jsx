@@ -87,6 +87,22 @@ function Academy({ content = {} }) {
           </div>
         </section>
 
+        {/* Curso em destaque: Janelas para o Futuro */}
+        <section className="lf-featured-course" aria-labelledby="curso-destaque-heading">
+          <div className="container py-5">
+            <div className="row align-items-center g-4">
+              <div className="col-lg-8">
+                <p className="lf-kicker">Novo curso de extensão · 40 horas</p>
+                <h2 id="curso-destaque-heading">Janelas para o Futuro</h2>
+                <p className="mb-0">Acessibilidade digital e tecnologias para inclusão, em cinco unidades construídas a partir do livro de Renan Binda e Vania Ulbricht.</p>
+              </div>
+              <div className="col-lg-4 text-lg-end">
+                <Link to="/academy/janelas-para-o-futuro" className="btn btn-lg lf-btn-orange">Conhecer o curso</Link>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Seção Metodologia Científica (DSR & Engenharia da Mediação) */}
         <section 
           id="metodologia"

@@ -53,6 +53,8 @@ import { Route as AuthenticatedAdminDesignSystemRouteImport } from './routes/_au
 import { Route as AuthenticatedAdminIdentidadeVisualRouteImport } from './routes/_authenticated/admin.identidade-visual'
 import { Route as AuthenticatedAdminProjetosRouteImport } from './routes/_authenticated/admin.projetos'
 import { Route as AuthenticatedAdminServicosRouteImport } from './routes/_authenticated/admin.servicos'
+import { Route as AcademyJanelasParaOFuturoIndexRouteImport } from './routes/academy.janelas-para-o-futuro.index'
+import { Route as AcademyJanelasParaOFuturoSlugRouteImport } from './routes/academy.janelas-para-o-futuro.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -279,6 +281,18 @@ const AuthenticatedAdminServicosRoute =
     path: '/servicos',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AcademyJanelasParaOFuturoIndexRoute =
+  AcademyJanelasParaOFuturoIndexRouteImport.update({
+    id: '/academy/janelas-para-o-futuro/',
+    path: '/academy/janelas-para-o-futuro/',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const AcademyJanelasParaOFuturoSlugRoute =
+  AcademyJanelasParaOFuturoSlugRouteImport.update({
+    id: '/academy/janelas-para-o-futuro/$slug',
+    path: '/academy/janelas-para-o-futuro/$slug',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -323,7 +337,9 @@ export interface FileRoutesByFullPath {
   '/admin/identidade-visual': typeof AuthenticatedAdminIdentidadeVisualRoute
   '/admin/projetos': typeof AuthenticatedAdminProjetosRoute
   '/admin/servicos': typeof AuthenticatedAdminServicosRoute
+  '/academy/janelas-para-o-futuro/$slug': typeof AcademyJanelasParaOFuturoSlugRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
+  '/academy/janelas-para-o-futuro/': typeof AcademyJanelasParaOFuturoIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -367,7 +383,9 @@ export interface FileRoutesByTo {
   '/admin/identidade-visual': typeof AuthenticatedAdminIdentidadeVisualRoute
   '/admin/projetos': typeof AuthenticatedAdminProjetosRoute
   '/admin/servicos': typeof AuthenticatedAdminServicosRoute
+  '/academy/janelas-para-o-futuro/$slug': typeof AcademyJanelasParaOFuturoSlugRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
+  '/academy/janelas-para-o-futuro': typeof AcademyJanelasParaOFuturoIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -414,7 +432,9 @@ export interface FileRoutesById {
   '/_authenticated/admin/identidade-visual': typeof AuthenticatedAdminIdentidadeVisualRoute
   '/_authenticated/admin/projetos': typeof AuthenticatedAdminProjetosRoute
   '/_authenticated/admin/servicos': typeof AuthenticatedAdminServicosRoute
+  '/academy/janelas-para-o-futuro/$slug': typeof AcademyJanelasParaOFuturoSlugRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
+  '/academy/janelas-para-o-futuro/': typeof AcademyJanelasParaOFuturoIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -461,7 +481,9 @@ export interface FileRouteTypes {
     | '/admin/identidade-visual'
     | '/admin/projetos'
     | '/admin/servicos'
+    | '/academy/janelas-para-o-futuro/$slug'
     | '/admin/'
+    | '/academy/janelas-para-o-futuro/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -505,7 +527,9 @@ export interface FileRouteTypes {
     | '/admin/identidade-visual'
     | '/admin/projetos'
     | '/admin/servicos'
+    | '/academy/janelas-para-o-futuro/$slug'
     | '/admin'
+    | '/academy/janelas-para-o-futuro'
   id:
     | '__root__'
     | '/'
@@ -551,7 +575,9 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/identidade-visual'
     | '/_authenticated/admin/projetos'
     | '/_authenticated/admin/servicos'
+    | '/academy/janelas-para-o-futuro/$slug'
     | '/_authenticated/admin/'
+    | '/academy/janelas-para-o-futuro/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -591,6 +617,8 @@ export interface RootRouteChildren {
   Unidade2cursoRoute: typeof Unidade2cursoRoute
   AcademyArtigowebagenticaRoute: typeof AcademyArtigowebagenticaRoute
   AcademyIndexRoute: typeof AcademyIndexRoute
+  AcademyJanelasParaOFuturoSlugRoute: typeof AcademyJanelasParaOFuturoSlugRoute
+  AcademyJanelasParaOFuturoIndexRoute: typeof AcademyJanelasParaOFuturoIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -903,6 +931,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminServicosRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/academy/janelas-para-o-futuro/': {
+      id: '/academy/janelas-para-o-futuro/'
+      path: '/academy/janelas-para-o-futuro'
+      fullPath: '/academy/janelas-para-o-futuro/'
+      preLoaderRoute: typeof AcademyJanelasParaOFuturoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/academy/janelas-para-o-futuro/$slug': {
+      id: '/academy/janelas-para-o-futuro/$slug'
+      path: '/academy/janelas-para-o-futuro/$slug'
+      fullPath: '/academy/janelas-para-o-futuro/$slug'
+      preLoaderRoute: typeof AcademyJanelasParaOFuturoSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -978,6 +1020,8 @@ const rootRouteChildren: RootRouteChildren = {
   Unidade2cursoRoute: Unidade2cursoRoute,
   AcademyArtigowebagenticaRoute: AcademyArtigowebagenticaRoute,
   AcademyIndexRoute: AcademyIndexRoute,
+  AcademyJanelasParaOFuturoSlugRoute: AcademyJanelasParaOFuturoSlugRoute,
+  AcademyJanelasParaOFuturoIndexRoute: AcademyJanelasParaOFuturoIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

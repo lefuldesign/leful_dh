@@ -33,3 +33,8 @@
 - [x] Substituir molduras genéricas por serviços numerados, galeria de projetos e apresentação editorial da Academy.
 - [x] Refazer a apresentação do contato e aviso acadêmico sem molduras sobrepostas.
 - [x] Documentar os padrões no Design System e conferir as quatro páginas no computador e celular (1280px e 390px; filtros e validação do contato exercitados; 25 testes passaram).
+
+## Vitalidade visual e curso Janelas para o Futuro
+- [x] Aplicar cor, fotografia de marca e formas às aberturas e seções de Serviços, Projetos, Sobre e Academy.
+- [x] Integrar o curso Janelas para o Futuro (apresentação e 5 unidades) com destaque na Academy.
+- [ ] Vídeos, podcasts e e-books reais das unidades: aguardam os arquivos; edição do curso pelo painel virá com o LMS.

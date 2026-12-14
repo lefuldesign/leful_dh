@@ -226,3 +226,75 @@ body, body * { hyphens: none !important; word-break: normal; }
 .lf-project-art i { position: absolute; width: 34%; aspect-ratio: 1; background: var(--brand-blue); clip-path: polygon(0 100%,50% 0,100% 100%); right: 14%; top: 22%; }
 .lf-page[data-page="/projetos"] .project-img-fixed { position: relative; }
 .lf-page[data-page="/projetos"] .hero-divider-bar { display: none; }
+
+/* ===== Vitalidade cromática das páginas internas (mesma linguagem da Home) ===== */
+.lf-kicker { font-family: 'Oswald','Arial Narrow',sans-serif; text-transform: uppercase; letter-spacing: .14em; font-size: .85rem; font-weight: 600; color: var(--lf-card-orange); margin-bottom: .6rem; }
+.lf-btn-orange { background: var(--lf-card-orange); color: #fff; border: 0; font-weight: 600; }
+.lf-btn-orange:hover, .lf-btn-orange:focus-visible { background: #b9431a; color: #fff; }
+.lf-page:not(.lf-page--home):not(.lf-page--access):not(.lf-page--admin) main h2 { font-family: 'Oswald','Arial Narrow',sans-serif; letter-spacing: .01em; }
+/* Ritmo de fundos: alterna superfícies quentes e frias em vez de cinza repetido */
+.lf-page--services main section.bg-light:nth-of-type(odd), .lf-page--portfolio main section.bg-light:nth-of-type(odd), .lf-page--institutional main section.bg-light:nth-of-type(odd) { background: linear-gradient(180deg,#fff4ee,#fff) !important; }
+.lf-page--services main section.bg-light:nth-of-type(even), .lf-page--portfolio main section.bg-light:nth-of-type(even), .lf-page--institutional main section.bg-light:nth-of-type(even) { background: radial-gradient(var(--lf-grid-line) 1.5px,transparent 1.5px) 0 0/22px 22px, #eef6fb !important; }
+/* Formas de marca nas seções: triângulo laranja e ponto azul */
+.lf-page:is(.lf-page--services,.lf-page--portfolio,.lf-page--education,.lf-page--institutional) main section { position: relative; }
+.lf-page:is(.lf-page--services,.lf-page--portfolio,.lf-page--education,.lf-page--institutional) main section.bg-light::before { content: ''; position: absolute; top: 0; right: 6%; width: 64px; height: 56px; background: var(--lf-card-orange); clip-path: polygon(0 0,100% 0,50% 100%); opacity: .9; pointer-events: none; }
+.lf-page:is(.lf-page--services,.lf-page--portfolio,.lf-page--institutional) main section.bg-white::after { content: ''; position: absolute; left: 4%; bottom: 2rem; width: 18px; height: 18px; border-radius: 50%; background: var(--brand-blue); pointer-events: none; }
+/* Aberturas escuras ganham a fotografia de marca e um acento laranja */
+.lf-page--portfolio .projetos-hero { background: linear-gradient(110deg,rgba(30,34,41,.92) 40%,rgba(222,85,34,.55)), url('/__l5e/assets-v1/fcfc9ac8-035b-43ef-9bc2-9d6e6a4eebdd/leful-circuit-wall.jpg') center/cover !important; }
+.lf-page--institutional .sobre-hero-section { background: linear-gradient(110deg,rgba(30,34,41,.93) 45%,rgba(11,111,164,.6)), url('/__l5e/assets-v1/684f757e-eb5e-4090-b7bc-2379ccdef5cb/leful-dark-wall.jpg') center/cover !important; }
+.lf-page--services .depoimentos-section, .lf-page--portfolio main section[style*="2B2E34"] { background: linear-gradient(120deg,#1e2229 55%,#0b6fa4) !important; }
+.lf-page--services .cta-section, .lf-page--institutional .sobre-cta-section { background: var(--lf-card-orange) !important; color: #fff; }
+.lf-page--services .cta-section :is(h2,p,.text-muted), .lf-page--institutional .sobre-cta-section :is(h2,p,.text-muted) { color: #fff !important; }
+.lf-page--services .cta-section .btn-primary, .lf-page--institutional .sobre-cta-section .btn-primary { background: #1e2229; border-color: #1e2229; }
+.lf-page--services .cta-section .btn-outline-primary, .lf-page--institutional .sobre-cta-section .btn-outline-primary { color: #fff; border-color: #fff; }
+.lf-page--education #academy-hero { background: linear-gradient(120deg,#eef6fb 55%,#fff4ee) !important; }
+
+/* Curso em destaque e páginas do curso */
+.lf-featured-course { background: linear-gradient(110deg,#1e2229 50%,#0b6fa4); color: #fff; }
+.lf-featured-course h2 { color: #fff; font-size: clamp(1.8rem,3vw,2.6rem); }
+.lf-featured-course .lf-kicker { color: #ffb08f; }
+.lf-course-hero { background: linear-gradient(115deg,rgba(30,34,41,.94) 50%,rgba(222,85,34,.7)), url('/__l5e/assets-v1/09f1ae37-a91d-4f82-82db-eb89842a2d85/leful-technological-geometry.png') center/cover !important; color: #fff; }
+.lf-course-hero .lf-kicker { color: #ffb08f; }
+.lf-course .lf-course-hero h1.lf-course-title { color: #fff; font-family: 'Oswald','Arial Narrow',sans-serif; font-size: clamp(2.4rem,5vw,4rem); text-transform: uppercase; letter-spacing: .02em; }
+.lf-course .lf-course-hero h1::after { margin-left: 0 !important; background: var(--lf-card-orange) !important; }
+.lf-course-sub { font-size: 1.3rem; color: #ffd9c9; }
+.lf-course-lead { max-width: 60ch; line-height: 1.7; color: rgba(255,255,255,.88); }
+.lf-course-stats { display: flex; gap: 2.5rem; margin: 2rem 0; }
+.lf-course-stats dt { font-family: 'Oswald',sans-serif; font-size: 2.4rem; color: #fff; line-height: 1; }
+.lf-course-stats dd { margin: 0; text-transform: uppercase; font-size: .78rem; letter-spacing: .12em; color: rgba(255,255,255,.75); }
+.lf-course-cover { width: min(320px,80%); border-radius: .4rem; box-shadow: 24px 24px 0 var(--lf-card-orange), 0 25px 50px rgba(0,0,0,.4); }
+.lf-course-authors { margin-top: 2.5rem; color: rgba(255,255,255,.85); }
+.lf-back { color: #fff; text-decoration: none; font-weight: 600; }
+.lf-back:hover { color: #ffb08f; }
+.lf-course-units { background: linear-gradient(180deg,#fff4ee,#fff); }
+.lf-unit-list { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--lf-ink); }
+.lf-unit-row { display: grid; grid-template-columns: auto minmax(0,1fr) auto; gap: 1.5rem; align-items: center; padding: 1.6rem .5rem; border-bottom: 1px solid var(--lf-line); color: var(--lf-ink); text-decoration: none; transition: background .2s, padding .2s; }
+.lf-unit-row:hover, .lf-unit-row:focus-visible { background: #fff; padding-left: 1.2rem; color: var(--lf-ink); }
+.lf-unit-num { font-family: 'Oswald',sans-serif; font-size: 2.6rem; font-weight: 700; color: var(--lf-card-orange); min-width: 3.5rem; }
+.lf-unit-body strong { display: block; font-size: 1.2rem; }
+.lf-unit-body span { color: #555; }
+.lf-unit-meta { font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; color: var(--brand-blue-dark,#0b6fa4); white-space: nowrap; }
+.lf-course-a11y { background: #eef6fb; }
+.lf-a11y-grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 1.5rem; }
+.lf-a11y-grid li { padding-top: 1rem; border-top: 4px solid var(--brand-blue,#0b6fa4); font-weight: 600; }
+.lf-section-mark { padding-left: .9rem; border-left: 5px solid var(--lf-card-orange); }
+.lf-topic-list li, .lf-check-list li { padding: .45rem 0; line-height: 1.6; }
+.lf-resource-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit,minmax(240px,1fr)); gap: 2rem 2.5rem; }
+.lf-resource-list li { display: flex; flex-direction: column; gap: .3rem; padding-top: 1rem; border-top: 2px solid var(--lf-ink); }
+.lf-resource-list small { color: #666; }
+.lf-resource-type { align-self: flex-start; font-size: .72rem; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; padding: .2rem .55rem; background: var(--lf-ink); color: #fff; }
+.lf-resource-type--video, .lf-resource-type--quiz { background: var(--lf-card-orange); }
+.lf-resource-type--podcast, .lf-resource-type--ebook { background: #0b6fa4; }
+@media (max-width: 575.98px) {
+  .lf-unit-row { grid-template-columns: auto minmax(0,1fr); }
+  .lf-unit-meta { grid-column: 2; white-space: normal; }
+  .lf-course-stats { gap: 1.5rem; }
+}
+/* Serviços: energia laranja sobre a base técnica */
+.lf-page--services .hero-section { background: linear-gradient(115deg,rgba(2,32,51,.95) 45%,rgba(222,85,34,.75)), url('/__l5e/assets-v1/09f1ae37-a91d-4f82-82db-eb89842a2d85/leful-technological-geometry.png') center/cover !important; }
+.lf-page--services .hero-section :is(.hero-slide,.slide,[class*="slide"]) { background-color: transparent !important; }
+.lf-page--services .hero-section .badge.bg-primary { background: var(--lf-card-orange) !important; }
+.lf-page[data-page="/servicos"] [class*="col"]:nth-child(odd) .lf-index { color: var(--lf-card-orange); }
+.lf-page[data-page="/servicos"] [class*="col"]:nth-child(odd) .lf-service-sheet .card-icon { color: var(--lf-card-orange); }
+.lf-page[data-page="/servicos"] [class*="col"]:nth-child(odd) > .lf-service-sheet { border-top: 3px solid var(--lf-card-orange) !important; }
+.lf-page[data-page="/servicos"] [class*="col"]:nth-child(even) > .lf-service-sheet { border-top: 3px solid var(--brand-blue) !important; }
