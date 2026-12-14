@@ -38,3 +38,11 @@
 - [x] Aplicar cor, fotografia de marca e formas às aberturas e seções de Serviços, Projetos, Sobre e Academy.
 - [x] Integrar o curso Janelas para o Futuro (apresentação e 5 unidades) com destaque na Academy.
 - [ ] Vídeos, podcasts e e-books reais das unidades: aguardam os arquivos; edição do curso pelo painel virá com o LMS.
+
+## Jornadas e portais (dez/2026)
+- [x] Topo da Academy com imagem da marca e texto legível
+- [x] Cadastro de aluno (/cadastro), matrícula e progresso em /minha-conta
+- [x] Área do cliente (/cliente) com quadro A fazer / Fazendo / Feito; clientes cadastrados pelo admin em /admin/clientes
+- [x] Apresentação LeFul editável em /admin/apresentacao com modo apresentação
+- [ ] Upload direto de imagens/vídeos nos slides (hoje por endereço https)
+- [ ] Revisão de conteúdo das páginas antigas de cursos (cursogc, modulo*gc, unidade*curso) — aguardando decisão do Renan sobre manter ou redirecionar

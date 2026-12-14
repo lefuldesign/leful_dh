@@ -247,7 +247,8 @@ body, body * { hyphens: none !important; word-break: normal; }
 .lf-page--services .cta-section :is(h2,p,.text-muted), .lf-page--institutional .sobre-cta-section :is(h2,p,.text-muted) { color: #fff !important; }
 .lf-page--services .cta-section .btn-primary, .lf-page--institutional .sobre-cta-section .btn-primary { background: #1e2229; border-color: #1e2229; }
 .lf-page--services .cta-section .btn-outline-primary, .lf-page--institutional .sobre-cta-section .btn-outline-primary { color: #fff; border-color: #fff; }
-.lf-page--education #academy-hero { background: linear-gradient(120deg,#eef6fb 55%,#fff4ee) !important; }
+.lf-page--education #academy-hero { position: relative; background: linear-gradient(110deg,rgba(30,34,41,.94) 45%,rgba(11,111,164,.78)), var(--lf-academy-hero-img, none) center/cover no-repeat, #1e2229 !important; color: #fff; }
+.lf-page--education #academy-hero :is(h1,h2,p,.lead) { color: #fff !important; }
 
 /* Curso em destaque e páginas do curso */
 .lf-featured-course { background: linear-gradient(110deg,#1e2229 50%,#0b6fa4); color: #fff; }
@@ -298,3 +299,35 @@ body, body * { hyphens: none !important; word-break: normal; }
 .lf-page[data-page="/servicos"] [class*="col"]:nth-child(odd) .lf-service-sheet .card-icon { color: var(--lf-card-orange); }
 .lf-page[data-page="/servicos"] [class*="col"]:nth-child(odd) > .lf-service-sheet { border-top: 3px solid var(--lf-card-orange) !important; }
 .lf-page[data-page="/servicos"] [class*="col"]:nth-child(even) > .lf-service-sheet { border-top: 3px solid var(--brand-blue) !important; }
+
+/* Portais: conta, aluno, cliente, slides */
+.lf-portal-hero { background: linear-gradient(110deg,#1e2229 55%,#0b6fa4); color:#fff; padding:3.5rem 0 3rem; border-bottom:4px solid var(--brand-orange,#EB5F2C); }
+.lf-portal-hero h1 { font-family: Oswald, sans-serif; text-transform: uppercase; color:#fff; }
+.lf-portal-hero .lf-kicker { color:#ffb08f; }
+.lf-portal-tile { display:block; padding:1.5rem; border-top:3px solid var(--brand-orange,#EB5F2C); background:#fff; color:#1e2229; text-decoration:none; height:100%; }
+.lf-portal-tile:nth-child(even) { border-top-color:#0b6fa4; }
+.lf-portal-tile:hover, .lf-portal-tile:focus-visible { background:#fff4ee; }
+.lf-progress { height:.5rem; background:#e7edf2; } .lf-progress > span { display:block; height:100%; background:var(--brand-orange,#EB5F2C); }
+.lf-kanban { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
+@media (max-width:767.98px){ .lf-kanban { grid-template-columns:1fr; } }
+.lf-kanban-col { background:#f4f7fa; padding:1rem; min-height:12rem; border-top:4px solid #0b6fa4; }
+.lf-kanban-col[data-status="todo"] { border-top-color:#EB5F2C; } .lf-kanban-col[data-status="done"] { border-top-color:#1e2229; }
+.lf-kanban-col h3 { font-family:Oswald,sans-serif; text-transform:uppercase; font-size:1rem; letter-spacing:.08em; }
+.lf-task { background:#fff; padding:.75rem; margin-bottom:.6rem; border-left:3px solid #0b6fa4; }
+.lf-slides { display:grid; grid-template-columns:200px minmax(0,1fr) 260px; gap:1rem; }
+@media (max-width:991.98px){ .lf-slides { grid-template-columns:1fr; } }
+.lf-slide-thumb { width:100%; aspect-ratio:16/9; border:2px solid transparent; margin-bottom:.5rem; font-size:.55rem; overflow:hidden; text-align:left; padding:.4rem; }
+.lf-slide-thumb[aria-current="true"] { border-color:#EB5F2C; }
+.lf-slide { position:relative; aspect-ratio:16/9; overflow:hidden; padding:6% 7%; container-type:inline-size; }
+.lf-slide h2 { font-family:Oswald,sans-serif; text-transform:uppercase; font-size:6cqw; line-height:1.05; margin-bottom:3cqw; position:relative; z-index:1; }
+.lf-slide .lf-slide-body { font-size:2.4cqw; position:relative; z-index:1; max-width:60%; }
+.lf-slide .lf-slide-body:focus { outline:2px dashed currentColor; }
+.lf-slide-media { position:absolute; right:6%; top:50%; transform:translateY(-50%); width:34%; z-index:1; }
+.lf-slide-media img, .lf-slide-media iframe, .lf-slide-media video { width:100%; aspect-ratio:4/3; object-fit:cover; border:0; }
+.lf-slide-shape { position:absolute; z-index:0; pointer-events:none; }
+.lf-slide-shape--triangle { left:-4%; bottom:-6%; width:28%; aspect-ratio:1; background:#EB5F2C; clip-path:polygon(0 100%,100% 100%,50% 0); opacity:.85; }
+.lf-slide-shape--circle { right:-6%; top:-12%; width:30%; aspect-ratio:1; border-radius:50%; background:#0b6fa4; opacity:.75; }
+.lf-slide-shape--grid { inset:0; background-image:linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px); background-size:4cqw 4cqw; }
+.lf-slide-shape--dots { inset:0; background-image:radial-gradient(rgba(127,127,127,.35) 1.5px,transparent 1.5px); background-size:3cqw 3cqw; }
+.lf-present { position:fixed; inset:0; z-index:2000; background:#000; display:flex; align-items:center; justify-content:center; }
+.lf-present .lf-slide { width:min(100vw,177.78vh); }

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from '@/lib/legacy-router';
+import heroImage from '@/assets/leful-symbol-relief.jpg.asset.json';
 import { 
   FaBook, 
   FaUniversity, 
@@ -29,7 +30,7 @@ function Academy({ content = {} }) {
         <section 
           id="academy-hero" 
           className="text-white" 
-          style={{ 
+          style={{ '--lf-academy-hero-img': `url(${heroImage.url})`,
             background: 'linear-gradient(135deg, #1E2229 0%, #2B2E34 60%, #1A2634 100%)', 
             padding: '5rem 0 6rem',
             borderBottom: '4px solid #009FE3'

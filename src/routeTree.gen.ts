@@ -26,6 +26,7 @@ import { Route as TreinamentosPageRouteImport } from './routes/TreinamentosPage'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AgendamentoConfirmadoRouteImport } from './routes/agendamento-confirmado'
 import { Route as AuthRouteImport } from './routes/auth'
+import { Route as CadastroRouteImport } from './routes/cadastro'
 import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as CursoacessibilidadeRouteImport } from './routes/cursoacessibilidade'
 import { Route as CursogcRouteImport } from './routes/cursogc'
@@ -44,11 +45,15 @@ import { Route as SobreRouteImport } from './routes/sobre'
 import { Route as Unidade1cursoRouteImport } from './routes/unidade1curso'
 import { Route as Unidade2cursoRouteImport } from './routes/unidade2curso'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedClienteRouteImport } from './routes/_authenticated/cliente'
+import { Route as AuthenticatedMinhaContaRouteImport } from './routes/_authenticated/minha-conta'
 import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated/perfil'
 import { Route as AcademyIndexRouteImport } from './routes/academy.index'
 import { Route as AcademyArtigowebagenticaRouteImport } from './routes/academy.artigowebagentica'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin.index'
 import { Route as AuthenticatedAdminAcademyRouteImport } from './routes/_authenticated/admin.academy'
+import { Route as AuthenticatedAdminApresentacaoRouteImport } from './routes/_authenticated/admin.apresentacao'
+import { Route as AuthenticatedAdminClientesRouteImport } from './routes/_authenticated/admin.clientes'
 import { Route as AuthenticatedAdminDesignSystemRouteImport } from './routes/_authenticated/admin.design-system'
 import { Route as AuthenticatedAdminIdentidadeVisualRouteImport } from './routes/_authenticated/admin.identidade-visual'
 import { Route as AuthenticatedAdminProjetosRouteImport } from './routes/_authenticated/admin.projetos'
@@ -138,6 +143,11 @@ const AgendamentoConfirmadoRoute = AgendamentoConfirmadoRouteImport.update({
 const AuthRoute = AuthRouteImport.update({
   id: '/auth',
   path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CadastroRoute = CadastroRouteImport.update({
+  id: '/cadastro',
+  path: '/cadastro',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ContatoRoute = ContatoRouteImport.update({
@@ -230,6 +240,16 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedClienteRoute = AuthenticatedClienteRouteImport.update({
+  id: '/cliente',
+  path: '/cliente',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMinhaContaRoute = AuthenticatedMinhaContaRouteImport.update({
+  id: '/minha-conta',
+  path: '/minha-conta',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedPerfilRoute = AuthenticatedPerfilRouteImport.update({
   id: '/perfil',
   path: '/perfil',
@@ -255,6 +275,18 @@ const AuthenticatedAdminAcademyRoute =
   AuthenticatedAdminAcademyRouteImport.update({
     id: '/academy',
     path: '/academy',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminApresentacaoRoute =
+  AuthenticatedAdminApresentacaoRouteImport.update({
+    id: '/apresentacao',
+    path: '/apresentacao',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminClientesRoute =
+  AuthenticatedAdminClientesRouteImport.update({
+    id: '/clientes',
+    path: '/clientes',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminDesignSystemRoute =
@@ -311,6 +343,7 @@ export interface FileRoutesByFullPath {
   '/TreinamentosPage': typeof TreinamentosPageRoute
   '/agendamento-confirmado': typeof AgendamentoConfirmadoRoute
   '/auth': typeof AuthRoute
+  '/cadastro': typeof CadastroRoute
   '/contato': typeof ContatoRoute
   '/cursoacessibilidade': typeof CursoacessibilidadeRoute
   '/cursogc': typeof CursogcRoute
@@ -329,10 +362,14 @@ export interface FileRoutesByFullPath {
   '/unidade1curso': typeof Unidade1cursoRoute
   '/unidade2curso': typeof Unidade2cursoRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/cliente': typeof AuthenticatedClienteRoute
+  '/minha-conta': typeof AuthenticatedMinhaContaRoute
   '/perfil': typeof AuthenticatedPerfilRoute
   '/academy/artigowebagentica': typeof AcademyArtigowebagenticaRoute
   '/academy/': typeof AcademyIndexRoute
   '/admin/academy': typeof AuthenticatedAdminAcademyRoute
+  '/admin/apresentacao': typeof AuthenticatedAdminApresentacaoRoute
+  '/admin/clientes': typeof AuthenticatedAdminClientesRoute
   '/admin/design-system': typeof AuthenticatedAdminDesignSystemRoute
   '/admin/identidade-visual': typeof AuthenticatedAdminIdentidadeVisualRoute
   '/admin/projetos': typeof AuthenticatedAdminProjetosRoute
@@ -358,6 +395,7 @@ export interface FileRoutesByTo {
   '/TreinamentosPage': typeof TreinamentosPageRoute
   '/agendamento-confirmado': typeof AgendamentoConfirmadoRoute
   '/auth': typeof AuthRoute
+  '/cadastro': typeof CadastroRoute
   '/contato': typeof ContatoRoute
   '/cursoacessibilidade': typeof CursoacessibilidadeRoute
   '/cursogc': typeof CursogcRoute
@@ -375,10 +413,14 @@ export interface FileRoutesByTo {
   '/sobre': typeof SobreRoute
   '/unidade1curso': typeof Unidade1cursoRoute
   '/unidade2curso': typeof Unidade2cursoRoute
+  '/cliente': typeof AuthenticatedClienteRoute
+  '/minha-conta': typeof AuthenticatedMinhaContaRoute
   '/perfil': typeof AuthenticatedPerfilRoute
   '/academy/artigowebagentica': typeof AcademyArtigowebagenticaRoute
   '/academy': typeof AcademyIndexRoute
   '/admin/academy': typeof AuthenticatedAdminAcademyRoute
+  '/admin/apresentacao': typeof AuthenticatedAdminApresentacaoRoute
+  '/admin/clientes': typeof AuthenticatedAdminClientesRoute
   '/admin/design-system': typeof AuthenticatedAdminDesignSystemRoute
   '/admin/identidade-visual': typeof AuthenticatedAdminIdentidadeVisualRoute
   '/admin/projetos': typeof AuthenticatedAdminProjetosRoute
@@ -406,6 +448,7 @@ export interface FileRoutesById {
   '/TreinamentosPage': typeof TreinamentosPageRoute
   '/agendamento-confirmado': typeof AgendamentoConfirmadoRoute
   '/auth': typeof AuthRoute
+  '/cadastro': typeof CadastroRoute
   '/contato': typeof ContatoRoute
   '/cursoacessibilidade': typeof CursoacessibilidadeRoute
   '/cursogc': typeof CursogcRoute
@@ -424,10 +467,14 @@ export interface FileRoutesById {
   '/unidade1curso': typeof Unidade1cursoRoute
   '/unidade2curso': typeof Unidade2cursoRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
+  '/_authenticated/cliente': typeof AuthenticatedClienteRoute
+  '/_authenticated/minha-conta': typeof AuthenticatedMinhaContaRoute
   '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
   '/academy/artigowebagentica': typeof AcademyArtigowebagenticaRoute
   '/academy/': typeof AcademyIndexRoute
   '/_authenticated/admin/academy': typeof AuthenticatedAdminAcademyRoute
+  '/_authenticated/admin/apresentacao': typeof AuthenticatedAdminApresentacaoRoute
+  '/_authenticated/admin/clientes': typeof AuthenticatedAdminClientesRoute
   '/_authenticated/admin/design-system': typeof AuthenticatedAdminDesignSystemRoute
   '/_authenticated/admin/identidade-visual': typeof AuthenticatedAdminIdentidadeVisualRoute
   '/_authenticated/admin/projetos': typeof AuthenticatedAdminProjetosRoute
@@ -455,6 +502,7 @@ export interface FileRouteTypes {
     | '/TreinamentosPage'
     | '/agendamento-confirmado'
     | '/auth'
+    | '/cadastro'
     | '/contato'
     | '/cursoacessibilidade'
     | '/cursogc'
@@ -473,10 +521,14 @@ export interface FileRouteTypes {
     | '/unidade1curso'
     | '/unidade2curso'
     | '/admin'
+    | '/cliente'
+    | '/minha-conta'
     | '/perfil'
     | '/academy/artigowebagentica'
     | '/academy/'
     | '/admin/academy'
+    | '/admin/apresentacao'
+    | '/admin/clientes'
     | '/admin/design-system'
     | '/admin/identidade-visual'
     | '/admin/projetos'
@@ -502,6 +554,7 @@ export interface FileRouteTypes {
     | '/TreinamentosPage'
     | '/agendamento-confirmado'
     | '/auth'
+    | '/cadastro'
     | '/contato'
     | '/cursoacessibilidade'
     | '/cursogc'
@@ -519,10 +572,14 @@ export interface FileRouteTypes {
     | '/sobre'
     | '/unidade1curso'
     | '/unidade2curso'
+    | '/cliente'
+    | '/minha-conta'
     | '/perfil'
     | '/academy/artigowebagentica'
     | '/academy'
     | '/admin/academy'
+    | '/admin/apresentacao'
+    | '/admin/clientes'
     | '/admin/design-system'
     | '/admin/identidade-visual'
     | '/admin/projetos'
@@ -549,6 +606,7 @@ export interface FileRouteTypes {
     | '/TreinamentosPage'
     | '/agendamento-confirmado'
     | '/auth'
+    | '/cadastro'
     | '/contato'
     | '/cursoacessibilidade'
     | '/cursogc'
@@ -567,10 +625,14 @@ export interface FileRouteTypes {
     | '/unidade1curso'
     | '/unidade2curso'
     | '/_authenticated/admin'
+    | '/_authenticated/cliente'
+    | '/_authenticated/minha-conta'
     | '/_authenticated/perfil'
     | '/academy/artigowebagentica'
     | '/academy/'
     | '/_authenticated/admin/academy'
+    | '/_authenticated/admin/apresentacao'
+    | '/_authenticated/admin/clientes'
     | '/_authenticated/admin/design-system'
     | '/_authenticated/admin/identidade-visual'
     | '/_authenticated/admin/projetos'
@@ -598,6 +660,7 @@ export interface RootRouteChildren {
   TreinamentosPageRoute: typeof TreinamentosPageRoute
   AgendamentoConfirmadoRoute: typeof AgendamentoConfirmadoRoute
   AuthRoute: typeof AuthRoute
+  CadastroRoute: typeof CadastroRoute
   ContatoRoute: typeof ContatoRoute
   CursoacessibilidadeRoute: typeof CursoacessibilidadeRoute
   CursogcRoute: typeof CursogcRoute
@@ -742,6 +805,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/cadastro': {
+      id: '/cadastro'
+      path: '/cadastro'
+      fullPath: '/cadastro'
+      preLoaderRoute: typeof CadastroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contato': {
       id: '/contato'
       path: '/contato'
@@ -868,6 +938,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/cliente': {
+      id: '/_authenticated/cliente'
+      path: '/cliente'
+      fullPath: '/cliente'
+      preLoaderRoute: typeof AuthenticatedClienteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/minha-conta': {
+      id: '/_authenticated/minha-conta'
+      path: '/minha-conta'
+      fullPath: '/minha-conta'
+      preLoaderRoute: typeof AuthenticatedMinhaContaRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/perfil': {
       id: '/_authenticated/perfil'
       path: '/perfil'
@@ -901,6 +985,20 @@ declare module '@tanstack/react-router' {
       path: '/academy'
       fullPath: '/admin/academy'
       preLoaderRoute: typeof AuthenticatedAdminAcademyRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/apresentacao': {
+      id: '/_authenticated/admin/apresentacao'
+      path: '/apresentacao'
+      fullPath: '/admin/apresentacao'
+      preLoaderRoute: typeof AuthenticatedAdminApresentacaoRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/clientes': {
+      id: '/_authenticated/admin/clientes'
+      path: '/clientes'
+      fullPath: '/admin/clientes'
+      preLoaderRoute: typeof AuthenticatedAdminClientesRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/design-system': {
@@ -950,6 +1048,8 @@ declare module '@tanstack/react-router' {
 
 interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminAcademyRoute: typeof AuthenticatedAdminAcademyRoute
+  AuthenticatedAdminApresentacaoRoute: typeof AuthenticatedAdminApresentacaoRoute
+  AuthenticatedAdminClientesRoute: typeof AuthenticatedAdminClientesRoute
   AuthenticatedAdminDesignSystemRoute: typeof AuthenticatedAdminDesignSystemRoute
   AuthenticatedAdminIdentidadeVisualRoute: typeof AuthenticatedAdminIdentidadeVisualRoute
   AuthenticatedAdminProjetosRoute: typeof AuthenticatedAdminProjetosRoute
@@ -959,6 +1059,8 @@ interface AuthenticatedAdminRouteChildren {
 
 const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminAcademyRoute: AuthenticatedAdminAcademyRoute,
+  AuthenticatedAdminApresentacaoRoute: AuthenticatedAdminApresentacaoRoute,
+  AuthenticatedAdminClientesRoute: AuthenticatedAdminClientesRoute,
   AuthenticatedAdminDesignSystemRoute: AuthenticatedAdminDesignSystemRoute,
   AuthenticatedAdminIdentidadeVisualRoute:
     AuthenticatedAdminIdentidadeVisualRoute,
@@ -972,11 +1074,15 @@ const AuthenticatedAdminRouteWithChildren =
 
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
+  AuthenticatedClienteRoute: typeof AuthenticatedClienteRoute
+  AuthenticatedMinhaContaRoute: typeof AuthenticatedMinhaContaRoute
   AuthenticatedPerfilRoute: typeof AuthenticatedPerfilRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
+  AuthenticatedClienteRoute: AuthenticatedClienteRoute,
+  AuthenticatedMinhaContaRoute: AuthenticatedMinhaContaRoute,
   AuthenticatedPerfilRoute: AuthenticatedPerfilRoute,
 }
 
@@ -1001,6 +1107,7 @@ const rootRouteChildren: RootRouteChildren = {
   TreinamentosPageRoute: TreinamentosPageRoute,
   AgendamentoConfirmadoRoute: AgendamentoConfirmadoRoute,
   AuthRoute: AuthRoute,
+  CadastroRoute: CadastroRoute,
   ContatoRoute: ContatoRoute,
   CursoacessibilidadeRoute: CursoacessibilidadeRoute,
   CursogcRoute: CursogcRoute,

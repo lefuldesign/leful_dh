@@ -1,0 +1,43 @@
+import { z } from "zod";
+
+export const taskStatusSchema = z.enum(["todo", "doing", "done"]);
+export type TaskStatus = z.infer<typeof taskStatusSchema>;
+
+const safeUrl = z.string().max(2000).refine((v) => v === "" || /^https:\/\//.test(v) || v.startsWith("/"), "Use um endereço https.");
+export const slideSchema = z.object({
+  id: z.string().max(60),
+  title: z.string().max(300),
+  body: z.string().max(20000),
+  bg: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+  fg: z.string().regex(/^#[0-9a-fA-F]{6}$/),
+  imageUrl: safeUrl,
+  videoUrl: safeUrl,
+  shapes: z.array(z.enum(["triangle", "circle", "grid", "dots"])).max(4),
+  layout: z.enum(["left", "center"]),
+});
+export const slideDeckSchema = z.array(slideSchema).max(100);
+export type Slide = z.infer<typeof slideSchema>;
+
+/** Permite apenas formatação básica no texto dos slides. */
+export function sanitizeSlideHtml(html: string): string {
+  return html
+    .replace(/<(script|style|iframe|object|embed)[\s\S]*?<\/\1>/gi, "")
+    .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+    .replace(/javascript:/gi, "");
+}
+
+/** Converte links do YouTube/Vimeo em endereço incorporável. */
+export function embedVideoUrl(url: string): { kind: "iframe" | "video"; src: string } | null {
+  if (!url) return null;
+  const yt = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{6,})/);
+  if (yt) return { kind: "iframe", src: `https://www.youtube-nocookie.com/embed/${yt[1]}` };
+  const vm = url.match(/vimeo\.com\/(\d+)/);
+  if (vm) return { kind: "iframe", src: `https://player.vimeo.com/video/${vm[1]}` };
+  return { kind: "video", src: url };
+}
+
+export const taskColumns: { status: TaskStatus; label: string }[] = [
+  { status: "todo", label: "A fazer" },
+  { status: "doing", label: "Fazendo" },
+  { status: "done", label: "Feito" },
+];

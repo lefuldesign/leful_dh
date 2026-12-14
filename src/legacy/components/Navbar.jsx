@@ -57,20 +57,10 @@ function Navbar() {
                   <Link 
                     className="nav-link active me-2" 
                     style={{ color: '#FFFFFF' }} 
-                    to="/perfil"
-                    title="Acesse seu perfil"
+                    to="/minha-conta"
+                    title="Acesse sua conta"
                   >
-                    Meu Perfil
-                  </Link>
-                </li>
-                <li className="nav-item">
-                  <Link 
-                    className="nav-link active me-2" 
-                    style={{ color: '#FFFFFF' }} 
-                    to="/admin"
-                    title="Área administrativa"
-                  >
-                    Admin
+                    Minha conta
                   </Link>
                 </li>
                 <li className="nav-item">
@@ -90,7 +80,7 @@ function Navbar() {
                   className="nav-link active" 
                   style={{ color: '#FFFFFF' }} 
                   to="/auth" 
-                  title="Acessar área administrativa"
+                  title="Entrar na sua conta"
                 >
                   Login
                 </Link>

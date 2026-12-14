@@ -23,7 +23,8 @@ export function JanelasLanding() {
                 <div><dt>{courseInfo.totalUnits}</dt><dd>unidades</dd></div>
                 <div><dt>{totalLessons}</dt><dd>aulas</dd></div>
               </dl>
-              <a href="#unidades" className="btn btn-lg lf-btn-orange">Explorar as unidades</a>
+              <div className="d-flex flex-wrap gap-2"><Link to="/cadastro" className="btn btn-lg lf-btn-orange">Matricular-se gratuitamente</Link><a href="#unidades" className="btn btn-lg btn-outline-light">Explorar as unidades</a></div>
+              <p className="small mt-2 mb-0">Já é aluno? <Link to="/minha-conta" className="text-white">Acompanhe seu progresso</Link></p>
             </div>
             <div className="col-lg-5 text-center">
               <img src={cover.url} alt={`Capa do livro ${courseInfo.title}`} className="lf-course-cover" fetchPriority="high" />

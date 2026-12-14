@@ -29,6 +29,8 @@ function AdminLayout() {
             <Link to="/admin/servicos" className="nav-link" activeProps={{ className: "nav-link active" }}>Serviços</Link>
             <Link to="/admin/projetos" className="nav-link" activeProps={{ className: "nav-link active" }}>Projetos</Link>
             <Link to="/admin/academy" className="nav-link" activeProps={{ className: "nav-link active" }}>Academy</Link>
+            <Link to="/admin/clientes" className="nav-link" activeProps={{ className: "nav-link active" }}>Clientes e projetos</Link>
+            <Link to="/admin/apresentacao" className="nav-link" activeProps={{ className: "nav-link active" }}>Apresentação</Link>
             <Link to="/perfil" className="nav-link" activeProps={{ className: "nav-link active" }}>Meu perfil</Link>
           </nav>
           <div className="lf-divider-dots" aria-hidden="true"></div>

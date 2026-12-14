@@ -45,6 +45,101 @@ export type Database = {
         }
         Relationships: []
       }
+      client_projects: {
+        Row: {
+          client_id: string
+          created_at: string
+          description: string
+          due_date: string | null
+          id: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          client_id: string
+          created_at?: string
+          description?: string
+          due_date?: string | null
+          id?: string
+          title: string
+        }
+        Update: {
+          client_id?: string
+          created_at?: string
+          description?: string
+          due_date?: string | null
+          id?: string
+          title?: string
+        }
+        Relationships: []
+      }
+      client_tasks: {
+        Row: {
+          created_at: string
+          due_date: string | null
+          id: string
+          notes: string
+          position: number
+          project_id: string
+          status: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          due_date?: string | null
+          id?: string
+          notes?: string
+          position?: number
+          project_id: string
+          status?: string
+          title: string
+        }
+        Update: {
+          created_at?: string
+          due_date?: string | null
+          id?: string
+          notes?: string
+          position?: number
+          project_id?: string
+          status?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "client_tasks_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "client_projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      enrollments: {
+        Row: {
+          course_slug: string
+          created_at: string
+          id: string
+          progress: NonNullable<Json>
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          course_slug: string
+          created_at?: string
+          id?: string
+          progress?: NonNullable<Json>
+          user_id: string
+        }
+        Update: {
+          course_slug?: string
+          created_at?: string
+          id?: string
+          progress?: NonNullable<Json>
+          user_id?: string
+        }
+        Relationships: []
+      }
       page_texts: {
         Row: {
           content: NonNullable<Json>
@@ -154,6 +249,28 @@ export type Database = {
         }
         Relationships: []
       }
+      slide_decks: {
+        Row: {
+          id: string
+          slides: NonNullable<Json>
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          slides?: NonNullable<Json>
+          title?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          slides?: NonNullable<Json>
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       user_roles: {
         Row: {
           id: string
@@ -187,7 +304,7 @@ export type Database = {
       }
     }
     Enums: {
-      app_role: "admin" | "visitor" | "student" | "instructor"
+      app_role: "admin" | "visitor" | "student" | "instructor" | "client"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -315,7 +432,7 @@ export type CompositeTypes<
 export const Constants = {
   public: {
     Enums: {
-      app_role: ["admin", "visitor", "student", "instructor"],
+      app_role: ["admin", "visitor", "student", "instructor", "client"],
     },
   },
 } as const

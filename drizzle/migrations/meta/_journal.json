@@ -22,6 +22,13 @@
       "when": 1797251056396,
       "tag": "0002_add_page_editorial_texts",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1797274679410,
+      "tag": "0003_student_client_slides",
+      "breakpoints": true
     }
   ]
 }

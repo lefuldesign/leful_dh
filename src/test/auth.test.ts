@@ -9,8 +9,8 @@ describe("Acesso à área administrativa", () => {
   });
 
   it("não aceita destino externo após o login", () => {
-    expect(getSafeRedirect("https://exemplo.com/roubo")).toBe("/admin");
-    expect(getSafeRedirect("//exemplo.com")).toBe("/admin");
+    expect(getSafeRedirect("https://exemplo.com/roubo")).toBe("/minha-conta");
+    expect(getSafeRedirect("//exemplo.com")).toBe("/minha-conta");
   });
 });
 
