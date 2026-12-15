@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { contentConfig, type ContentPage } from "./content-config";
+import { MEDIA_PREFIX } from "./media";
 
 export const pageSchema = z.enum(["servicos", "projetos", "academy"]);
 export const iconNames = [
@@ -18,6 +19,7 @@ export function isSafeLink(value: string, httpsOnly = false): boolean {
   if (/[\s\\\u0000-\u001f]/.test(value)) return false;
   if (!httpsOnly && /^#[a-zA-Z][a-zA-Z0-9_-]*$/.test(value)) return true;
   if (!httpsOnly && value.startsWith("/") && !value.startsWith("//")) return true;
+  if (value.startsWith(MEDIA_PREFIX) && !value.includes("..")) return true;
   try {
     const url = new URL(value);
     return url.protocol === "https:" && !url.username && !url.password;
@@ -106,6 +108,7 @@ export const saveContentSchema = z
     content: z.record(z.string(), z.unknown()),
     position: z.number().int().min(0).max(100000),
     published: z.boolean(),
+    restricted: z.boolean().default(false),
   })
   .transform((data) => ({
     ...data,

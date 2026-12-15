@@ -11,6 +11,8 @@ import {
   FaArrowRight,
 } from '@/legacy/components/FlatIcons';
 import { supabase } from '../integrations/supabase/client';
+import { useServerFn } from '@tanstack/react-start';
+import { sendContactMessage } from '@/lib/users.functions';
 import '../Styles/global.css';
 
 // 👇 Nome REAL da Edge Function publicada no Supabase.
@@ -33,6 +35,7 @@ export default function Contato() {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const errorSummaryRef = useRef(null);
+  const sendMessage = useServerFn(sendContactMessage);
 
   const validate = () => {
     const errs = {};
@@ -87,21 +90,23 @@ export default function Contato() {
   setErrors({});
 
   try {
-    // 👇 O SDK do Supabase envia automaticamente:
-    //    - header 'apikey' com a chave do cliente
-    //    - header 'Authorization: Bearer <chave>' quando não há usuário logado
-    const { data, error } = await supabase.functions.invoke(EDGE_FUNCTION_NAME, {
-      body: {
-        nome: formData.nome,
-        email: formData.email,
-        empresa: formData.empresa,
-        telefone: formData.telefone,
-        tipoDemanda: formData.tipoDemanda,
-        mensagem: formData.mensagem,
-      },
-    });
+    // 1) A mensagem fica registrada no painel (Mensagens), mesmo sem serviço de e-mail.
+    const payload = {
+      nome: formData.nome,
+      email: formData.email,
+      empresa: formData.empresa,
+      telefone: formData.telefone,
+      tipoDemanda: formData.tipoDemanda,
+      mensagem: formData.mensagem,
+    };
+    await sendMessage({ data: payload });
 
-    if (error) throw error;
+    // 2) Aviso por e-mail pelo serviço externo, quando estiver conectado; falhas aqui não perdem a mensagem.
+    try {
+      await supabase.functions.invoke(EDGE_FUNCTION_NAME, { body: payload });
+    } catch (mailError) {
+      console.warn('Aviso por e-mail não enviado:', mailError);
+    }
 
     setSubmitted(true);
   } catch (err) {

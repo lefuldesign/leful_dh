@@ -32,22 +32,42 @@ export async function listContent(
   page: ContentPage,
   onlyPublished: boolean,
 ) {
-  let query = client
-    .from(contentTables[page])
-    .select("id,section,content,position,published,updated_at")
-    .order("position")
-    .order("created_at")
-    .order("id");
-  if (onlyPublished) query = query.eq("published", true);
-  const { data, error } = await query;
-  if (error) throw new Error("Não foi possível carregar os conteúdos. Tente novamente.");
+  const fail = () => new Error("Não foi possível carregar os conteúdos. Tente novamente.");
+  let data: { id: string; section: string; content: Database["public"]["Tables"]["servicos"]["Row"]["content"]; position: number; published: boolean; updated_at: string; restricted: boolean }[];
+  if (page === "servicos") {
+    let query = client.from("servicos").select("id,section,content,position,published,updated_at").order("position").order("created_at").order("id");
+    if (onlyPublished) query = query.eq("published", true);
+    const result = await query;
+    if (result.error) throw fail();
+    data = result.data.map((row) => ({ ...row, restricted: false }));
+  } else {
+    let query = client.from(contentTables[page]).select("id,section,content,position,published,updated_at,restricted").order("position").order("created_at").order("id");
+    // A vitrine pública nunca lista itens reservados, mesmo para quem está conectado.
+    if (onlyPublished) query = query.eq("published", true).eq("restricted", false);
+    const result = await query;
+    if (result.error) throw fail();
+    data = result.data;
+  }
   const { data: texts, error: textsError } = await client
     .from("page_texts")
     .select("id,content,updated_at")
     .eq("page", page)
     .single();
   if (textsError) throw new Error("Não foi possível carregar os textos da página.");
-  return [{ ...texts, section: "pageCopy", position: 0, published: true }, ...data];
+  return [{ ...texts, section: "pageCopy", position: 0, published: true, restricted: false }, ...data];
+}
+
+/** Itens reservados que as regras de acesso deixam a pessoa conectada ver. */
+export async function listRestricted(client: SupabaseClient<Database>) {
+  const [projetos, academy] = await Promise.all([
+    client.from("projetos").select("id,section,content,position").eq("published", true).eq("restricted", true).order("position").order("id"),
+    client.from("academy_itens").select("id,section,content,position").eq("published", true).eq("restricted", true).order("position").order("id"),
+  ]);
+  if (projetos.error || academy.error) throw new Error("Não foi possível carregar os conteúdos reservados.");
+  return [
+    ...projetos.data.map((row) => ({ ...row, page: "projetos" as const })),
+    ...academy.data.map((row) => ({ ...row, page: "academy" as const })),
+  ];
 }
 
 export async function updatePageTexts(

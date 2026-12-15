@@ -65,7 +65,7 @@ function ClientsAdmin() {
       </div>
       {shown.length === 0 ? <p>Nenhum projeto ainda.</p> : shown.map((proj) => {
         const cli = data.clients.find((x) => x.id === proj.client_id);
-        return <div key={proj.id}><p className="small text-uppercase mb-0">{cli?.name || cli?.email}</p><TaskBoard project={proj} tasks={data.tasks.filter((t) => t.project_id === proj.id)} invalidate={[["admin-clients"]]} canDelete /></div>;
+        return <div key={proj.id}><p className="small text-uppercase mb-0">{cli?.name || cli?.email}</p><TaskBoard project={proj} tasks={data.tasks.filter((t) => t.project_id === proj.id)} files={data.files.filter((f) => f.project_id === proj.id)} invalidate={[["admin-clients"]]} canDelete /></div>;
       })}
     </main>
   );

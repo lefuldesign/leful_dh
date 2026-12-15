@@ -29,6 +29,13 @@
       "when": 1797274679410,
       "tag": "0003_student_client_slides",
       "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1797329637264,
+      "tag": "0004_lms_media_messages_restricted",
+      "breakpoints": true
     }
   ]
 }

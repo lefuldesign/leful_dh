@@ -21,6 +21,7 @@ export type Database = {
           id: string
           position: number
           published: boolean
+          restricted: boolean
           section: string
           updated_at: string
         }
@@ -31,6 +32,7 @@ export type Database = {
           id?: string
           position?: number
           published?: boolean
+          restricted?: boolean
           section: string
           updated_at?: string
         }
@@ -40,10 +42,47 @@ export type Database = {
           id?: string
           position?: number
           published?: boolean
+          restricted?: boolean
           section?: string
           updated_at?: string
         }
         Relationships: []
+      }
+      client_files: {
+        Row: {
+          created_at: string
+          file_path: string
+          id: string
+          project_id: string
+          size_bytes: number
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          file_path: string
+          id?: string
+          project_id: string
+          size_bytes?: number
+          title: string
+        }
+        Update: {
+          created_at?: string
+          file_path?: string
+          id?: string
+          project_id?: string
+          size_bytes?: number
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "client_files_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "client_projects"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       client_projects: {
         Row: {
@@ -75,6 +114,7 @@ export type Database = {
       }
       client_tasks: {
         Row: {
+          approved_at: string | null
           created_at: string
           due_date: string | null
           id: string
@@ -86,6 +126,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          approved_at?: string | null
           created_at?: string
           due_date?: string | null
           id?: string
@@ -96,6 +137,7 @@ export type Database = {
           title: string
         }
         Update: {
+          approved_at?: string | null
           created_at?: string
           due_date?: string | null
           id?: string
@@ -114,6 +156,203 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      contact_messages: {
+        Row: {
+          company: string
+          created_at: string
+          email: string
+          handled: boolean
+          id: string
+          message: string
+          name: string
+          phone: string
+          subject: string
+        }
+        ComputedFields: never
+        Insert: {
+          company?: string
+          created_at?: string
+          email: string
+          handled?: boolean
+          id?: string
+          message: string
+          name: string
+          phone?: string
+          subject?: string
+        }
+        Update: {
+          company?: string
+          created_at?: string
+          email?: string
+          handled?: boolean
+          id?: string
+          message?: string
+          name?: string
+          phone?: string
+          subject?: string
+        }
+        Relationships: []
+      }
+      course_lessons: {
+        Row: {
+          body: string
+          created_at: string
+          description: string
+          duration: string
+          id: string
+          kind: string
+          media_url: string
+          position: number
+          quiz: NonNullable<Json>
+          title: string
+          unit_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          body?: string
+          created_at?: string
+          description?: string
+          duration?: string
+          id?: string
+          kind?: string
+          media_url?: string
+          position?: number
+          quiz?: NonNullable<Json>
+          title: string
+          unit_id: string
+        }
+        Update: {
+          body?: string
+          created_at?: string
+          description?: string
+          duration?: string
+          id?: string
+          kind?: string
+          media_url?: string
+          position?: number
+          quiz?: NonNullable<Json>
+          title?: string
+          unit_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_lessons_unit_id_fkey"
+            columns: ["unit_id"]
+            isOneToOne: false
+            referencedRelation: "course_units"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      course_units: {
+        Row: {
+          activities: NonNullable<Json>
+          course_id: string
+          created_at: string
+          description: string
+          duration: string
+          id: string
+          lesson_count: number
+          objectives: NonNullable<Json>
+          position: number
+          slug: string
+          subtitle: string
+          title: string
+          topics: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          activities?: NonNullable<Json>
+          course_id: string
+          created_at?: string
+          description?: string
+          duration?: string
+          id?: string
+          lesson_count?: number
+          objectives?: NonNullable<Json>
+          position?: number
+          slug: string
+          subtitle?: string
+          title: string
+          topics?: NonNullable<Json>
+        }
+        Update: {
+          activities?: NonNullable<Json>
+          course_id?: string
+          created_at?: string
+          description?: string
+          duration?: string
+          id?: string
+          lesson_count?: number
+          objectives?: NonNullable<Json>
+          position?: number
+          slug?: string
+          subtitle?: string
+          title?: string
+          topics?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "course_units_course_id_fkey"
+            columns: ["course_id"]
+            isOneToOne: false
+            referencedRelation: "courses"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      courses: {
+        Row: {
+          accessibility: NonNullable<Json>
+          authors: string
+          cover_url: string
+          created_at: string
+          description: string
+          hours: number
+          id: string
+          institution: string
+          position: number
+          published: boolean
+          slug: string
+          subtitle: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          accessibility?: NonNullable<Json>
+          authors?: string
+          cover_url?: string
+          created_at?: string
+          description?: string
+          hours?: number
+          id?: string
+          institution?: string
+          position?: number
+          published?: boolean
+          slug: string
+          subtitle?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          accessibility?: NonNullable<Json>
+          authors?: string
+          cover_url?: string
+          created_at?: string
+          description?: string
+          hours?: number
+          id?: string
+          institution?: string
+          position?: number
+          published?: boolean
+          slug?: string
+          subtitle?: string
+          title?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
       enrollments: {
         Row: {
@@ -194,6 +433,7 @@ export type Database = {
           id: string
           position: number
           published: boolean
+          restricted: boolean
           section: string
           updated_at: string
         }
@@ -204,6 +444,7 @@ export type Database = {
           id?: string
           position?: number
           published?: boolean
+          restricted?: boolean
           section: string
           updated_at?: string
         }
@@ -213,6 +454,7 @@ export type Database = {
           id?: string
           position?: number
           published?: boolean
+          restricted?: boolean
           section?: string
           updated_at?: string
         }
@@ -295,6 +537,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      can_view_restricted: { Args: { _user_id: string }; Returns: boolean }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

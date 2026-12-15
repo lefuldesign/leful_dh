@@ -14,7 +14,7 @@ import {
 } from '@/legacy/components/FlatIcons';
 import '../Styles/Academy.css';
 
-function Academy({ content = {} }) {
+function Academy({ content = {}, courses = [] }) {
   const pageText = content.pageCopy?.[0] ?? {};
 
   // Publicações Reais extraídas do Currículo Lattes e Periódicos Qualis A
@@ -89,21 +89,23 @@ function Academy({ content = {} }) {
           </div>
         </section>
 
-        {/* Curso em destaque: Janelas para o Futuro */}
-        <section className="lf-featured-course" aria-labelledby="curso-destaque-heading">
-          <div className="container py-5">
-            <div className="row align-items-center g-4">
-              <div className="col-lg-8">
-                <p className="lf-kicker">Novo curso de extensão · 40 horas</p>
-                <h2 id="curso-destaque-heading">Janelas para o Futuro</h2>
-                <p className="mb-0">Acessibilidade digital e tecnologias para inclusão, em cinco unidades construídas a partir do livro de Renan Binda e Vania Ulbricht.</p>
-              </div>
-              <div className="col-lg-4 text-lg-end">
-                <Link to="/academy/janelas-para-o-futuro" className="btn btn-lg lf-btn-orange">Conhecer o curso</Link>
+        {/* Cursos publicados pelo painel */}
+        {courses.map((course, index) => (
+          <section className="lf-featured-course" key={course.id} aria-labelledby={`curso-${course.slug}-heading`}>
+            <div className="container py-5">
+              <div className="row align-items-center g-4">
+                <div className="col-lg-8">
+                  <p className="lf-kicker">{[index === 0 ? 'Curso de extensão' : 'Curso', course.hours ? `${course.hours} horas` : '', `${course.units.length} unidades`].filter(Boolean).join(' · ')}</p>
+                  <h2 id={`curso-${course.slug}-heading`}>{course.title}</h2>
+                  <p className="mb-0">{course.subtitle || course.description}</p>
+                </div>
+                <div className="col-lg-4 text-lg-end">
+                  <Link to={`/academy/cursos/${course.slug}`} className="btn btn-lg lf-btn-orange">Conhecer o curso</Link>
+                </div>
               </div>
             </div>
-          </div>
-        </section>
+          </section>
+        ))}
 
         <section className="lf-featured-course lf-featured-course--gc" aria-labelledby="curso-gc-heading">
           <div className="container py-5">

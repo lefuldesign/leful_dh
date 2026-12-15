@@ -47,6 +47,16 @@ function AdminDashboard() {
             { title:"Academy", to:"/admin/academy", description:"Publicações, livros, frameworks e vitrine de cursos e workshops." },
           ].map(item => <div className="col-lg-4" key={item.title}><article className="card h-100 lf-admin-card"><div className="card-body p-4 d-flex flex-column"><span className="small text-primary fw-bold mb-3">Conteúdo editorial</span><h3 className="h4 fw-bold">{item.title}</h3><p>{item.description}</p><Link to={item.to} className="btn btn-outline-primary mt-auto">Gerenciar {item.title}</Link></div></article></div>)}
         </div>
+        <div className="row g-4 mb-5">
+          {[
+            { title: "Cursos e aulas", to: "/admin/cursos", kicker: "Academy", description: "Crie cursos, unidades e aulas com vídeo, áudio, e-book, arquivos e quiz." },
+            { title: "Conversor de livros", to: "/admin/epub", kicker: "Livros digitais", description: "Transforme um documento Word em EPUB com capítulos, sumário e modelo de livro." },
+            { title: "Arquivos do site", to: "/admin/midias", kicker: "Biblioteca", description: "Envie imagens, vídeos, áudios e documentos e copie o endereço para usar." },
+            { title: "Mensagens", to: "/admin/mensagens", kicker: "Contato", description: "Leia e acompanhe o que chega pelo formulário de contato." },
+            { title: "Usuários e alunos", to: "/admin/usuarios", kicker: "Acessos", description: "Crie contas e defina administradores, clientes e visitantes convidados." },
+            { title: "Clientes e projetos", to: "/admin/clientes", kicker: "Trabalhos", description: "Quadros de tarefas, entregáveis e aprovação de etapas." },
+          ].map(item => <div className="col-md-6 col-lg-4" key={item.title}><article className="card h-100 lf-admin-card"><div className="card-body p-4 d-flex flex-column"><span className="small text-primary fw-bold mb-3">{item.kicker}</span><h3 className="h4 fw-bold">{item.title}</h3><p>{item.description}</p><Link to={item.to} className="btn btn-outline-primary mt-auto">Abrir {item.title}</Link></div></article></div>)}
+        </div>
         <div className="row g-4">
           <div className="col-lg-6">
             <article className="card h-100 shadow-sm lf-admin-card lf-corner">

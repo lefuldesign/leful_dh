@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
+import { MediaField } from "./MediaField";
 import { contentConfig, type ContentPage, type ContentField } from "@/lib/content-config";
 import {
   adminContentOptions,
@@ -90,6 +91,7 @@ export default function ContentManager({ page }: { page: ContentPage }) {
           Math.max(-10, ...rows.filter((r) => r.section === section).map((r) => r.position)) + 10,
         ),
       published: row?.published ?? false,
+      restricted: row?.restricted ?? false,
       ...(row ? { id: row.id } : {}),
     });
   };
@@ -186,6 +188,15 @@ export default function ContentManager({ page }: { page: ContentPage }) {
                               </option>
                             ))}
                           </select>
+                        ) : field.kind === "https" && /imagem|foto|capa|arquivo/i.test(field.label) ? (
+                          <MediaField
+                            id={id}
+                            hideLabel
+                            label={field.label}
+                            {...(/arquivo/i.test(field.label) ? {} : { accept: "image/*" })}
+                            value={value}
+                            onChange={(v) => update(field, v)}
+                          />
                         ) : (
                           <input
                             id={id}
@@ -219,6 +230,23 @@ export default function ContentManager({ page }: { page: ContentPage }) {
                         value={draft.position}
                         onChange={(e) => setDraft({ ...draft, position: Number(e.target.value) })}
                       />
+                    </div>
+                  )}
+                  {!selected.singleton && page !== "servicos" && (
+                    <div className="col-12">
+                      <div className="form-check">
+                        <input
+                          id="content-restricted"
+                          type="checkbox"
+                          className="form-check-input"
+                          checked={draft.restricted ?? false}
+                          onChange={(e) => setDraft({ ...draft, restricted: e.target.checked })}
+                        />
+                        <label htmlFor="content-restricted" className="form-check-label">
+                          Conteúdo reservado: sai do site público e fica visível só para visitantes
+                          convidados, clientes e administradores
+                        </label>
+                      </div>
                     </div>
                   )}
                   {!selected.singleton && (
@@ -327,6 +355,7 @@ export default function ContentManager({ page }: { page: ContentPage }) {
                     <span className={`badge ${row.published ? "bg-success" : "bg-secondary"}`}>
                       {row.published ? "Publicado" : "Rascunho"}
                     </span>
+                    {row.restricted && <span className="badge bg-dark ms-2">Reservado</span>}
                     {!section.singleton && (
                       <span className="small text-muted ms-3">Ordem: {row.position}</span>
                     )}

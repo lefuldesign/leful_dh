@@ -4,6 +4,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { SlideView } from "@/components/portal/SlideView";
 import { deckOptions, saveDeck } from "@/lib/portal.functions";
+import { MediaField } from "@/components/admin/MediaField";
 import type { Slide } from "@/lib/portal-validation";
 
 export const Route = createFileRoute("/_authenticated/admin/apresentacao")({
@@ -119,10 +120,8 @@ function SlidesEditor() {
           </fieldset>
           <label className="form-label small" htmlFor="sl-layout">Alinhamento</label>
           <select id="sl-layout" className="form-select mb-3" value={cur.layout} onChange={(e) => patch({ layout: e.target.value === "center" ? "center" : "left" })}><option value="left">À esquerda</option><option value="center">Centralizado</option></select>
-          <label className="form-label small" htmlFor="sl-img">Imagem (endereço https)</label>
-          <input id="sl-img" className="form-control mb-3" placeholder="https://…" value={cur.imageUrl} onChange={(e) => patch({ imageUrl: e.target.value.trim() })} />
-          <label className="form-label small" htmlFor="sl-vid">Vídeo (YouTube, Vimeo ou .mp4)</label>
-          <input id="sl-vid" className="form-control mb-3" placeholder="https://youtube.com/…" value={cur.videoUrl} onChange={(e) => patch({ videoUrl: e.target.value.trim() })} />
+          <div className="mb-3"><MediaField id="sl-img" label="Imagem" accept="image/*" value={cur.imageUrl} onChange={(imageUrl) => patch({ imageUrl })} /></div>
+          <div className="mb-3"><MediaField id="sl-vid" label="Vídeo (YouTube, Vimeo ou arquivo)" accept="video/*" value={cur.videoUrl} onChange={(videoUrl) => patch({ videoUrl })} /></div>
         </aside>
       </div>
     </main>

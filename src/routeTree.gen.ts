@@ -46,6 +46,7 @@ import { Route as Unidade1cursoRouteImport } from './routes/unidade1curso'
 import { Route as Unidade2cursoRouteImport } from './routes/unidade2curso'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedClienteRouteImport } from './routes/_authenticated/cliente'
+import { Route as AuthenticatedConteudosReservadosRouteImport } from './routes/_authenticated/conteudos-reservados'
 import { Route as AuthenticatedMinhaContaRouteImport } from './routes/_authenticated/minha-conta'
 import { Route as AuthenticatedPerfilRouteImport } from './routes/_authenticated/perfil'
 import { Route as AcademyIndexRouteImport } from './routes/academy.index'
@@ -57,12 +58,20 @@ import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authentic
 import { Route as AuthenticatedAdminAcademyRouteImport } from './routes/_authenticated/admin.academy'
 import { Route as AuthenticatedAdminApresentacaoRouteImport } from './routes/_authenticated/admin.apresentacao'
 import { Route as AuthenticatedAdminClientesRouteImport } from './routes/_authenticated/admin.clientes'
+import { Route as AuthenticatedAdminCursosRouteImport } from './routes/_authenticated/admin.cursos'
 import { Route as AuthenticatedAdminDesignSystemRouteImport } from './routes/_authenticated/admin.design-system'
+import { Route as AuthenticatedAdminEpubRouteImport } from './routes/_authenticated/admin.epub'
 import { Route as AuthenticatedAdminIdentidadeVisualRouteImport } from './routes/_authenticated/admin.identidade-visual'
+import { Route as AuthenticatedAdminMensagensRouteImport } from './routes/_authenticated/admin.mensagens'
+import { Route as AuthenticatedAdminMidiasRouteImport } from './routes/_authenticated/admin.midias'
 import { Route as AuthenticatedAdminProjetosRouteImport } from './routes/_authenticated/admin.projetos'
 import { Route as AuthenticatedAdminServicosRouteImport } from './routes/_authenticated/admin.servicos'
+import { Route as AuthenticatedAdminUsuariosRouteImport } from './routes/_authenticated/admin.usuarios'
 import { Route as AcademyJanelasParaOFuturoIndexRouteImport } from './routes/academy.janelas-para-o-futuro.index'
 import { Route as AcademyJanelasParaOFuturoSlugRouteImport } from './routes/academy.janelas-para-o-futuro.$slug'
+import { Route as AcademyCursosCursoIndexRouteImport } from './routes/academy.cursos.$curso.index'
+import { Route as AcademyCursosCursoUnidadeRouteImport } from './routes/academy.cursos.$curso.$unidade'
+import { Route as ApiPublicMediaSplatRouteImport } from './routes/api/public/media/$'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -248,6 +257,12 @@ const AuthenticatedClienteRoute = AuthenticatedClienteRouteImport.update({
   path: '/cliente',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedConteudosReservadosRoute =
+  AuthenticatedConteudosReservadosRouteImport.update({
+    id: '/conteudos-reservados',
+    path: '/conteudos-reservados',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AuthenticatedMinhaContaRoute = AuthenticatedMinhaContaRouteImport.update({
   id: '/minha-conta',
   path: '/minha-conta',
@@ -308,16 +323,39 @@ const AuthenticatedAdminClientesRoute =
     path: '/clientes',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminCursosRoute =
+  AuthenticatedAdminCursosRouteImport.update({
+    id: '/cursos',
+    path: '/cursos',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminDesignSystemRoute =
   AuthenticatedAdminDesignSystemRouteImport.update({
     id: '/design-system',
     path: '/design-system',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminEpubRoute = AuthenticatedAdminEpubRouteImport.update({
+  id: '/epub',
+  path: '/epub',
+  getParentRoute: () => AuthenticatedAdminRoute,
+} as any)
 const AuthenticatedAdminIdentidadeVisualRoute =
   AuthenticatedAdminIdentidadeVisualRouteImport.update({
     id: '/identidade-visual',
     path: '/identidade-visual',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminMensagensRoute =
+  AuthenticatedAdminMensagensRouteImport.update({
+    id: '/mensagens',
+    path: '/mensagens',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
+const AuthenticatedAdminMidiasRoute =
+  AuthenticatedAdminMidiasRouteImport.update({
+    id: '/midias',
+    path: '/midias',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
 const AuthenticatedAdminProjetosRoute =
@@ -332,6 +370,12 @@ const AuthenticatedAdminServicosRoute =
     path: '/servicos',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminUsuariosRoute =
+  AuthenticatedAdminUsuariosRouteImport.update({
+    id: '/usuarios',
+    path: '/usuarios',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AcademyJanelasParaOFuturoIndexRoute =
   AcademyJanelasParaOFuturoIndexRouteImport.update({
     id: '/academy/janelas-para-o-futuro/',
@@ -344,6 +388,22 @@ const AcademyJanelasParaOFuturoSlugRoute =
     path: '/academy/janelas-para-o-futuro/$slug',
     getParentRoute: () => rootRouteImport,
   } as any)
+const AcademyCursosCursoIndexRoute = AcademyCursosCursoIndexRouteImport.update({
+  id: '/academy/cursos/$curso/',
+  path: '/academy/cursos/$curso/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AcademyCursosCursoUnidadeRoute =
+  AcademyCursosCursoUnidadeRouteImport.update({
+    id: '/academy/cursos/$curso/$unidade',
+    path: '/academy/cursos/$curso/$unidade',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ApiPublicMediaSplatRoute = ApiPublicMediaSplatRouteImport.update({
+  id: '/api/public/media/$',
+  path: '/api/public/media/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -382,6 +442,7 @@ export interface FileRoutesByFullPath {
   '/unidade2curso': typeof Unidade2cursoRoute
   '/admin': typeof AuthenticatedAdminRouteWithChildren
   '/cliente': typeof AuthenticatedClienteRoute
+  '/conteudos-reservados': typeof AuthenticatedConteudosReservadosRoute
   '/minha-conta': typeof AuthenticatedMinhaContaRoute
   '/perfil': typeof AuthenticatedPerfilRoute
   '/academy/artigowebagentica': typeof AcademyArtigowebagenticaRoute
@@ -392,13 +453,21 @@ export interface FileRoutesByFullPath {
   '/admin/academy': typeof AuthenticatedAdminAcademyRoute
   '/admin/apresentacao': typeof AuthenticatedAdminApresentacaoRoute
   '/admin/clientes': typeof AuthenticatedAdminClientesRoute
+  '/admin/cursos': typeof AuthenticatedAdminCursosRoute
   '/admin/design-system': typeof AuthenticatedAdminDesignSystemRoute
+  '/admin/epub': typeof AuthenticatedAdminEpubRoute
   '/admin/identidade-visual': typeof AuthenticatedAdminIdentidadeVisualRoute
+  '/admin/mensagens': typeof AuthenticatedAdminMensagensRoute
+  '/admin/midias': typeof AuthenticatedAdminMidiasRoute
   '/admin/projetos': typeof AuthenticatedAdminProjetosRoute
   '/admin/servicos': typeof AuthenticatedAdminServicosRoute
+  '/admin/usuarios': typeof AuthenticatedAdminUsuariosRoute
   '/academy/janelas-para-o-futuro/$slug': typeof AcademyJanelasParaOFuturoSlugRoute
   '/admin/': typeof AuthenticatedAdminIndexRoute
   '/academy/janelas-para-o-futuro/': typeof AcademyJanelasParaOFuturoIndexRoute
+  '/academy/cursos/$curso/$unidade': typeof AcademyCursosCursoUnidadeRoute
+  '/api/public/media/$': typeof ApiPublicMediaSplatRoute
+  '/academy/cursos/$curso/': typeof AcademyCursosCursoIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -436,6 +505,7 @@ export interface FileRoutesByTo {
   '/unidade1curso': typeof Unidade1cursoRoute
   '/unidade2curso': typeof Unidade2cursoRoute
   '/cliente': typeof AuthenticatedClienteRoute
+  '/conteudos-reservados': typeof AuthenticatedConteudosReservadosRoute
   '/minha-conta': typeof AuthenticatedMinhaContaRoute
   '/perfil': typeof AuthenticatedPerfilRoute
   '/academy/artigowebagentica': typeof AcademyArtigowebagenticaRoute
@@ -446,13 +516,21 @@ export interface FileRoutesByTo {
   '/admin/academy': typeof AuthenticatedAdminAcademyRoute
   '/admin/apresentacao': typeof AuthenticatedAdminApresentacaoRoute
   '/admin/clientes': typeof AuthenticatedAdminClientesRoute
+  '/admin/cursos': typeof AuthenticatedAdminCursosRoute
   '/admin/design-system': typeof AuthenticatedAdminDesignSystemRoute
+  '/admin/epub': typeof AuthenticatedAdminEpubRoute
   '/admin/identidade-visual': typeof AuthenticatedAdminIdentidadeVisualRoute
+  '/admin/mensagens': typeof AuthenticatedAdminMensagensRoute
+  '/admin/midias': typeof AuthenticatedAdminMidiasRoute
   '/admin/projetos': typeof AuthenticatedAdminProjetosRoute
   '/admin/servicos': typeof AuthenticatedAdminServicosRoute
+  '/admin/usuarios': typeof AuthenticatedAdminUsuariosRoute
   '/academy/janelas-para-o-futuro/$slug': typeof AcademyJanelasParaOFuturoSlugRoute
   '/admin': typeof AuthenticatedAdminIndexRoute
   '/academy/janelas-para-o-futuro': typeof AcademyJanelasParaOFuturoIndexRoute
+  '/academy/cursos/$curso/$unidade': typeof AcademyCursosCursoUnidadeRoute
+  '/api/public/media/$': typeof ApiPublicMediaSplatRoute
+  '/academy/cursos/$curso': typeof AcademyCursosCursoIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -493,6 +571,7 @@ export interface FileRoutesById {
   '/unidade2curso': typeof Unidade2cursoRoute
   '/_authenticated/admin': typeof AuthenticatedAdminRouteWithChildren
   '/_authenticated/cliente': typeof AuthenticatedClienteRoute
+  '/_authenticated/conteudos-reservados': typeof AuthenticatedConteudosReservadosRoute
   '/_authenticated/minha-conta': typeof AuthenticatedMinhaContaRoute
   '/_authenticated/perfil': typeof AuthenticatedPerfilRoute
   '/academy/artigowebagentica': typeof AcademyArtigowebagenticaRoute
@@ -503,13 +582,21 @@ export interface FileRoutesById {
   '/_authenticated/admin/academy': typeof AuthenticatedAdminAcademyRoute
   '/_authenticated/admin/apresentacao': typeof AuthenticatedAdminApresentacaoRoute
   '/_authenticated/admin/clientes': typeof AuthenticatedAdminClientesRoute
+  '/_authenticated/admin/cursos': typeof AuthenticatedAdminCursosRoute
   '/_authenticated/admin/design-system': typeof AuthenticatedAdminDesignSystemRoute
+  '/_authenticated/admin/epub': typeof AuthenticatedAdminEpubRoute
   '/_authenticated/admin/identidade-visual': typeof AuthenticatedAdminIdentidadeVisualRoute
+  '/_authenticated/admin/mensagens': typeof AuthenticatedAdminMensagensRoute
+  '/_authenticated/admin/midias': typeof AuthenticatedAdminMidiasRoute
   '/_authenticated/admin/projetos': typeof AuthenticatedAdminProjetosRoute
   '/_authenticated/admin/servicos': typeof AuthenticatedAdminServicosRoute
+  '/_authenticated/admin/usuarios': typeof AuthenticatedAdminUsuariosRoute
   '/academy/janelas-para-o-futuro/$slug': typeof AcademyJanelasParaOFuturoSlugRoute
   '/_authenticated/admin/': typeof AuthenticatedAdminIndexRoute
   '/academy/janelas-para-o-futuro/': typeof AcademyJanelasParaOFuturoIndexRoute
+  '/academy/cursos/$curso/$unidade': typeof AcademyCursosCursoUnidadeRoute
+  '/api/public/media/$': typeof ApiPublicMediaSplatRoute
+  '/academy/cursos/$curso/': typeof AcademyCursosCursoIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -550,6 +637,7 @@ export interface FileRouteTypes {
     | '/unidade2curso'
     | '/admin'
     | '/cliente'
+    | '/conteudos-reservados'
     | '/minha-conta'
     | '/perfil'
     | '/academy/artigowebagentica'
@@ -560,13 +648,21 @@ export interface FileRouteTypes {
     | '/admin/academy'
     | '/admin/apresentacao'
     | '/admin/clientes'
+    | '/admin/cursos'
     | '/admin/design-system'
+    | '/admin/epub'
     | '/admin/identidade-visual'
+    | '/admin/mensagens'
+    | '/admin/midias'
     | '/admin/projetos'
     | '/admin/servicos'
+    | '/admin/usuarios'
     | '/academy/janelas-para-o-futuro/$slug'
     | '/admin/'
     | '/academy/janelas-para-o-futuro/'
+    | '/academy/cursos/$curso/$unidade'
+    | '/api/public/media/$'
+    | '/academy/cursos/$curso/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -604,6 +700,7 @@ export interface FileRouteTypes {
     | '/unidade1curso'
     | '/unidade2curso'
     | '/cliente'
+    | '/conteudos-reservados'
     | '/minha-conta'
     | '/perfil'
     | '/academy/artigowebagentica'
@@ -614,13 +711,21 @@ export interface FileRouteTypes {
     | '/admin/academy'
     | '/admin/apresentacao'
     | '/admin/clientes'
+    | '/admin/cursos'
     | '/admin/design-system'
+    | '/admin/epub'
     | '/admin/identidade-visual'
+    | '/admin/mensagens'
+    | '/admin/midias'
     | '/admin/projetos'
     | '/admin/servicos'
+    | '/admin/usuarios'
     | '/academy/janelas-para-o-futuro/$slug'
     | '/admin'
     | '/academy/janelas-para-o-futuro'
+    | '/academy/cursos/$curso/$unidade'
+    | '/api/public/media/$'
+    | '/academy/cursos/$curso'
   id:
     | '__root__'
     | '/'
@@ -660,6 +765,7 @@ export interface FileRouteTypes {
     | '/unidade2curso'
     | '/_authenticated/admin'
     | '/_authenticated/cliente'
+    | '/_authenticated/conteudos-reservados'
     | '/_authenticated/minha-conta'
     | '/_authenticated/perfil'
     | '/academy/artigowebagentica'
@@ -670,13 +776,21 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/academy'
     | '/_authenticated/admin/apresentacao'
     | '/_authenticated/admin/clientes'
+    | '/_authenticated/admin/cursos'
     | '/_authenticated/admin/design-system'
+    | '/_authenticated/admin/epub'
     | '/_authenticated/admin/identidade-visual'
+    | '/_authenticated/admin/mensagens'
+    | '/_authenticated/admin/midias'
     | '/_authenticated/admin/projetos'
     | '/_authenticated/admin/servicos'
+    | '/_authenticated/admin/usuarios'
     | '/academy/janelas-para-o-futuro/$slug'
     | '/_authenticated/admin/'
     | '/academy/janelas-para-o-futuro/'
+    | '/academy/cursos/$curso/$unidade'
+    | '/api/public/media/$'
+    | '/academy/cursos/$curso/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -722,6 +836,9 @@ export interface RootRouteChildren {
   AcademyIndexRoute: typeof AcademyIndexRoute
   AcademyJanelasParaOFuturoSlugRoute: typeof AcademyJanelasParaOFuturoSlugRoute
   AcademyJanelasParaOFuturoIndexRoute: typeof AcademyJanelasParaOFuturoIndexRoute
+  AcademyCursosCursoUnidadeRoute: typeof AcademyCursosCursoUnidadeRoute
+  ApiPublicMediaSplatRoute: typeof ApiPublicMediaSplatRoute
+  AcademyCursosCursoIndexRoute: typeof AcademyCursosCursoIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -985,6 +1102,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedClienteRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/conteudos-reservados': {
+      id: '/_authenticated/conteudos-reservados'
+      path: '/conteudos-reservados'
+      fullPath: '/conteudos-reservados'
+      preLoaderRoute: typeof AuthenticatedConteudosReservadosRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/minha-conta': {
       id: '/_authenticated/minha-conta'
       path: '/minha-conta'
@@ -1062,6 +1186,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminClientesRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/cursos': {
+      id: '/_authenticated/admin/cursos'
+      path: '/cursos'
+      fullPath: '/admin/cursos'
+      preLoaderRoute: typeof AuthenticatedAdminCursosRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/design-system': {
       id: '/_authenticated/admin/design-system'
       path: '/design-system'
@@ -1069,11 +1200,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminDesignSystemRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/epub': {
+      id: '/_authenticated/admin/epub'
+      path: '/epub'
+      fullPath: '/admin/epub'
+      preLoaderRoute: typeof AuthenticatedAdminEpubRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/identidade-visual': {
       id: '/_authenticated/admin/identidade-visual'
       path: '/identidade-visual'
       fullPath: '/admin/identidade-visual'
       preLoaderRoute: typeof AuthenticatedAdminIdentidadeVisualRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/mensagens': {
+      id: '/_authenticated/admin/mensagens'
+      path: '/mensagens'
+      fullPath: '/admin/mensagens'
+      preLoaderRoute: typeof AuthenticatedAdminMensagensRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
+    '/_authenticated/admin/midias': {
+      id: '/_authenticated/admin/midias'
+      path: '/midias'
+      fullPath: '/admin/midias'
+      preLoaderRoute: typeof AuthenticatedAdminMidiasRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
     '/_authenticated/admin/projetos': {
@@ -1090,6 +1242,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminServicosRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/usuarios': {
+      id: '/_authenticated/admin/usuarios'
+      path: '/usuarios'
+      fullPath: '/admin/usuarios'
+      preLoaderRoute: typeof AuthenticatedAdminUsuariosRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/academy/janelas-para-o-futuro/': {
       id: '/academy/janelas-para-o-futuro/'
       path: '/academy/janelas-para-o-futuro'
@@ -1104,6 +1263,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AcademyJanelasParaOFuturoSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/academy/cursos/$curso/': {
+      id: '/academy/cursos/$curso/'
+      path: '/academy/cursos/$curso'
+      fullPath: '/academy/cursos/$curso/'
+      preLoaderRoute: typeof AcademyCursosCursoIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/academy/cursos/$curso/$unidade': {
+      id: '/academy/cursos/$curso/$unidade'
+      path: '/academy/cursos/$curso/$unidade'
+      fullPath: '/academy/cursos/$curso/$unidade'
+      preLoaderRoute: typeof AcademyCursosCursoUnidadeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/public/media/$': {
+      id: '/api/public/media/$'
+      path: '/api/public/media/$'
+      fullPath: '/api/public/media/$'
+      preLoaderRoute: typeof ApiPublicMediaSplatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -1111,10 +1291,15 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminAcademyRoute: typeof AuthenticatedAdminAcademyRoute
   AuthenticatedAdminApresentacaoRoute: typeof AuthenticatedAdminApresentacaoRoute
   AuthenticatedAdminClientesRoute: typeof AuthenticatedAdminClientesRoute
+  AuthenticatedAdminCursosRoute: typeof AuthenticatedAdminCursosRoute
   AuthenticatedAdminDesignSystemRoute: typeof AuthenticatedAdminDesignSystemRoute
+  AuthenticatedAdminEpubRoute: typeof AuthenticatedAdminEpubRoute
   AuthenticatedAdminIdentidadeVisualRoute: typeof AuthenticatedAdminIdentidadeVisualRoute
+  AuthenticatedAdminMensagensRoute: typeof AuthenticatedAdminMensagensRoute
+  AuthenticatedAdminMidiasRoute: typeof AuthenticatedAdminMidiasRoute
   AuthenticatedAdminProjetosRoute: typeof AuthenticatedAdminProjetosRoute
   AuthenticatedAdminServicosRoute: typeof AuthenticatedAdminServicosRoute
+  AuthenticatedAdminUsuariosRoute: typeof AuthenticatedAdminUsuariosRoute
   AuthenticatedAdminIndexRoute: typeof AuthenticatedAdminIndexRoute
 }
 
@@ -1122,11 +1307,16 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminAcademyRoute: AuthenticatedAdminAcademyRoute,
   AuthenticatedAdminApresentacaoRoute: AuthenticatedAdminApresentacaoRoute,
   AuthenticatedAdminClientesRoute: AuthenticatedAdminClientesRoute,
+  AuthenticatedAdminCursosRoute: AuthenticatedAdminCursosRoute,
   AuthenticatedAdminDesignSystemRoute: AuthenticatedAdminDesignSystemRoute,
+  AuthenticatedAdminEpubRoute: AuthenticatedAdminEpubRoute,
   AuthenticatedAdminIdentidadeVisualRoute:
     AuthenticatedAdminIdentidadeVisualRoute,
+  AuthenticatedAdminMensagensRoute: AuthenticatedAdminMensagensRoute,
+  AuthenticatedAdminMidiasRoute: AuthenticatedAdminMidiasRoute,
   AuthenticatedAdminProjetosRoute: AuthenticatedAdminProjetosRoute,
   AuthenticatedAdminServicosRoute: AuthenticatedAdminServicosRoute,
+  AuthenticatedAdminUsuariosRoute: AuthenticatedAdminUsuariosRoute,
   AuthenticatedAdminIndexRoute: AuthenticatedAdminIndexRoute,
 }
 
@@ -1136,6 +1326,7 @@ const AuthenticatedAdminRouteWithChildren =
 interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRouteWithChildren
   AuthenticatedClienteRoute: typeof AuthenticatedClienteRoute
+  AuthenticatedConteudosReservadosRoute: typeof AuthenticatedConteudosReservadosRoute
   AuthenticatedMinhaContaRoute: typeof AuthenticatedMinhaContaRoute
   AuthenticatedPerfilRoute: typeof AuthenticatedPerfilRoute
 }
@@ -1143,6 +1334,7 @@ interface AuthenticatedRouteRouteChildren {
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRouteWithChildren,
   AuthenticatedClienteRoute: AuthenticatedClienteRoute,
+  AuthenticatedConteudosReservadosRoute: AuthenticatedConteudosReservadosRoute,
   AuthenticatedMinhaContaRoute: AuthenticatedMinhaContaRoute,
   AuthenticatedPerfilRoute: AuthenticatedPerfilRoute,
 }
@@ -1193,6 +1385,9 @@ const rootRouteChildren: RootRouteChildren = {
   AcademyIndexRoute: AcademyIndexRoute,
   AcademyJanelasParaOFuturoSlugRoute: AcademyJanelasParaOFuturoSlugRoute,
   AcademyJanelasParaOFuturoIndexRoute: AcademyJanelasParaOFuturoIndexRoute,
+  AcademyCursosCursoUnidadeRoute: AcademyCursosCursoUnidadeRoute,
+  ApiPublicMediaSplatRoute: ApiPublicMediaSplatRoute,
+  AcademyCursosCursoIndexRoute: AcademyCursosCursoIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

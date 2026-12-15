@@ -4,6 +4,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { requireContentAdmin } from "./content.server";
 import { slideDeckSchema, taskStatusSchema } from "./portal-validation";
+import { CLIENT_BUCKET } from "./media";
 import type { Json } from "@/integrations/supabase/types";
 
 export const getMyAccount = createServerFn({ method: "GET" })
@@ -17,21 +18,27 @@ export const getMyAccount = createServerFn({ method: "GET" })
     ]);
     const projectIds = (projects.data ?? []).map((p) => p.id);
     const tasks = projectIds.length
-      ? await sb.from("client_tasks").select("id,project_id,title,notes,status,due_date,position").in("project_id", projectIds).order("position").order("created_at")
+      ? await sb.from("client_tasks").select("id,project_id,title,notes,status,due_date,position,approved_at").in("project_id", projectIds).order("position").order("created_at")
+      : { data: [] };
+    const files = projectIds.length
+      ? await sb.from("client_files").select("id,project_id,title,size_bytes,created_at").in("project_id", projectIds).order("created_at", { ascending: false })
       : { data: [] };
     return {
       roles: (roles.data ?? []).map((r) => String(r.role)),
       enrollments: (enrollments.data ?? []).map((e) => ({ ...e, progress: Array.isArray(e.progress) ? e.progress.map(String) : [] })),
       projects: projects.data ?? [],
       tasks: tasks.data ?? [],
+      files: files.data ?? [],
     };
   });
 export const myAccountOptions = queryOptions({ queryKey: ["my-account"], queryFn: () => getMyAccount() });
 
 export const enrollCourse = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator((d: unknown) => z.object({ slug: z.literal("janelas-para-o-futuro") }).parse(d))
+  .inputValidator((d: unknown) => z.object({ slug: z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/).max(80) }).parse(d))
   .handler(async ({ context, data }) => {
+    const { data: course } = await context.supabase.from("courses").select("id").eq("slug", data.slug).eq("published", true).maybeSingle();
+    if (!course) throw new Error("Este curso não está disponível para matrícula.");
     const { error } = await context.supabase.from("enrollments").upsert({ user_id: context.userId, course_slug: data.slug }, { onConflict: "user_id,course_slug", ignoreDuplicates: true });
     if (error) throw new Error("Não foi possível concluir a matrícula.");
     return true;
@@ -50,7 +57,7 @@ export const moveTask = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => z.object({ id: z.string().uuid(), status: taskStatusSchema }).parse(d))
   .handler(async ({ context, data }) => {
-    const { error } = await context.supabase.from("client_tasks").update({ status: data.status }).eq("id", data.id);
+    const { error } = await context.supabase.from("client_tasks").update({ status: data.status, ...(data.status === "done" ? {} : { approved_at: null }) }).eq("id", data.id);
     if (error) throw new Error("Não foi possível mover a tarefa.");
     return true;
   });
@@ -64,7 +71,53 @@ export const addTask = createServerFn({ method: "POST" })
     return true;
   });
 
+/** O cliente (ou a administração) aprova formalmente uma etapa concluída. */
+export const approveTask = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
+  .handler(async ({ context, data }) => {
+    const { data: rows, error } = await context.supabase.from("client_tasks").update({ approved_at: new Date().toISOString() }).eq("id", data.id).eq("status", "done").select("id");
+    if (error || rows.length !== 1) throw new Error("Só é possível aprovar etapas concluídas.");
+    return true;
+  });
+
+/** Link temporário de download; só para quem as regras de acesso deixam ver o arquivo. */
+export const getClientFileUrl = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
+  .handler(async ({ context, data }) => {
+    const { data: file } = await context.supabase.from("client_files").select("file_path,title").eq("id", data.id).maybeSingle();
+    if (!file) throw new Error("Arquivo não encontrado.");
+    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    const { data: signed, error } = await supabaseAdmin.storage.from(CLIENT_BUCKET).createSignedUrl(file.file_path, 300, { download: true });
+    if (error || !signed?.signedUrl) throw new Error("Não foi possível preparar o download.");
+    return { url: signed.signedUrl };
+  });
+
 /* ---------- Admin ---------- */
+export const registerClientFile = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => z.object({ projectId: z.string().uuid(), title: z.string().trim().min(1).max(200), path: z.string().max(300), size: z.number().int().min(0) }).parse(d))
+  .handler(async ({ context, data }) => {
+    await requireContentAdmin(context.supabase, context.userId);
+    if (!data.path.startsWith(`${data.projectId}/`) || data.path.includes("..")) throw new Error("Arquivo inválido.");
+    const { error } = await context.supabase.from("client_files").insert({ project_id: data.projectId, title: data.title, file_path: data.path, size_bytes: data.size });
+    if (error) throw new Error("Não foi possível registrar o arquivo.");
+    return true;
+  });
+
+export const deleteClientFile = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d: unknown) => z.object({ id: z.string().uuid() }).parse(d))
+  .handler(async ({ context, data }) => {
+    await requireContentAdmin(context.supabase, context.userId);
+    const { data: rows, error } = await context.supabase.from("client_files").delete().eq("id", data.id).select("file_path");
+    const path = rows?.[0]?.file_path;
+    if (error || !path) throw new Error("Não foi possível excluir o arquivo.");
+    await context.supabase.storage.from(CLIENT_BUCKET).remove([path]);
+    return true;
+  });
+
 export const listClients = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
@@ -78,8 +131,9 @@ export const listClients = createServerFn({ method: "GET" })
     }));
     const { data: projects } = await supabaseAdmin.from("client_projects").select("id,client_id,title,description,due_date").order("created_at", { ascending: false });
     const pIds = (projects ?? []).map((p) => p.id);
-    const { data: tasks } = pIds.length ? await supabaseAdmin.from("client_tasks").select("id,project_id,title,notes,status,due_date,position").in("project_id", pIds).order("position") : { data: [] };
-    return { clients, projects: projects ?? [], tasks: tasks ?? [] };
+    const { data: tasks } = pIds.length ? await supabaseAdmin.from("client_tasks").select("id,project_id,title,notes,status,due_date,position,approved_at").in("project_id", pIds).order("position") : { data: [] };
+    const { data: files } = pIds.length ? await supabaseAdmin.from("client_files").select("id,project_id,title,size_bytes,created_at").in("project_id", pIds).order("created_at", { ascending: false }) : { data: [] };
+    return { clients, projects: projects ?? [], tasks: tasks ?? [], files: files ?? [] };
   });
 export const adminClientsOptions = queryOptions({ queryKey: ["admin-clients"], queryFn: () => listClients() });
 

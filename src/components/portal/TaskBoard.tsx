@@ -1,17 +1,25 @@
 import { useState, type FormEvent } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { addTask, deleteTask, moveTask } from "@/lib/portal.functions";
+import { addTask, approveTask, deleteClientFile, deleteTask, getClientFileUrl, moveTask, registerClientFile } from "@/lib/portal.functions";
+import { supabase } from "@/integrations/supabase/client";
+import { CLIENT_BUCKET, formatBytes, uploadPath } from "@/lib/media";
 import { taskColumns, type TaskStatus } from "@/lib/portal-validation";
 
-type Task = { id: string; project_id: string; title: string; notes: string; status: string; due_date: string | null };
+type Task = { id: string; project_id: string; title: string; notes: string; status: string; due_date: string | null; approved_at?: string | null };
+type ProjectFile = { id: string; project_id: string; title: string; size_bytes: number; created_at: string };
 type Project = { id: string; title: string; description: string; due_date: string | null };
 
-export function TaskBoard({ project, tasks, invalidate, canDelete = false }: { project: Project; tasks: Task[]; invalidate: string[][]; canDelete?: boolean }) {
+export function TaskBoard({ project, tasks, files = [], invalidate, canDelete = false }: { project: Project; tasks: Task[]; files?: ProjectFile[]; invalidate: string[][]; canDelete?: boolean }) {
   const qc = useQueryClient();
   const move = useServerFn(moveTask);
   const add = useServerFn(addTask);
   const remove = useServerFn(deleteTask);
+  const approve = useServerFn(approveTask);
+  const fileUrl = useServerFn(getClientFileUrl);
+  const registerFile = useServerFn(registerClientFile);
+  const removeFile = useServerFn(deleteClientFile);
+  const [uploading, setUploading] = useState(false);
   const [title, setTitle] = useState("");
   const [dueDate, setDueDate] = useState("");
   const [error, setError] = useState("");
@@ -25,6 +33,20 @@ export function TaskBoard({ project, tasks, invalidate, canDelete = false }: { p
     if (!title.trim()) return;
     await run(() => add({ data: { projectId: project.id, title, notes: "", dueDate: dueDate || null } }));
     setTitle(""); setDueDate("");
+  }
+
+  async function download(id: string) {
+    setError("");
+    try { const { url } = await fileUrl({ data: { id } }); window.location.assign(url); }
+    catch (e) { setError(e instanceof Error ? e.message : "Não foi possível baixar o arquivo."); }
+  }
+  async function upload(file: File) {
+    setUploading(true);
+    const path = uploadPath(file.name, Date.now(), project.id);
+    const { error: upErr } = await supabase.storage.from(CLIENT_BUCKET).upload(path, file, { contentType: file.type || "application/octet-stream" });
+    if (upErr) setError("Não foi possível enviar o arquivo (até 100 MB).");
+    else await run(() => registerFile({ data: { projectId: project.id, title: file.name.slice(0, 200), path, size: file.size } }));
+    setUploading(false);
   }
 
   return (
@@ -52,7 +74,9 @@ export function TaskBoard({ project, tasks, invalidate, canDelete = false }: { p
                   {ci > 0 && <button type="button" className="btn btn-sm btn-outline-secondary" onClick={() => void run(() => move({ data: { id: t.id, status: taskColumns[ci - 1]!.status as TaskStatus } }))}>← {taskColumns[ci - 1]!.label}</button>}
                   {ci < 2 && <button type="button" className="btn btn-sm btn-outline-primary" onClick={() => void run(() => move({ data: { id: t.id, status: taskColumns[ci + 1]!.status as TaskStatus } }))}>{taskColumns[ci + 1]!.label} →</button>}
                   {canDelete && <button type="button" className="btn btn-sm btn-link text-danger" onClick={() => void run(() => remove({ data: { id: t.id } }))}>Excluir</button>}
+                  {col.status === "done" && !t.approved_at && <button type="button" className="btn btn-sm btn-dark" onClick={() => void run(() => approve({ data: { id: t.id } }))}>Aprovar etapa</button>}
                 </div>
+                {t.approved_at && <p className="small fw-semibold text-success mt-1 mb-0">Etapa aprovada em {new Date(t.approved_at).toLocaleDateString("pt-BR")}</p>}
               </article>
             ))}
           </div>
@@ -63,6 +87,26 @@ export function TaskBoard({ project, tasks, invalidate, canDelete = false }: { p
         <div className="col-md-3"><label className="visually-hidden" htmlFor={`nd-${project.id}`}>Prazo</label><input id={`nd-${project.id}`} type="date" className="form-control" value={dueDate} onChange={(e) => setDueDate(e.target.value)} /></div>
         <div className="col-md-2"><button className="btn lf-btn-orange w-100" type="submit">Adicionar</button></div>
       </form>
+      <div className="mt-4" aria-label={`Entregáveis de ${project.title}`} role="group">
+        <h3 className="h6 text-uppercase">Entregáveis e documentos</h3>
+        {files.length === 0 ? <p className="small text-muted mb-2">Nenhum arquivo disponível ainda.</p> : (
+          <ul className="list-unstyled mb-2">
+            {files.map((f) => (
+              <li key={f.id} className="d-flex flex-wrap align-items-center gap-2 py-1 border-bottom">
+                <span className="flex-grow-1">{f.title} <small className="text-muted">· {formatBytes(f.size_bytes)} · {new Date(f.created_at).toLocaleDateString("pt-BR")}</small></span>
+                <button type="button" className="btn btn-sm btn-outline-primary" onClick={() => void download(f.id)}>Baixar</button>
+                {canDelete && <button type="button" className="btn btn-sm btn-link text-danger" onClick={() => void run(() => removeFile({ data: { id: f.id } }))} aria-label={`Excluir arquivo ${f.title}`}>Excluir</button>}
+              </li>
+            ))}
+          </ul>
+        )}
+        {canDelete && (
+          <label className={`btn btn-sm btn-outline-dark mb-0${uploading ? " disabled" : ""}`}>
+            {uploading ? "Enviando…" : "Enviar entregável"}
+            <input type="file" className="visually-hidden" disabled={uploading} aria-label={`Enviar entregável para ${project.title}`} onChange={(e) => { const file = e.target.files?.[0]; e.target.value = ""; if (file) void upload(file); }} />
+          </label>
+        )}
+      </div>
       {error && <p role="alert" className="text-danger mt-2">{error}</p>}
     </section>
   );

@@ -39,7 +39,7 @@ function ClientPage() {
         {data.projects.length === 0 ? (
           <p>Ainda não há projetos vinculados à sua conta. <Link to="/contato">Fale com a LeFul</Link> para iniciar um.</p>
         ) : data.projects.map((p) => (
-          <TaskBoard key={p.id} project={p} tasks={data.tasks.filter((t) => t.project_id === p.id)} invalidate={[["my-account"]]} />
+          <TaskBoard key={p.id} project={p} tasks={data.tasks.filter((t) => t.project_id === p.id)} files={data.files.filter((f) => f.project_id === p.id)} invalidate={[["my-account"]]} />
         ))}
         <p className="mt-4"><Link to="/contato">Precisa de algo novo? Envie uma solicitação</Link></p>
       </div>

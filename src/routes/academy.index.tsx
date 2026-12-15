@@ -1,11 +1,12 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { publicContentOptions, groupContent } from "@/lib/content.functions";
+import { publicCoursesOptions } from "@/lib/course.functions";
 import { ContentError, ContentNotFound } from "@/components/admin/ContentError";
 import { createFileRoute } from "@tanstack/react-router";
 import Page from "@/legacy/pages/Academy.jsx";
 
 export const Route = createFileRoute("/academy/")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(publicContentOptions("academy")),
+  loader: ({ context }) => Promise.all([context.queryClient.ensureQueryData(publicContentOptions("academy")), context.queryClient.ensureQueryData(publicCoursesOptions)]),
   errorComponent: ContentError,
   notFoundComponent: ContentNotFound,
   head: () => ({
@@ -23,5 +24,6 @@ export const Route = createFileRoute("/academy/")({
 
 function AcademyPage() {
   const { data } = useSuspenseQuery(publicContentOptions("academy"));
-  return <Page content={groupContent(data)} />;
+  const { data: courses } = useSuspenseQuery(publicCoursesOptions);
+  return <Page content={groupContent(data)} courses={courses} />;
 }

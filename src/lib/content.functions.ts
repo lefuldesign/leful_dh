@@ -6,6 +6,7 @@ import {
   contentTables,
   createPublicContentClient,
   listContent,
+  listRestricted,
   requireContentAdmin,
   updatePageTexts,
 } from "./content.server";
@@ -56,9 +57,16 @@ export const saveContent = createServerFn({ method: "POST" })
       position: data.position,
       published: data.published,
     };
-    const table = context.supabase.from(contentTables[data.page]);
-    const query = data.id ? table.update(values).eq("id", data.id) : table.insert(values);
-    const { data: row, error } = await query.select("id").single();
+    let result;
+    if (data.page === "servicos") {
+      const table = context.supabase.from("servicos");
+      result = await (data.id ? table.update(values).eq("id", data.id) : table.insert(values)).select("id").single();
+    } else {
+      const table = context.supabase.from(contentTables[data.page]);
+      const full = { ...values, restricted: data.restricted };
+      result = await (data.id ? table.update(full).eq("id", data.id) : table.insert(full)).select("id").single();
+    }
+    const { data: row, error } = result;
     if (error) throw new Error("Não foi possível salvar o conteúdo.");
     return row;
   });
@@ -82,6 +90,10 @@ export const deleteContent = createServerFn({ method: "POST" })
     if (error || rows.length !== 1) throw new Error("Não foi possível excluir o conteúdo.");
     return { deleted: true };
   });
+export const getRestrictedContent = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => listRestricted(context.supabase));
+export const restrictedContentOptions = queryOptions({ queryKey: ["restricted-content"], queryFn: () => getRestrictedContent(), staleTime: 0 });
 export const publicContentOptions = (page: ContentPage) =>
   queryOptions({
     queryKey: ["public-content", page],

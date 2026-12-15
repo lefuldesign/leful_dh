@@ -1,17 +1,8 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { JanelasLanding } from "@/legacy/course/JanelasCurso";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
-const desc = "Curso de extensão de 40 horas sobre acessibilidade digital e tecnologias para inclusão, baseado no livro de Renan Binda e Vania Ulbricht.";
+// Endereço antigo do curso: encaminha de forma permanente à página gerada pelo painel.
 export const Route = createFileRoute("/academy/janelas-para-o-futuro/")({
-  head: () => ({
-    meta: [
-      { title: "Janelas para o Futuro | LeFul Academy" },
-      { name: "description", content: desc },
-      { property: "og:title", content: "Janelas para o Futuro | LeFul Academy" },
-      { property: "og:description", content: desc },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: JanelasLanding,
+  beforeLoad: () => {
+    throw redirect({ to: "/academy/cursos/$curso", params: { curso: "janelas-para-o-futuro" }, statusCode: 301 });
+  },
 });
