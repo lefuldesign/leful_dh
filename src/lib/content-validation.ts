@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { contentConfig, type ContentPage } from "./content-config";
-import { MEDIA_PREFIX } from "./media";
+import { MEDIA_PREFIX, RESTRICTED_PREFIX } from "./media";
 
 export const pageSchema = z.enum(["servicos", "projetos", "academy"]);
 export const iconNames = [
@@ -19,7 +19,7 @@ export function isSafeLink(value: string, httpsOnly = false): boolean {
   if (/[\s\\\u0000-\u001f]/.test(value)) return false;
   if (!httpsOnly && /^#[a-zA-Z][a-zA-Z0-9_-]*$/.test(value)) return true;
   if (!httpsOnly && value.startsWith("/") && !value.startsWith("//")) return true;
-  if (value.startsWith(MEDIA_PREFIX) && !value.includes("..")) return true;
+  if ((value.startsWith(MEDIA_PREFIX) || value.startsWith(RESTRICTED_PREFIX)) && !value.includes("..")) return true;
   try {
     const url = new URL(value);
     return url.protocol === "https:" && !url.username && !url.password;
@@ -112,7 +112,12 @@ export const saveContentSchema = z
   })
   .transform((data) => ({
     ...data,
-    content: validateContent(data.page, data.section, data.content),
+    content: (() => {
+      const content = validateContent(data.page, data.section, data.content);
+      if (data.restricted && JSON.stringify(content).includes(MEDIA_PREFIX)) throw new Error("Este conteúdo usa arquivos públicos. Reenvie os arquivos com Reservado marcado antes de salvar.");
+      if (!data.restricted && JSON.stringify(content).includes(RESTRICTED_PREFIX)) throw new Error("Este conteúdo tem arquivos privados. Remova-os ou mantenha o conteúdo reservado.");
+      return content;
+    })(),
   }));
 export type SaveContentInput = z.input<typeof saveContentSchema>;
 export function contentTitle(

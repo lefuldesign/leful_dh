@@ -11,9 +11,9 @@
 - [x] Etapa 4.2–4.4: infraestrutura editorial conjunta de Serviços, Projetos e Academy.
 - [ ] Reformulação aprofundada das três páginas: aguarda escopos e evidências oficiais do proprietário.
 - [x] Edição das introduções, títulos de seção e CTAs institucionais nos três gerenciadores.
-- [ ] LMS completo, editor Word/EPUB, arquivos privados e contas de alunos/visitantes: etapas posteriores solicitadas, aguardam definição funcional e materiais oficiais.
+- [x] Editor de cursos, Word/EPUB, arquivos privados e gestão de contas; materiais reais continuam pendentes.
 - [ ] Revisão editorial aprofundada: escopos reais, comprovação de métricas e vínculos aguardam informações do proprietário.
-- [ ] Contas de visitantes: etapa futura solicitada; aguarda definição de quem aprova acesso e quais conteúdos serão privados. Não abrir cadastro antes de implementar autorização administrativa.
+- [x] Visitantes convidados pela administração; projetos e Academy com marcação Reservado e regras de acesso.
 - [ ] Leitor EPUB dos módulos 4 e 5: materiais e leitura completa ainda não validados; aguarda arquivos oficiais e etapa funcional específica.
 
 ## Estrutura editorial conjunta
@@ -44,7 +44,7 @@
 - [x] Cadastro de aluno (/cadastro), matrícula e progresso em /minha-conta
 - [x] Área do cliente (/cliente) com quadro A fazer / Fazendo / Feito; clientes cadastrados pelo admin em /admin/clientes
 - [x] Apresentação LeFul editável em /admin/apresentacao com modo apresentação
-- [ ] Upload direto de imagens/vídeos nos slides (hoje por endereço https)
+- [x] Upload direto de imagens/vídeos nos slides.
 - [x] Manter e polir as páginas antigas de cursos, corrigir navegação e sinalizar recursos sem arquivos oficiais.
 
 ## Polimento integral e navegação
@@ -53,3 +53,17 @@
 - [x] Corrigir destinos inexistentes das páginas antigas; não inventar recursos ausentes.
 - [x] Padronizar ícones flat, composição editorial e isolamento dos estilos dos cursos.
 - [x] Conferir todas as páginas públicas no computador e celular; verificar proteção das páginas privadas.
+
+
+## Evolução funcional do portal (15/dez/2026)
+- [x] Cursos, unidades e aulas editáveis; conteúdo do Janelas migrado sem reescrever textos.
+- [x] Matrícula e progresso para todos os cursos publicados.
+- [x] Mídias enviadas direto pelo painel, biblioteca e arquivos nos slides.
+- [x] Conversor Word/EPUB com capítulos, seções de sumário, capa e modelos editoriais.
+- [x] Mensagens de contato guardadas e gerenciáveis no painel.
+- [x] Gestão de usuários, alunos, visitantes e permissões.
+- [x] Conferir conteúdo reservado, entregáveis privados e aprovação de etapas.
+- [x] Revisão independente, 51 testes e conferência das novas áreas no celular.
+- [ ] E-mail de aviso: conexão externa existente sem chave; domínio de envio do Lovable ainda não configurado.
+- [ ] Materiais didáticos e capas oficiais: aguardam os arquivos do proprietário; não inventar recursos.
+- [ ] Validação editorial de métricas, selos, vínculos e regras do manual: aguardam comprovação do proprietário.

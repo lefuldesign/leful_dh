@@ -36,6 +36,13 @@
       "when": 1797329637264,
       "tag": "0004_lms_media_messages_restricted",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1797357964950,
+      "tag": "0005_reserved_media_approval_rules",
+      "breakpoints": true
     }
   ]
 }

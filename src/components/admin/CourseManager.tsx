@@ -180,7 +180,7 @@ function TitleSlug<T extends { title: string; slug: string; id?: string | undefi
   return (
     <>
       <Field label={label}>{(id) => <input id={id} className="form-control" required value={value.title} onChange={(e) => set({ ...value, title: e.target.value, slug: value.id ? value.slug : slugify(e.target.value) })} />}</Field>
-      <Field label="Endereço (letras minúsculas e hifens)">{(id) => <input id={id} className="form-control" required pattern="[a-z0-9]+(-[a-z0-9]+)*" value={value.slug} onChange={(e) => set({ ...value, slug: e.target.value })} />}</Field>
+      <Field label="Endereço (letras minúsculas e hifens)">{(id) => <input id={id} className="form-control" required readOnly={Boolean(value.id)} pattern="[a-z0-9]+(-[a-z0-9]+)*" value={value.slug} onChange={(e) => set({ ...value, slug: e.target.value })} />}</Field>
     </>
   );
 }

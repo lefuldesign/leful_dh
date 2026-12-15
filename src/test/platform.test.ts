@@ -1,3 +1,5 @@
+import { contentConfig } from "@/lib/content-config";
+import { sanitizeSlideHtml } from "@/lib/portal-validation";
 import { describe, expect, it } from "vitest";
 import { buildEpubFiles, splitChapters, toXhtml, extractImages } from "@/lib/epub-builder";
 import { courseInputSchema, lessonInputSchema, quizScore, slugify } from "@/lib/course-validation";
@@ -85,5 +87,20 @@ describe("acessos e contato", () => {
   it("conteúdo novo não é reservado por padrão", () => {
     const parsed = saveContentSchema.safeParse({ page: "servicos", section: "depoimentos", content: { texto: "Bom", avaliacao: 5, autor: "A" }, position: 0, published: false });
     expect(parsed.success && parsed.data.restricted).toBe(false);
+  });
+});
+
+describe("proteção de arquivos e textos", () => {
+  it("não permite publicar arquivo reservado nem reservar arquivo público sem reenviar", () => {
+    const base = { page: "academy", section: "publicacoes", content: { titulo: "Livro", arquivoUrl: "/api/public/media/uploads/livro.epub" }, position: 0, published: true, restricted: true };
+    // Usa o campo de arquivo real da configuração, independentemente do nome editorial.
+    const field = contentConfig.academy.sections["publicacoes"]?.fields.find((f) => /Arquivo ou EPUB/.test(f.label));
+    expect(field).toBeDefined();
+    const key = field!.key;
+    expect(() => saveContentSchema.parse({ ...base, content: { titulo: "Livro", [key]: "/api/public/media/uploads/livro.epub" } })).toThrow("arquivos públicos");
+    expect(() => saveContentSchema.parse({ ...base, restricted: false, content: { titulo: "Livro", [key]: "/private-media/uploads/livro.epub" } })).toThrow("arquivos privados");
+  });
+  it("remove HTML perigoso e preserva formatação simples", () => {
+    expect(sanitizeSlideHtml('<p style="text-align:center">Texto <b>forte</b><img src=x onerror=alert(1)></p><svg onload=alert(1)></svg>')).toBe('<p style="text-align:center">Texto <b>forte</b></p>');
   });
 });

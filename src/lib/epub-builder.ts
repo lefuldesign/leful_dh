@@ -1,3 +1,4 @@
+import sanitizeHtml from "sanitize-html";
 /** Montagem de livros EPUB 3 a partir do HTML de um documento Word. Sem dependências de navegador. */
 
 export type EpubTemplate = "editorial" | "academico" | "contemporaneo";
@@ -156,7 +157,21 @@ ${navPoints}
     files.push({ path: `OEBPS/images/${coverName}`, content: cover.data });
     files.push({ path: "OEBPS/cover.xhtml", content: page("Capa", `<section class="cover" epub:type="cover"><img src="images/${coverName}" alt="Capa de ${escapeXml(meta.title)}"/></section>`, lang) });
   }
-  chapters.forEach((c, i) => files.push({ path: `OEBPS/${chapterFile(i)}`, content: page(c.title, `<section epub:type="chapter">\n${toXhtml(c.html)}\n</section>`, lang) }));
+  chapters.forEach((c, i) => {
+    const body = /^<h1\b/i.test(c.html) ? c.html.replace(/^<h1\b[^>]*>[\s\S]*?<\/h1>/i, `<h1>${escapeXml(c.title)}</h1>`) : c.html;
+    files.push({ path: `OEBPS/${chapterFile(i)}`, content: page(c.title, `<section epub:type="chapter">\n${toXhtml(body)}\n</section>`, lang) });
+  });
   images.forEach((img) => files.push({ path: `OEBPS/images/${img.name}`, content: img.data }));
   return files;
+}
+
+/** Limita o conteúdo do Word à diagramação e às imagens internas do livro. */
+export function sanitizeEpubHtml(html: string): string {
+  return sanitizeHtml(html, {
+    allowedTags: [...sanitizeHtml.defaults.allowedTags, "h1", "h2", "img"],
+    allowedAttributes: { a: ["href", "id"], img: ["src", "alt"], "*": ["id"] },
+    allowedSchemes: ["https", "mailto"],
+    allowProtocolRelative: false,
+    exclusiveFilter: (frame) => frame.tag === "img" && !/^images\/img-\d+\.(png|jpg|gif|webp|svg)$/.test(frame.attribs["src"] ?? ""),
+  });
 }

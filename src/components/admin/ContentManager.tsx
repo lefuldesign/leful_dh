@@ -192,6 +192,7 @@ export default function ContentManager({ page }: { page: ContentPage }) {
                           <MediaField
                             id={id}
                             hideLabel
+                            reserved={draft.restricted ?? false}
                             label={field.label}
                             {...(/arquivo/i.test(field.label) ? {} : { accept: "image/*" })}
                             value={value}
@@ -246,6 +247,7 @@ export default function ContentManager({ page }: { page: ContentPage }) {
                           Conteúdo reservado: sai do site público e fica visível só para visitantes
                           convidados, clientes e administradores
                         </label>
+                        {draft.restricted && <p className="small text-muted mt-1 mb-0">Marque “Reservado” antes de enviar os arquivos. Arquivos já publicados na biblioteca do site continuam públicos; reenvie aqui para torná-los privados.</p>}
                       </div>
                     </div>
                   )}

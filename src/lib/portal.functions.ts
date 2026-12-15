@@ -16,13 +16,15 @@ export const getMyAccount = createServerFn({ method: "GET" })
       sb.from("enrollments").select("id,course_slug,progress,created_at").eq("user_id", context.userId),
       sb.from("client_projects").select("id,title,description,due_date").eq("client_id", context.userId).order("created_at", { ascending: false }),
     ]);
+    if (roles.error || enrollments.error || projects.error) throw new Error("Não foi possível carregar sua conta.");
     const projectIds = (projects.data ?? []).map((p) => p.id);
     const tasks = projectIds.length
       ? await sb.from("client_tasks").select("id,project_id,title,notes,status,due_date,position,approved_at").in("project_id", projectIds).order("position").order("created_at")
-      : { data: [] };
+      : { data: [], error: null };
     const files = projectIds.length
       ? await sb.from("client_files").select("id,project_id,title,size_bytes,created_at").in("project_id", projectIds).order("created_at", { ascending: false })
-      : { data: [] };
+      : { data: [], error: null };
+    if (tasks.error || files.error) throw new Error("Não foi possível carregar suas tarefas e arquivos.");
     return {
       roles: (roles.data ?? []).map((r) => String(r.role)),
       enrollments: (enrollments.data ?? []).map((e) => ({ ...e, progress: Array.isArray(e.progress) ? e.progress.map(String) : [] })),
@@ -48,8 +50,14 @@ export const markUnitDone = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator((d: unknown) => z.object({ enrollmentId: z.string().uuid(), units: z.array(z.string().max(120)).max(50) }).parse(d))
   .handler(async ({ context, data }) => {
-    const { error } = await context.supabase.from("enrollments").update({ progress: data.units }).eq("id", data.enrollmentId).eq("user_id", context.userId);
-    if (error) throw new Error("Não foi possível salvar o progresso.");
+    const { data: enrollment } = await context.supabase.from("enrollments").select("course_slug").eq("id", data.enrollmentId).eq("user_id", context.userId).maybeSingle();
+    if (!enrollment) throw new Error("Matrícula não encontrada.");
+    const { data: course } = await context.supabase.from("courses").select("id").eq("slug", enrollment.course_slug).eq("published", true).maybeSingle();
+    if (!course) throw new Error("Curso não disponível.");
+    const { data: units, error: unitError } = await context.supabase.from("course_units").select("slug").eq("course_id", course.id);
+    if (unitError || data.units.some((slug) => !units.some((u) => u.slug === slug))) throw new Error("O progresso contém uma unidade inválida.");
+    const { data: updated, error } = await context.supabase.from("enrollments").update({ progress: [...new Set(data.units)] }).eq("id", data.enrollmentId).eq("user_id", context.userId).select("id").single();
+    if (error || !updated) throw new Error("Não foi possível salvar o progresso.");
     return true;
   });
 

@@ -1,3 +1,4 @@
+import sanitizeHtml from "sanitize-html";
 import { z } from "zod";
 
 export const taskStatusSchema = z.enum(["todo", "doing", "done"]);
@@ -20,10 +21,23 @@ export type Slide = z.infer<typeof slideSchema>;
 
 /** Permite apenas formatação básica no texto dos slides. */
 export function sanitizeSlideHtml(html: string): string {
-  return html
-    .replace(/<(script|style|iframe|object|embed)[\s\S]*?<\/\1>/gi, "")
-    .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/gi, "")
-    .replace(/javascript:/gi, "");
+  return sanitizeHtml(html, {
+    allowedTags: ["p", "div", "span", "br", "b", "strong", "i", "em", "u", "s", "strike", "h2", "h3", "h4", "ul", "ol", "li", "blockquote", "a", "font"],
+    allowedAttributes: { "*": ["style"], a: ["href", "title"], font: ["color", "size", "face"] },
+    allowedStyles: {
+      "*": {
+        color: [/^#[0-9a-fA-F]{3,8}$/, /^rgb\(\s*\d+,\s*\d+,\s*\d+\s*\)$/],
+        "background-color": [/^#[0-9a-fA-F]{3,8}$/],
+        "font-size": [/^\d+(?:\.\d+)?(?:px|em|rem|%)$/],
+        "text-align": [/^(left|right|center|justify)$/],
+        "font-weight": [/^(bold|normal|[1-9]00)$/],
+        "font-style": [/^(normal|italic)$/],
+        "text-decoration": [/^(underline|line-through|none)$/],
+      },
+    },
+    allowedSchemes: ["https", "mailto"],
+    allowProtocolRelative: false,
+  });
 }
 
 /** Converte links do YouTube/Vimeo em endereço incorporável. */

@@ -60,6 +60,7 @@ export default function Contato() {
       errs.tipoDemanda = 'Selecione o escopo do projeto ou demanda técnica.';
     }
 
+    if (formData.mensagem.trim().length < 5) errs.mensagem = "Descreva a demanda com pelo menos 5 caracteres.";
     return errs;
   };
 
@@ -551,9 +552,13 @@ export default function Contato() {
                           htmlFor="campo-mensagem"
                           className="form-label small fw-bold text-dark mb-1"
                         >
-                          Contexto da Demanda ou URL do Projeto
+                          Contexto da Demanda ou URL do Projeto *
                         </label>
                         <textarea
+                          required
+                          minLength={5}
+                          aria-invalid={Boolean(errors.mensagem)}
+                          aria-describedby={errors.mensagem ? "erro-mensagem" : undefined}
                           id="campo-mensagem"
                           name="mensagem"
                           rows="3"
@@ -562,6 +567,7 @@ export default function Contato() {
                           onChange={handleChange}
                           placeholder="Informe se possui prazo regulatório, quantidade estimada de telas ou escopo desejado..."
                         ></textarea>
+                        {errors.mensagem && <p id="erro-mensagem" className="text-danger small">{errors.mensagem}</p>}
                       </div>
 
                       {/* Botão Enviar */}

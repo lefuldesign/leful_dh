@@ -1,0 +1,6 @@
+CREATE POLICY restricted_media_select ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'restricted-media' AND (select public.can_view_restricted((select auth.uid()))));
+CREATE POLICY restricted_media_insert ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'restricted-media' AND (select public.has_role((select auth.uid()), 'admin')));
+CREATE POLICY restricted_media_update ON storage.objects FOR UPDATE TO authenticated USING (bucket_id = 'restricted-media' AND (select public.has_role((select auth.uid()), 'admin'))) WITH CHECK (bucket_id = 'restricted-media' AND (select public.has_role((select auth.uid()), 'admin')));
+CREATE POLICY restricted_media_delete ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'restricted-media' AND (select public.has_role((select auth.uid()), 'admin')));
+CREATE OR REPLACE FUNCTION public.validate_task_approval() RETURNS trigger LANGUAGE plpgsql SET search_path = public AS $$ BEGIN IF NEW.approved_at IS NOT NULL AND NEW.status <> 'done' THEN RAISE EXCEPTION 'Only completed tasks can be approved'; END IF; RETURN NEW; END; $$;
+CREATE TRIGGER task_approval_guard BEFORE INSERT OR UPDATE ON public.client_tasks FOR EACH ROW EXECUTE FUNCTION public.validate_task_approval();

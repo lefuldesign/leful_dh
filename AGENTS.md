@@ -50,10 +50,16 @@ use the editor.
 - All /admin children and content writes verify public.user_roles admin permission; public readers explicitly filter published rows and RLS enforces the same boundary; why: login alone must never grant editorial access or expose drafts.
 - Public content routes use loader-backed Query reads; mutations invalidate both admin and public keys; why: edits must persist and appear on the next public navigation without reseeding deleted content.
 - Institutional text sets live in public.page_texts, one per page, and are update-only through the existing admin text editor; why: headings and CTAs must not be duplicated, reordered or deleted like catalog items.
-- The course "Janelas para o Futuro" reuses the book-to-course-builder data in src/lib/course-janelas.ts and renders at /academy/janelas-para-o-futuro(/$slug) via src/legacy/course; why: keep the pedagogical content intact without importing its separate UI stack; move to the database when the LMS stage starts.
+- Courses use public.courses/course_units/course_lessons and loader-backed Query reads; immutable slugs preserve enrolments and unit progress. Legacy Janelas addresses redirect to /academy/cursos; why: editable teaching content without broken learner history.
 - Internal pages get colour rhythm (orange/blue surfaces, brand-photo heroes, triangle/dot shapes) only through BrandPages.css page scopes; why: match the Home's energy without touching legacy markup.
 - Account portals: /minha-conta is the post-login hub for every role; clients (role `client`) are created only by admins via supabaseAdmin in portal.functions.ts, students self-register at /cadastro; why: client accounts are contracted work, students are open enrolment.
 - Slide decks are one jsonb array in public.slide_decks validated by slideDeckSchema and sanitised with sanitizeSlideHtml; why: free-form formatting without a new editor dependency.
 - Render legacy pictograms through FlatIcons (Lucide aliases) and failed editorial images through BrandImage; why: one flat family and explicit missing-media feedback without changing CMS icon identifiers.
 - Catalog detail routes use title--id URLs, resolve by immutable id, and read the same published Query data as their listings; why: edits remain live and title changes do not break incoming links.
 - Scope legacy course CSS beneath .lf-gc and service-list CSS beneath .servicos-page; why: route styles remain loaded after navigation and must not change unrelated pages.
+
+- Store public site media and restricted editorial media in separate private buckets; only site-media has an anonymous signer, while restricted-media requires authenticated RLS; why: reserving an item must not expose attachments.
+- Client deliverables use client_files metadata with project ownership and short-lived signed downloads; why: customers only receive their own files.
+- Word/EPUB conversion runs in browser events with Mammoth and JSZip, sanitized XHTML and EPUB3 navigation; why: keep document bytes local until the administrator explicitly saves them.
+- Contact submissions persist to contact_messages before optional external email notification; why: missing email configuration must not lose requests.
+- Sanitize formatted lesson and slide text with an explicit tag/attribute/style allowlist; why: preserve formatting without script execution.

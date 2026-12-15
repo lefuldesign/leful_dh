@@ -26,6 +26,10 @@ export const saveCourse = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     await requireContentAdmin(context.supabase, context.userId);
     const { id, ...values } = data;
+    if (id) {
+      const { data: old } = await context.supabase.from("courses").select("slug").eq("id", id).single();
+      if (!old || old.slug !== values.slug) throw new Error("O endereço do curso não pode mudar: preserva matrículas e links existentes.");
+    }
     const table = context.supabase.from("courses");
     const { data: row, error } = await (id ? table.update(values).eq("id", id) : table.insert(values)).select("id").single();
     if (error) throw new Error(error.code === "23505" ? "Já existe um curso com esse endereço." : "Não foi possível salvar o curso.");
@@ -46,6 +50,10 @@ export const saveUnit = createServerFn({ method: "POST" })
   .handler(async ({ context, data }) => {
     await requireContentAdmin(context.supabase, context.userId);
     const { id, ...values } = data;
+    if (id) {
+      const { data: old } = await context.supabase.from("course_units").select("slug,course_id").eq("id", id).single();
+      if (!old || old.slug !== values.slug || old.course_id !== values.course_id) throw new Error("A unidade mantém seu endereço e curso para preservar o progresso dos alunos.");
+    }
     const table = context.supabase.from("course_units");
     const { data: row, error } = await (id ? table.update(values).eq("id", id) : table.insert(values)).select("id").single();
     if (error) throw new Error(error.code === "23505" ? "Já existe uma unidade com esse endereço neste curso." : "Não foi possível salvar a unidade.");

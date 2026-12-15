@@ -1,6 +1,8 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
+import type { Json } from "@/integrations/supabase/types";
 import type { Database } from "@/integrations/supabase/types";
 import type { ContentPage } from "./content-config";
+import { isMediaPath, RESTRICTED_BUCKET, RESTRICTED_PREFIX } from "./media";
 export const contentTables = {
   servicos: "servicos",
   projetos: "projetos",
@@ -64,10 +66,27 @@ export async function listRestricted(client: SupabaseClient<Database>) {
     client.from("academy_itens").select("id,section,content,position").eq("published", true).eq("restricted", true).order("position").order("id"),
   ]);
   if (projetos.error || academy.error) throw new Error("Não foi possível carregar os conteúdos reservados.");
-  return [
+  const signContent = async (value: unknown): Promise<Json> => {
+    if (typeof value === "string" && value.startsWith(RESTRICTED_PREFIX)) {
+      const path = value.slice(RESTRICTED_PREFIX.length);
+      if (!isMediaPath(path)) return "";
+      const { data, error } = await client.storage.from(RESTRICTED_BUCKET).createSignedUrl(path, 600);
+      if (error || !data?.signedUrl) throw new Error("Não foi possível abrir um dos arquivos reservados.");
+      return data.signedUrl;
+    }
+    if (Array.isArray(value)) return Promise.all(value.map((v) => signContent(v)));
+    if (value && typeof value === "object") {
+      const entries = await Promise.all(Object.entries(value).map(async ([k, v]) => [k, await signContent(v)] as const));
+      return Object.fromEntries(entries);
+    }
+    if (typeof value === "string" || typeof value === "number" || typeof value === "boolean" || value === null) return value;
+    return null;
+  };
+  // As linhas já passaram pela autorização do banco; os arquivos só ganham link temporário depois disso.
+  return Promise.all([
     ...projetos.data.map((row) => ({ ...row, page: "projetos" as const })),
     ...academy.data.map((row) => ({ ...row, page: "academy" as const })),
-  ];
+  ].map(async (row) => ({ ...row, content: await signContent(row.content) })));
 }
 
 export async function updatePageTexts(

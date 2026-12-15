@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { uploadSiteMedia } from "@/components/admin/MediaField";
-import { buildEpubFiles, epubTemplates, extractImages, splitChapters, type Chapter, type EpubImage, type EpubTemplate } from "@/lib/epub-builder";
+import { buildEpubFiles, epubTemplates, extractImages, sanitizeEpubHtml, splitChapters, type Chapter, type EpubImage, type EpubTemplate } from "@/lib/epub-builder";
 import { safeFileName } from "@/lib/media";
 
 export const Route = createFileRoute("/_authenticated/admin/epub")({
@@ -30,7 +30,7 @@ function EpubConverter() {
       if (!convert) throw new Error("O leitor de documentos Word não carregou. Recarregue a página.");
       const result = await convert({ arrayBuffer: await file.arrayBuffer() });
       const extracted = extractImages(result.value);
-      const found = splitChapters(extracted.html, file.name.replace(/\.docx$/i, ""));
+      const found = splitChapters(sanitizeEpubHtml(extracted.html), file.name.replace(/\.docx$/i, ""));
       if (found.length === 0) throw new Error("O documento não tem texto para converter.");
       setChapters(found); setImages(extracted.images);
       setWarnings(/<h1\b/i.test(result.value) ? [] : ["O documento não usa o estilo “Título 1”, então virou um único capítulo. Aplique “Título 1” aos nomes dos capítulos no Word e envie de novo."]);
