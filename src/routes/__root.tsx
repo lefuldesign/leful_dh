@@ -17,6 +17,7 @@ import bootstrapCss from "bootstrap/dist/css/bootstrap.min.css?url";
 import globalCss from "../legacy/Styles/global.css?url";
 import a11yCss from "../legacy/Styles/a11y-overrides.css?url";
 import brandPagesCss from "../legacy/Styles/BrandPages.css?url";
+import brandSystemCss from "../legacy/Styles/BrandSystem.css?url";
 import { pageAppearance } from "../lib/page-appearance";
 import adminCss from "../legacy/Styles/Admin.css?url";
 import Navbar from "../legacy/components/Navbar.jsx";
@@ -102,12 +103,13 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: appCss,
       },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;700&family=Montserrat:wght@700&family=Open+Sans&family=Roboto:wght@700&family=Source+Sans+Pro&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@300;400;500;600;700&family=Montserrat:wght@700&family=Open+Sans&family=Roboto:wght@700&family=Source+Sans+Pro&display=swap" },
       { rel: "stylesheet", href: bootstrapCss },
       { rel: "stylesheet", href: globalCss },
       { rel: "stylesheet", href: a11yCss },
       { rel: "stylesheet", href: adminCss },
       { rel: "stylesheet", href: brandPagesCss },
+      { rel: "stylesheet", href: brandSystemCss },
       { rel: "icon", href: "/favicon.png", type: "image/png" },
     ],
   }),

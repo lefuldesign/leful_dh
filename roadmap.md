@@ -67,3 +67,9 @@
 - [ ] E-mail de aviso: conexão externa existente sem chave; domínio de envio do Lovable ainda não configurado.
 - [ ] Materiais didáticos e capas oficiais: aguardam os arquivos do proprietário; não inventar recursos.
 - [ ] Validação editorial de métricas, selos, vínculos e regras do manual: aguardam comprovação do proprietário.
+
+## Identidade visual a partir das referências
+- [ ] Extrair paleta, registrar limites de identificação tipográfica e criar recursos vetoriais reutilizáveis.
+- [ ] Reconstruir Design System e Identidade Visual com fundamentos compartilhados.
+- [ ] Preparar estratégia de aplicação por famílias, sem alterar as demais páginas nesta etapa.
+- [ ] Conferir as duas apresentações no computador e celular.

@@ -156,3 +156,24 @@
     color: var(--color-foreground);
   }
 }
+
+/* LeFul reference-system tokens; scoped adoption in BrandSystem.css. */
+:root {
+  --lf-brand-signal: oklch(0.664102 0.142278 235.7865);
+  --lf-brand-graphite: oklch(0.321093 0.000000 89.8756);
+  --lf-brand-white: oklch(1.000000 0.000000 89.8756);
+  --lf-brand-night: oklch(0.201226 0.011097 242.3284);
+  --lf-brand-teal: oklch(0.645241 0.103200 211.8483);
+  --lf-brand-energy: oklch(0.658046 0.184529 38.9984);
+  --lf-brand-paper: oklch(0.966535 0.006712 97.3521);
+  --lf-brand-mist: oklch(0.899573 0.031672 211.5520);
+  --lf-brand-action: oklch(0.517385 0.116350 240.5867);
+  --lf-brand-text: oklch(0.504980 0.015734 241.1942);
+  --lf-brand-focus: oklch(0.813099 0.164996 75.0445);
+  --lf-brand-teal-text: oklch(0.513542 0.082816 213.9791);
+  --lf-brand-line: color-mix(in srgb, var(--lf-brand-night) 20%, var(--lf-brand-paper));
+  --lf-brand-grid: color-mix(in srgb, var(--lf-brand-night) 10%, transparent);
+  --lf-brand-grid-dark: color-mix(in srgb, var(--lf-brand-mist) 16%, transparent);
+  --lf-brand-title: 'Oswald', 'Arial Narrow', sans-serif;
+  --lf-brand-body: 'Inter', Arial, sans-serif;
+}

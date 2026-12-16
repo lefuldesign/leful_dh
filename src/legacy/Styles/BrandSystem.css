@@ -1,0 +1,129 @@
+/* Shared brand manual, deliberately scoped: rollout elsewhere is a separate stage. */
+.lf-brand-book { background:var(--lf-brand-paper);color:var(--lf-brand-night);font-family:var(--lf-brand-body);font-size:16px;line-height:1.7; }
+.lf-brand-book :is(h1,h2,h3,h4) {font-family:var(--lf-brand-title)!important;color:inherit;line-height:1.15;letter-spacing:-.015em;text-transform:none;}
+.lf-brand-book h1::after {display:none!important;}
+.lf-brand-book h1 {font-size:clamp(3rem,5.8vw,5.5rem);font-weight:600;margin:.6rem 0 1.7rem;max-width:12ch;}
+.lf-brand-book h2 {font-size:clamp(2rem,3.4vw,3rem);font-weight:500;margin:0;}
+.lf-brand-book h3 {font-size:1.65rem;font-weight:500;}
+.lf-brand-book h4 {font-size:1.35rem;margin:.9rem 0 .4rem;}
+.lf-brand-book p {margin:0 0 1rem;}
+.lf-brand-book :is(a,button,input):focus-visible {outline:3px solid var(--lf-brand-focus);outline-offset:4px;box-shadow:0 0 0 6px var(--lf-brand-night);}
+.lf-brand-book code {color:inherit;font-size:.8rem;overflow-wrap:anywhere;}
+.lf-brand-label {font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.78rem;line-height:1.6;letter-spacing:.06em;text-transform:uppercase;}
+.lf-brand-accent {color:var(--lf-brand-signal);}
+.lf-brand-cover {padding:2.5rem clamp(1.5rem,4vw,4rem) 1.5rem;position:relative;overflow:hidden;}
+.lf-brand-public .lf-brand-cover {padding-top:7.5rem;}
+.lf-brand-cover-top,.lf-brand-cover-bottom {display:flex;justify-content:space-between;gap:1.5rem;border-bottom:1px solid var(--lf-brand-grid-dark);padding-bottom:1.2rem;}
+.lf-brand-cover-bottom {border-bottom:0;border-top:1px solid var(--lf-brand-grid-dark);padding-top:1.2rem;font-size:.8rem;}
+.lf-brand-cover-grid {display:grid;grid-template-columns:1.2fr 1fr;gap:3rem;align-items:center;padding:4rem 0;}
+.lf-brand-cover-lead {font-size:clamp(1.5rem,2.4vw,2.4rem);font-weight:600;line-height:1.25;letter-spacing:-.025em;}
+.lf-brand-cover-lead span {color:var(--lf-brand-teal);}
+.lf-brand-cover-note {max-width:44ch;color:var(--lf-brand-mist);}
+.lf-brand-cover-art {display:flex;flex-direction:column;align-items:center;gap:1.8rem;}
+.lf-brand-geometry {width:100%;max-width:420px;height:auto;}
+.lf-brand-geo-outline {fill:none;stroke:var(--lf-brand-mist);stroke-width:1;}
+.lf-brand-geo-plane {fill:var(--lf-brand-graphite);}
+.lf-brand-geo-blue {fill:var(--lf-brand-signal);}
+.lf-brand-geo-dot {fill:var(--lf-brand-energy);}
+.lf-brand-geo-small {fill:var(--lf-brand-text);}
+.lf-brand-geo-register {stroke:var(--lf-brand-text);stroke-width:1;}
+.lf-brand-blueprint {background-color:var(--lf-brand-paper);background-image:linear-gradient(var(--lf-brand-grid) 1px,transparent 1px),linear-gradient(90deg,var(--lf-brand-grid) 1px,transparent 1px);background-size:96px 96px;}
+.lf-brand-blueprint.lf-brand-dark {background-color:var(--lf-brand-night);background-image:linear-gradient(var(--lf-brand-grid-dark) 1px,transparent 1px),linear-gradient(90deg,var(--lf-brand-grid-dark) 1px,transparent 1px);color:var(--lf-brand-white);}
+.lf-brand-dots {background-color:var(--lf-brand-mist);background-image:radial-gradient(var(--lf-brand-teal-text) 1px,transparent 1px);background-size:20px 20px;}
+.lf-brand-grain {background-color:var(--lf-brand-paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.7' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.09'/%3E%3C/svg%3E");}
+.lf-brand-body-grid {display:grid;grid-template-columns:210px minmax(0,1fr);gap:clamp(2rem,4vw,4rem);padding:3rem clamp(1.5rem,4vw,4rem);max-width:1440px;margin:auto;}
+.lf-brand-index {align-self:start;position:sticky;top:7rem;}
+.lf-brand-index a {display:flex;gap:.8rem;padding:.65rem 0;color:var(--lf-brand-night);font-size:.88rem;text-decoration:none;border-bottom:1px solid var(--lf-brand-line);}
+.lf-brand-index a:hover {color:var(--lf-brand-action);text-decoration:underline;}
+.lf-brand-index a span {font-family:monospace;color:var(--lf-brand-text);}
+.lf-brand-index .lf-brand-crosslink {margin-top:2rem;color:var(--lf-brand-action);font-weight:600;}
+.lf-brand-content {min-width:0;}
+.lf-brand-chapter {padding:1rem 0 3.5rem;margin-bottom:2rem;border-bottom:1px solid var(--lf-brand-line);scroll-margin-top:7rem;}
+.lf-brand-chapter-heading {display:flex;align-items:baseline;gap:1.5rem;margin-bottom:1.6rem;}
+.lf-brand-chapter-heading>.lf-brand-label {color:var(--lf-brand-teal-text);flex-shrink:0;}
+.lf-brand-intro {font-size:1.2rem;line-height:1.65;max-width:65ch;}
+.lf-brand-pillars {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;margin:2.5rem 0;}
+.lf-brand-pillars article {border-top:3px solid var(--lf-brand-signal);padding-top:1.2rem;}
+.lf-brand-pillars article:first-child {border-color:var(--lf-brand-energy);}
+.lf-brand-pillars article:last-child {border-color:var(--lf-brand-teal);}
+.lf-brand-pillars h3 {margin:.6rem 0;}
+.lf-brand-observation {padding:1.7rem 2rem;background:var(--lf-brand-white);border-left:3px solid var(--lf-brand-signal);}
+.lf-brand-observation strong {display:block;margin-bottom:.8rem;}
+.lf-brand-subhead {margin:2.5rem 0 1rem;}
+.lf-brand-palette {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;}
+.lf-brand-swatch {min-width:0;}
+.lf-brand-swatch-color {height:142px;display:flex;justify-content:space-between;align-items:end;padding:1rem;border:1px solid var(--lf-brand-line);}
+.lf-brand-swatch-color>span:first-child {font-size:2rem;font-weight:600;}
+.lf-brand-swatch-color>span:last-child {font-size:.8rem;}
+.lf-brand-swatch p,.lf-brand-swatch details {font-size:.85rem;line-height:1.6;}
+.lf-brand-swatch p {margin-top:.6rem;}
+.lf-brand-book summary {cursor:pointer;min-height:44px;padding:.5rem 0;color:var(--lf-brand-action);text-decoration:underline;text-underline-offset:4px;}
+.lf-brand-functional {display:grid;grid-template-columns:1fr 1fr;gap:1rem 2rem;}
+.lf-brand-functional>div {display:grid;grid-template-columns:24px 1fr;gap:.4rem .8rem;border-top:1px solid var(--lf-brand-line);padding-top:1rem;}
+.lf-brand-functional>div>span {width:24px;height:24px;border:1px solid var(--lf-brand-line);}
+.lf-brand-functional code {display:block;}
+.lf-brand-functional p {grid-column:2;font-size:.9rem;}
+.lf-brand-callout {padding:1rem 0 1rem 1.5rem;border-left:3px solid var(--lf-brand-energy);margin:2rem 0!important;}
+.lf-brand-type-title {background:var(--lf-brand-night);color:var(--lf-brand-white);padding:2rem;position:relative;margin:2rem 0;}
+.lf-brand-type-title>p {font-family:var(--lf-brand-title);font-size:clamp(3rem,6vw,5.5rem);line-height:1.1;margin:1.5rem 0;color:var(--lf-brand-white);}
+.lf-brand-type-title>span:last-child {color:var(--lf-brand-mist);overflow-wrap:anywhere;}
+.lf-brand-type-body {padding:1.5rem 0;}
+.lf-brand-type-body>.lf-brand-label {display:block;margin-bottom:1rem;color:var(--lf-brand-teal-text);}
+.lf-brand-specs {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.5rem;font-size:.9rem;}
+.lf-brand-specs>div {border-top:1px solid var(--lf-brand-line);padding-top:1rem;}
+.lf-brand-textures {display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin:2rem 0;}
+.lf-brand-textures figure {margin:0;}
+.lf-brand-texture {height:190px;position:relative;border:1px solid var(--lf-brand-line);}
+.lf-brand-register {position:absolute;left:20%;top:50%;width:32px;height:32px;background:linear-gradient(var(--lf-brand-text),var(--lf-brand-text)) center/1px 100% no-repeat,linear-gradient(var(--lf-brand-text),var(--lf-brand-text)) center/100% 1px no-repeat;}
+.lf-brand-textures figcaption {margin-top:.8rem;font-size:.9rem;}
+.lf-brand-textures code {display:block;color:var(--lf-brand-text);}
+.lf-brand-graphic-strip {display:grid;grid-template-columns:1fr 1.3fr;gap:2rem;align-items:center;background:var(--lf-brand-white);padding:1.8rem;margin-top:2rem;}
+.lf-brand-shape-sample {background:var(--lf-brand-night);padding:1rem;}
+.lf-brand-graphic-strip h3 {margin:.6rem 0 1rem;}
+.lf-brand-underline {background:linear-gradient(transparent 75%,var(--lf-brand-mist) 75%);font-weight:600;}
+.lf-brand-connector {height:24px;margin:1.5rem 0;background:linear-gradient(var(--lf-brand-teal),var(--lf-brand-teal)) left center/90% 1px no-repeat;position:relative;}
+.lf-brand-connector::before {content:'';position:absolute;left:0;top:8px;width:8px;height:8px;background:var(--lf-brand-signal);}
+.lf-brand-connector::after {content:'';position:absolute;right:10%;top:7px;width:10px;height:10px;border:1px solid var(--lf-brand-teal);transform:rotate(45deg);background:var(--lf-brand-white);}
+.lf-brand-applications {display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;}
+.lf-brand-applications figure {margin:0;}
+.lf-brand-applications figure:first-child {grid-column:1/-1;}
+.lf-brand-applications img {width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:0!important;}
+.lf-brand-applications figcaption {padding:1rem 0;}
+.lf-brand-applications h3 {margin:0 0 .5rem;}
+.lf-brand-small {font-size:.85rem;color:var(--lf-brand-text);}
+.lf-brand-reference-details {margin:1.5rem 0;border-top:1px solid var(--lf-brand-line);}
+.lf-brand-reference-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;}
+.lf-brand-reference-grid figure {margin:0;}
+.lf-brand-reference-grid img {width:100%;height:auto;border-radius:0!important;}
+.lf-brand-reference-grid figcaption {font-size:.8rem;padding:.6rem 0;}
+.lf-brand-button {display:inline-flex;align-items:center;justify-content:center;gap:.75rem;padding:.85rem 1.2rem;min-height:48px;line-height:1.4;font-family:var(--lf-brand-body);font-weight:600;font-size:.95rem;border:1px solid transparent;border-radius:2px;text-decoration:none;cursor:pointer;}
+.lf-brand-button-signal {background:var(--lf-brand-signal);color:var(--lf-brand-night);}
+.lf-brand-button-action {background:var(--lf-brand-action);color:var(--lf-brand-white);}
+.lf-brand-button-outline {border-color:var(--lf-brand-action);background:transparent;color:var(--lf-brand-action);}
+.lf-brand-button:hover {text-decoration:underline;text-underline-offset:4px;}
+.lf-brand-text-link {color:var(--lf-brand-action);font-weight:600;text-underline-offset:5px;display:inline-flex;align-items:center;gap:.6rem;min-height:44px;}
+.lf-brand-logo-grid {display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center;}
+.lf-brand-logo-space {background:var(--lf-brand-white);padding:3rem;border:1px dashed var(--lf-brand-teal);}
+.lf-brand-logo-space img {display:block;width:100%;max-width:240px;height:auto;margin:auto;border-radius:0!important;}
+.lf-brand-family-list article {display:grid;grid-template-columns:28px minmax(0,.8fr) minmax(0,1.4fr);gap:1rem;padding:1.5rem 0;border-top:1px solid var(--lf-brand-line);}
+.lf-brand-family-list h3 {font-size:1.45rem;}
+.lf-brand-family-list p {font-size:.92rem;}
+.lf-brand-rollout {padding-left:1.2rem;}
+.lf-brand-rollout li {margin:.9rem 0;}
+.lf-brand-checklist {padding-left:1.2rem;}
+.lf-brand-checklist li {margin:1rem 0;}
+.lf-brand-book-end {display:flex;justify-content:space-between;gap:1rem;align-items:center;}
+.lf-brand-interface-sample {background:var(--lf-brand-white);padding:2rem;margin:2rem 0;}
+.lf-brand-service-demo {display:grid;grid-template-columns:60px 1fr;gap:1rem;padding:1.5rem 0;border-bottom:1px solid var(--lf-brand-line);margin-bottom:1.5rem;}
+.lf-brand-service-demo>span {font-family:var(--lf-brand-title);font-size:3rem;line-height:1;color:var(--lf-brand-teal-text);}
+.lf-brand-button-row {display:flex;flex-wrap:wrap;gap:1rem;}
+.lf-brand-icon-row {display:flex;flex-wrap:wrap;gap:1.5rem;margin:2rem 0;}
+.lf-brand-icon-row>span {display:flex;flex-direction:column;gap:.7rem;font-size:.85rem;}
+.lf-brand-demo-form {display:grid;gap:.8rem;max-width:480px;padding:1.5rem 0;margin:1rem 0 2rem;}
+.lf-brand-demo-form input {border:1px solid var(--lf-brand-text);background:var(--lf-brand-white);color:var(--lf-brand-night);padding:.8rem;font:inherit;width:100%;min-width:0;}
+.lf-brand-demo-form input::placeholder {color:var(--lf-brand-text);}
+.lf-brand-code-header {display:flex;justify-content:space-between;gap:1rem;align-items:center;}
+.lf-brand-code {background:var(--lf-brand-night);color:var(--lf-brand-mist);padding:1.5rem;overflow:auto;margin:1rem 0;}
+@media(max-width:1100px){.lf-brand-body-grid{grid-template-columns:170px minmax(0,1fr);gap:2rem}.lf-brand-cover-grid{gap:1.5rem}.lf-brand-palette{grid-template-columns:1fr 1fr}.lf-brand-specs{grid-template-columns:1fr}.lf-brand-graphic-strip{grid-template-columns:1fr}.lf-brand-shape-sample{max-width:300px;}.lf-brand-reference-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:767.98px){.lf-brand-body-grid{display:block;padding:1.5rem}.lf-brand-index{position:static;display:flex;flex-wrap:wrap;gap:.2rem 1rem;margin-bottom:2.5rem}.lf-brand-index>p{width:100%;margin:0}.lf-brand-index a{font-size:.8rem;min-height:44px}.lf-brand-index .lf-brand-crosslink{margin-top:0}.lf-brand-cover-top{display:block}.lf-brand-cover-top>span{display:block;margin-bottom:.5rem}.lf-brand-cover-grid{grid-template-columns:1fr;padding:2.5rem 0}.lf-brand-cover-art{max-width:260px;margin:auto}.lf-brand-cover-bottom{display:block}.lf-brand-cover-bottom>span{display:block}.lf-brand-book h1{font-size:3.25rem}.lf-brand-chapter-heading{gap:.8rem}.lf-brand-pillars{grid-template-columns:1fr;gap:1rem}.lf-brand-chapter{padding-bottom:2rem}.lf-brand-palette{gap:1rem}.lf-brand-swatch-color{height:120px;padding:.75rem}.lf-brand-swatch-color>span:last-child{font-size:.7rem}.lf-brand-functional{grid-template-columns:1fr}.lf-brand-textures{gap:1rem}.lf-brand-texture{height:140px}.lf-brand-applications{grid-template-columns:1fr}.lf-brand-applications figure:first-child{grid-column:auto}.lf-brand-logo-grid{grid-template-columns:1fr}.lf-brand-family-list article{grid-template-columns:24px 1fr}.lf-brand-family-list p{grid-column:2}.lf-brand-book-end,.lf-brand-code-header{align-items:start;flex-direction:column}.lf-brand-observation,.lf-brand-interface-sample{padding:1.2rem}.lf-brand-service-demo{grid-template-columns:40px 1fr}.lf-brand-type-title{padding:1.5rem}.lf-brand-cover-lead{font-size:1.8rem;}.lf-brand-cover-note{font-size:.95rem}}
+@media(prefers-reduced-motion:reduce){.lf-brand-book *{scroll-behavior:auto;}}
