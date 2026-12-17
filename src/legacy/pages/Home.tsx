@@ -48,7 +48,7 @@ function ShapesArt() {
   );
 }
 
-function Home() {
+function Home({ pageText = {} }: { pageText?: Record<string, string> }) {
   return (
     <main>
       <div>
@@ -68,9 +68,7 @@ function Home() {
 
               {/* Texto (direita) */}
               <div className="col-12 col-md-5 col-lg-4 lf-home-intro-copy">
-                <h1 id="inicio-heading" className="text-start lf-home-intro-title">
-                  A <span style={{ color: '#EB5F2C' }}>LeFul Design House</span>{' '}
-                  é uma casa de projetos em <span style={{ color: '#EB5F2C' }}>design, tecnologia e educação.</span>
+                <h1 id="inicio-heading" className="text-start lf-home-intro-title">{pageText.text_001 ?? "A"}{" "}<span style={{ color: '#EB5F2C' }}>{pageText.text_002 ?? "LeFul Design House"}</span>{' '}{pageText.text_003 ?? "é uma casa de projetos em"}{" "}<span style={{ color: '#EB5F2C' }}>{pageText.text_004 ?? "design, tecnologia e educação."}</span>
                 </h1>
                 
                 <div 
@@ -85,18 +83,13 @@ function Home() {
                   }}
                 ></div>
                 
-                <p className="text-grey mt-3 lf-home-intro-description">
-                  Criamos <strong className="fw-bold">produtos digitais, identidades e experiências</strong>, 
-                  desenvolvemos <strong className="fw-bold">tecnologia com propósito</strong> e 
-                  transformamos <strong className="fw-bold">pesquisa em educação</strong> — com a acessibilidade 
-                  e a inclusão presentes em cada projeto.
-                </p>
+                <p className="text-grey mt-3 lf-home-intro-description">{pageText.text_005 ?? "Criamos"}{" "}<strong className="fw-bold">{pageText.text_006 ?? "produtos digitais, identidades e experiências"}</strong>{pageText.text_007 ?? ", desenvolvemos"}{" "}<strong className="fw-bold">{pageText.text_008 ?? "tecnologia com propósito"}</strong>{" "}{pageText.text_009 ?? "e transformamos"}{" "}<strong className="fw-bold">{pageText.text_010 ?? "pesquisa em educação"}</strong>{" "}{pageText.text_011 ?? "— com a acessibilidade e a inclusão presentes em cada projeto."}</p>
                 
                 
                 <div className="mt-3 text-center text-md-start">
                   <div className="d-inline-flex flex-column align-items-center">
                     <Link 
-                      to="/manifesto" 
+                      to={pageText.text_012 || "/manifesto"} 
                       className="shadow" 
                       style={{ 
                         backgroundColor: '#C4471B', 
@@ -109,9 +102,7 @@ function Home() {
                         fontWeight: '600'
                       }}
                       aria-label="Leia o manifesto da LeFul: design, tecnologia e educação"
-                    >
-                      Manifesto Metodológico
-                    </Link>
+                    >{pageText.text_013 ?? "Manifesto Metodológico"}</Link>
                     <img
                       className="mt-4"
                       src='https://uycxgjzhawzvblaqlpdc.supabase.co/storage/v1/object/public/img/vector_home.png'
@@ -142,9 +133,7 @@ function Home() {
                 </div>
                 
                 <div className="col-12 col-md-7 col-lg-6">
-                  <h2 id="fundamental-heading" className="text-start" style={{ fontSize: '1.75rem' }}>
-                    DESIGN & TECNOLOGIA SOB MEDIDA
-                  </h2>
+                  <h2 id="fundamental-heading" className="text-start" style={{ fontSize: '1.75rem' }}>{pageText.text_014 ?? "DESIGN & TECNOLOGIA SOB MEDIDA"}</h2>
                   
                   <div 
                     role="separator" 
@@ -158,18 +147,13 @@ function Home() {
                     }}
                   ></div>
                   
-                  <p className="text-start text-grey mt-3" style={{ fontSize: '1.05rem', lineHeight: '1.6' }}>
-                    Do conceito ao código, projetamos <strong className="fw-bold">interfaces, sites, plataformas e design systems</strong>{' '}
-                    que unem estética, usabilidade e engenharia front-end de qualidade.
-                  </p>
-                  <p className="text-start text-grey" style={{ fontSize: '1.05rem', lineHeight: '1.6' }}>
-                    Cada entrega nasce acessível e em conformidade com a <strong className="fw-bold">ABNT NBR 17225</strong> e as{' '}
-                    <strong className="fw-bold">WCAG 2.2</strong> — porque um bom projeto funciona para todas as pessoas.
-                  </p>
+                  <p className="text-start text-grey mt-3" style={{ fontSize: '1.05rem', lineHeight: '1.6' }}>{pageText.text_015 ?? "Do conceito ao código, projetamos"}{" "}<strong className="fw-bold">{pageText.text_016 ?? "interfaces, sites, plataformas e design systems"}</strong>{' '}{pageText.text_017 ?? "que unem estética, usabilidade e engenharia front-end de qualidade."}</p>
+                  <p className="text-start text-grey" style={{ fontSize: '1.05rem', lineHeight: '1.6' }}>{pageText.text_018 ?? "Cada entrega nasce acessível e em conformidade com a"}{" "}<strong className="fw-bold">{pageText.text_019 ?? "ABNT NBR 17225"}</strong>{" "}{pageText.text_020 ?? "e as"}{' '}
+                    <strong className="fw-bold">{pageText.text_021 ?? "WCAG 2.2"}</strong>{" "}{pageText.text_022 ?? "— porque um bom projeto funciona para todas as pessoas."}</p>
                   
                   <div className="col mt-4 text-center text-md-start">
                     <Link 
-                      to="/projetos" 
+                      to={pageText.text_023 || "/projetos"} 
                       className="shadow" 
                       style={{ 
                         backgroundColor: '#0B6FA4', 
@@ -182,9 +166,7 @@ function Home() {
                         fontWeight: '600'
                       }}
                       aria-label="Conheça os projetos da LeFul"
-                    >
-                      Conheça Nossos Projetos
-                    </Link>
+                    >{pageText.text_024 ?? "Conheça Nossos Projetos"}</Link>
                   </div>
                 </div>
               </div>
@@ -205,9 +187,7 @@ function Home() {
               </div>
               
               <div className="col-12 col-md-6 col-lg-5">
-                <h2 id="clareza-heading" className="text-start text-md-start" style={{ fontSize: '1.75rem' }}>
-                  EDUCAÇÃO, PESQUISA & INOVAÇÃO
-                </h2>
+                <h2 id="clareza-heading" className="text-start text-md-start" style={{ fontSize: '1.75rem' }}>{pageText.text_025 ?? "EDUCAÇÃO, PESQUISA & INOVAÇÃO"}</h2>
                 
                 <div 
                   role="separator" 
@@ -221,18 +201,14 @@ function Home() {
                   }}
                 ></div>
                 
-                <p className="text-start text-md-start text-grey mt-3" style={{ fontSize: '1.05rem', lineHeight: '1.6' }}>
-                  Transformamos pesquisa em conhecimento aplicado: frameworks próprios validados por <strong className="fw-bold">Design Science Research (PPGEGC/UFSC)</strong> e 
-                  registrados no INPI, como o método <strong className="fw-bold">CADUX</strong> e o simulador interativo <strong className="fw-bold">Jornada da Acessibilidade</strong>.
+                <p className="text-start text-md-start text-grey mt-3" style={{ fontSize: '1.05rem', lineHeight: '1.6' }}>{pageText.text_026 ?? "Transformamos pesquisa em conhecimento aplicado: frameworks próprios validados por"}{" "}<strong className="fw-bold">{pageText.text_027 ?? "Design Science Research (PPGEGC/UFSC)"}</strong>{" "}{pageText.text_028 ?? "e registrados no INPI, como o método"}{" "}<strong className="fw-bold">{pageText.text_029 ?? "CADUX"}</strong>{" "}{pageText.text_030 ?? "e o simulador interativo"}{" "}<strong className="fw-bold">{pageText.text_031 ?? "Jornada da Acessibilidade"}</strong>.
                 </p>
-                <p className="text-start text-md-start text-grey" style={{ fontSize: '1.05rem', lineHeight: '1.6' }}>
-                  Pela <strong className="fw-bold">LeFul Academy</strong>, oferecemos cursos, workshops e materiais educacionais, e pesquisamos{' '}
-                  <strong className="fw-bold">Web Agêntica e Inteligência Artificial</strong> para ambientes de aprendizagem e plataformas digitais.
-                </p>
+                <p className="text-start text-md-start text-grey" style={{ fontSize: '1.05rem', lineHeight: '1.6' }}>{pageText.text_032 ?? "Pela"}{" "}<strong className="fw-bold">{pageText.text_033 ?? "LeFul Academy"}</strong>{pageText.text_034 ?? ", oferecemos cursos, workshops e materiais educacionais, e pesquisamos"}{' '}
+                  <strong className="fw-bold">{pageText.text_035 ?? "Web Agêntica e Inteligência Artificial"}</strong>{" "}{pageText.text_036 ?? "para ambientes de aprendizagem e plataformas digitais."}</p>
                 
                 <div className="col mt-4 text-center text-md-start">
                   <Link 
-                    to="/academy" 
+                    to={pageText.text_037 || "/academy"} 
                     className="shadow" 
                     style={{ 
                       backgroundColor: '#333333', 
@@ -245,9 +221,7 @@ function Home() {
                       fontWeight: '600'
                     }}
                     aria-label="Conheça a LeFul Academy, metodologias e pesquisas"
-                  >
-                    LeFul Academy & Pesquisas
-                  </Link>
+                  >{pageText.text_038 ?? "LeFul Academy & Pesquisas"}</Link>
                 </div>
               </div>
               
@@ -284,13 +258,9 @@ function Home() {
                   }}
                 ></div>
                 
-                <h3 id="inclusao-heading" className="fs-2 mb-3 fw-bold">
-                  Design, tecnologia e educação: três frentes, um mesmo compromisso com a inclusão.
-                </h3>
+                <h3 id="inclusao-heading" className="fs-2 mb-3 fw-bold">{pageText.text_039 ?? "Design, tecnologia e educação: três frentes, um mesmo compromisso com a inclusão."}</h3>
                 
-                <p className="fs-5 text-grey">
-                  Uma casa de projetos liderada por quem integrou o <strong>Comitê ABNT/CB-040</strong> e une 
-                  prática de mercado à pesquisa acadêmica (<strong>PPGEGC/UFSC</strong>).
+                <p className="fs-5 text-grey">{pageText.text_040 ?? "Uma casa de projetos liderada por quem integrou o"}{" "}<strong>{pageText.text_041 ?? "Comitê ABNT/CB-040"}</strong>{" "}{pageText.text_042 ?? "e une prática de mercado à pesquisa acadêmica ("}<strong>{pageText.text_043 ?? "PPGEGC/UFSC"}</strong>).
                 </p>
                 <div 
                   role="separator" 
@@ -344,7 +314,7 @@ function Home() {
                 loading="lazy"
                 aria-describedby="image-description"
               />
-              <span id="image-description" className="sr-only">Logotipo oficial da LeFul Design House</span>
+              <span id="image-description" className="sr-only">{pageText.text_044 ?? "Logotipo oficial da LeFul Design House"}</span>
             </div>
 
             {/* Parte direita - Conteúdo */}
@@ -357,8 +327,7 @@ function Home() {
                 lineHeight: '1.3',
                 marginBottom: '1.5rem',
                 color: '#1a1a1a'
-              }}>
-                Uma casa de projetos: <span style={{ color: '#B93A10' }}>do conceito à experiência</span>.
+              }}>{pageText.text_045 ?? "Uma casa de projetos:"}{" "}<span style={{ color: '#B93A10' }}>{pageText.text_046 ?? "do conceito à experiência"}</span>.
               </h2>
               
               <div 
@@ -377,10 +346,7 @@ function Home() {
                 lineHeight: '1.6',
                 marginBottom: '1.5rem',
                 color: '#333'
-              }}>
-                Somos uma <strong style={{ fontWeight: 'bold' }}>casa de projetos que integra Design, Tecnologia e Educação</strong>. 
-                Atuamos em quatro frentes principais:
-              </p>
+              }}>{pageText.text_047 ?? "Somos uma"}{" "}<strong style={{ fontWeight: 'bold' }}>{pageText.text_048 ?? "casa de projetos que integra Design, Tecnologia e Educação"}</strong>{pageText.text_049 ?? ". Atuamos em quatro frentes principais:"}</p>
               
               <ul style={{
                 margin: '1.5rem 0',
@@ -388,17 +354,13 @@ function Home() {
                 listStyleType: 'none'
               }} aria-label="Nossos serviços especializados">
                 <li style={{ marginBottom: '0.8rem', fontSize: '1.05rem', color: '#1a1a1a' }}>
-                  • <strong>Design de Produtos & Identidade:</strong> UX, interfaces, identidade visual e design systems inclusivos.
-                </li>
+                  • <strong>{pageText.text_050 ?? "Design de Produtos & Identidade:"}</strong>{" "}{pageText.text_051 ?? "UX, interfaces, identidade visual e design systems inclusivos."}</li>
                 <li style={{ marginBottom: '0.8rem', fontSize: '1.05rem', color: '#1a1a1a' }}>
-                  • <strong>Tecnologia & Desenvolvimento:</strong> Sites, plataformas e soluções com IA, construídos com código acessível.
-                </li>
+                  • <strong>{pageText.text_052 ?? "Tecnologia & Desenvolvimento:"}</strong>{" "}{pageText.text_053 ?? "Sites, plataformas e soluções com IA, construídos com código acessível."}</li>
                 <li style={{ marginBottom: '0.8rem', fontSize: '1.05rem', color: '#1a1a1a' }}>
-                  • <strong>Educação & Capacitação:</strong> Cursos, workshops CADUX e recursos educacionais digitais.
-                </li>
+                  • <strong>{pageText.text_054 ?? "Educação & Capacitação:"}</strong>{" "}{pageText.text_055 ?? "Cursos, workshops CADUX e recursos educacionais digitais."}</li>
                 <li style={{ marginBottom: '0.8rem', fontSize: '1.05rem', color: '#1a1a1a' }}>
-                  • <strong>Acessibilidade & Conformidade:</strong> Auditorias e laudos ABNT NBR 17225 e LBI para produtos existentes.
-                </li>
+                  • <strong>{pageText.text_056 ?? "Acessibilidade & Conformidade:"}</strong>{" "}{pageText.text_057 ?? "Auditorias e laudos ABNT NBR 17225 e LBI para produtos existentes."}</li>
               </ul>
               
               <div style={{
@@ -408,7 +370,7 @@ function Home() {
                 marginTop: '2rem'
               }}>
                 <Link 
-                  to="/servicos"
+                  to={pageText.text_058 || "/servicos"}
                   style={{
                     background: '#B93A10',
                     color: 'white',
@@ -419,11 +381,9 @@ function Home() {
                     transition: 'all 0.3s ease'
                   }}
                   aria-label="Conheça nossas consultorias e serviços"
-                >
-                  Conheça Nossos Serviços
-                </Link>
+                >{pageText.text_059 ?? "Conheça Nossos Serviços"}</Link>
                 <Link 
-                  to="/politica" 
+                  to={pageText.text_060 || "/politica"} 
                   style={{
                     border: '1px solid #1a1a1a',
                     padding: '0.9rem 1.8rem',
@@ -434,9 +394,7 @@ function Home() {
                     color: '#1a1a1a'
                   }}
                   aria-label="Leia nossa política e compromisso com a acessibilidade"
-                >
-                  Nossa Política de Acessibilidade
-                </Link>
+                >{pageText.text_061 ?? "Nossa Política de Acessibilidade"}</Link>
               </div>
             </div>
           </div>
@@ -452,14 +410,9 @@ function Home() {
           <div className="container px-4">
             <div className="mx-auto text-center" style={{ maxWidth: '850px' }}>
               <div className="mb-6" data-aos="fade-up">
-                <h3 id="cta-heading" className="fs-1 fw-bold mb-4">
-                  Vamos tirar o seu <span className="text-primary">próximo projeto</span> do papel?
-                </h3>
+                <h3 id="cta-heading" className="fs-1 fw-bold mb-4">{pageText.text_062 ?? "Vamos tirar o seu"}{" "}<span className="text-primary">{pageText.text_063 ?? "próximo projeto"}</span>{" "}{pageText.text_064 ?? "do papel?"}</h3>
                 
-                <p className="fs-5 text-muted mb-5">
-                  Conte sua ideia: projetamos, desenvolvemos e capacitamos equipes para criar 
-                  experiências digitais inclusivas e de alto impacto.
-                </p>
+                <p className="fs-5 text-muted mb-5">{pageText.text_065 ?? "Conte sua ideia: projetamos, desenvolvemos e capacitamos equipes para criar experiências digitais inclusivas e de alto impacto."}</p>
               </div>
 
               {/* Grupo de botões */}
@@ -470,7 +423,7 @@ function Home() {
                 style={{ padding: '1.5rem 0' }}
               >
                 <Link 
-                  to="/contato" 
+                  to={pageText.text_066 || "/contato"} 
                   className="btn btn-primary fs-6 px-4 py-3 shadow-lg-hover fw-bold"
                   aria-label="Fale com a LeFul sobre o seu projeto"
                   style={{
@@ -480,16 +433,14 @@ function Home() {
                   onMouseOver={(e: MouseEvent<HTMLAnchorElement>) => e.currentTarget.style.transform = 'translateY(-3px)'}
                   onMouseOut={(e: MouseEvent<HTMLAnchorElement>) => e.currentTarget.style.transform = 'translateY(0)'}
                 >
-                  <i className="bi bi-chat-left-text me-2"></i> Iniciar um Projeto
-                </Link>
+                  <i className="bi bi-chat-left-text me-2"></i>{" "}{pageText.text_067 ?? "Iniciar um Projeto"}</Link>
                 
                 <a 
                   href="#inicio" 
                   className="btn btn-outline-primary fs-6 px-4 py-3 fw-semibold"
                   aria-label="Voltar ao topo da página"
                 >
-                  <i className="bi bi-arrow-up-circle me-2"></i> Voltar ao topo
-                </a>
+                  <i className="bi bi-arrow-up-circle me-2"></i>{" "}{pageText.text_068 ?? "Voltar ao topo"}</a>
               </div>
 
 

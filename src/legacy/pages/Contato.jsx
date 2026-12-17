@@ -19,7 +19,7 @@ import '../Styles/global.css';
 //    Substitua pelo slug que você criou (ex.: 'send-contact-email').
 const EDGE_FUNCTION_NAME = 'resend-email';
 
-export default function Contato() {
+export default function Contato({ pageText = {} }) {
   const { state } = useLocation();
   const assunto = typeof state?.assunto === "string" ? state.assunto : "";
   const [formData, setFormData] = useState({
@@ -162,14 +162,11 @@ export default function Contato() {
                 color: '#70D0FB',
                 textTransform: 'uppercase',
               }}
-            >
-              Canal Oficial de Atendimento Técnico
-            </span>
+            >{pageText.text_001 ?? "Canal Oficial de Atendimento Técnico"}</span>
           </div>
 
-          <h1 id="contato-heading" className="display-5 fw-bold mb-2">
-            Fale com Nossa{' '}
-            <span style={{ color: '#009FE3' }}>Liderança Especializada</span>
+          <h1 id="contato-heading" className="display-5 fw-bold mb-2">{pageText.text_002 ?? "Fale com Nossa"}{' '}
+            <span style={{ color: '#009FE3' }}>{pageText.text_003 ?? "Liderança Especializada"}</span>
           </h1>
 
           <div
@@ -184,15 +181,11 @@ export default function Contato() {
           <p
             className="lead text-light opacity-90 mx-auto"
             style={{ fontSize: '1.05rem', lineHeight: '1.6' }}
-          >
-            Consulte a nossa equipe de <strong>especialistas</strong> para
-            auditorias periciais (ABNT NBR 17225:2025), treinamentos in-company
-            (CADUX ®) e parcerias em Web Agêntica.
-          </p>
+          >{pageText.text_004 ?? "Consulte a nossa equipe de"}{" "}<strong>{pageText.text_005 ?? "especialistas"}</strong>{" "}{pageText.text_006 ?? "para auditorias periciais (ABNT NBR 17225:2025), treinamentos in-company (CADUX ®) e parcerias em Web Agêntica."}</p>
 
           <div className="d-flex justify-content-center gap-3 mt-4 flex-wrap">
             <Link
-              to="/agendamento"
+              to={pageText.text_007 || "/agendamento"}
               className="btn px-4 py-2 fw-bold shadow-sm d-inline-flex align-items-center"
               style={{
                 backgroundColor: '#0B6FA4',
@@ -201,15 +194,13 @@ export default function Contato() {
                 borderRadius: '24px',
               }}
             >
-              <FaCalendarCheck className="me-2" /> Agendar Reunião de 20 Minutos{' '}
+              <FaCalendarCheck className="me-2" />{" "}{pageText.text_008 ?? "Agendar Reunião de 20 Minutos"}{' '}
               <FaArrowRight className="ms-2" size={12} />
             </Link>
             <a
               href="#formulario"
               className="btn btn-outline-light px-4 py-2 fw-semibold rounded-pill"
-            >
-              Enviar Mensagem por Escrito
-            </a>
+            >{pageText.text_009 ?? "Enviar Mensagem por Escrito"}</a>
           </div>
         </div>
       </header>
@@ -221,19 +212,12 @@ export default function Contato() {
             {/* Box Lateral */}
             <div className="col-12 col-lg-4">
               <div className="lf-contact-details h-100 d-flex flex-column">
-                <span className="badge bg-light text-primary border mb-3 fw-bold small">
-                  CONSULTORIA B2B &amp; P&amp;D
-                </span>
-                <h2 className="h5 fw-bold text-dark mb-2">
-                  LeFul Design House ®
-                </h2>
+                <span className="badge bg-light text-primary border mb-3 fw-bold small">{pageText.text_010 ?? "CONSULTORIA B2B & P&D"}</span>
+                <h2 className="h5 fw-bold text-dark mb-2">{pageText.text_011 ?? "LeFul Design House ®"}</h2>
                 <p
                   className="small text-muted mb-4"
                   style={{ lineHeight: '1.6' }}
-                >
-                  Atendimento especializado para empresas de software,
-                  departamentos jurídicos, EdTechs e polos de inovação.
-                </p>
+                >{pageText.text_012 ?? "Atendimento especializado para empresas de software, departamentos jurídicos, EdTechs e polos de inovação."}</p>
 
                 <div className="mb-4">
                   <div className="d-flex align-items-start mb-3">
@@ -241,15 +225,11 @@ export default function Contato() {
                       <FaEnvelope size={16} />
                     </div>
                     <div>
-                      <strong className="d-block text-dark small">
-                        E-mail:
-                      </strong>
+                      <strong className="d-block text-dark small">{pageText.text_013 ?? "E-mail:"}</strong>
                       <a
                         href="mailto:atendimentoo@leful.com.br"
                         className="text-decoration-none small text-primary fw-semibold"
-                      >
-                        atendimento@leful.com.br
-                      </a>
+                      >{pageText.text_014 ?? "atendimento@leful.com.br"}</a>
                     </div>
                   </div>
 
@@ -258,17 +238,13 @@ export default function Contato() {
                       <FaPhoneAlt size={16} />
                     </div>
                     <div>
-                      <strong className="d-block text-dark small">
-                        Telefone / WhatsApp:
-                      </strong>
+                      <strong className="d-block text-dark small">{pageText.text_015 ?? "Telefone / WhatsApp:"}</strong>
                       <a
                         href="https://wa.me/5511918512332"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-decoration-none small text-primary fw-semibold"
-                      >
-                        (11) 91851-2332
-                      </a>
+                      >{pageText.text_016 ?? "(11) 91851-2332"}</a>
                     </div>
                   </div>
 
@@ -277,31 +253,23 @@ export default function Contato() {
                       <FaLinkedin size={16} />
                     </div>
                     <div>
-                      <strong className="d-block text-dark small">
-                        LinkedIn:
-                      </strong>
+                      <strong className="d-block text-dark small">{pageText.text_017 ?? "LinkedIn:"}</strong>
                       <a
                         href="https://www.linkedin.com/company/leful-designhouse"
                         target="_blank"
                         rel="noopener noreferrer"
                         className="text-decoration-none small text-primary fw-semibold"
-                      >
-                        linkedin.com/company/leful-designhouse
-                      </a>
+                      >{pageText.text_018 ?? "linkedin.com/company/leful-designhouse"}</a>
                     </div>
                   </div>
                 </div>
 
                 <div className="lf-panel-notice mt-auto">
-                  <strong className="small text-dark d-block mb-1">
-                    Demandas Acadêmicas &amp; Bancas:
-                  </strong>
+                  <strong className="small text-dark d-block mb-1">{pageText.text_019 ?? "Demandas Acadêmicas & Bancas:"}</strong>
                   <p
                     className="small text-muted mb-0"
                     style={{ fontSize: '0.78rem', lineHeight: '1.5' }}
-                  >
-                    Alunos e pesquisadores devem utilizar exclusivamente o canal
-                    institucional:{' '}
+                  >{pageText.text_020 ?? "Alunos e pesquisadores devem utilizar exclusivamente o canal institucional:"}{' '}
                     <code>renan.paula.binda@ufsc.br</code>.
                   </p>
                 </div>
@@ -313,19 +281,14 @@ export default function Contato() {
               <div className="lf-contact-form-panel">
                 <div className="d-flex justify-content-between align-items-start mb-3 flex-wrap gap-2">
                   <div>
-                    <h2 className="h4 fw-bold text-dark mb-1">
-                      Formulário de Triagem Técnica
-                    </h2>
-                    <p className="small text-muted mb-0">
-                      Campos com asterisco (*) são de preenchimento compulsório.
-                    </p>
+                    <h2 className="h4 fw-bold text-dark mb-1">{pageText.text_021 ?? "Formulário de Triagem Técnica"}</h2>
+                    <p className="small text-muted mb-0">{pageText.text_022 ?? "Campos com asterisco (*) são de preenchimento compulsório."}</p>
                   </div>
                   <Link
-                    to="/agendamento"
+                    to={pageText.text_023 || "/agendamento"}
                     className="btn btn-sm btn-outline-primary fw-bold"
                   >
-                    <FaCalendarCheck className="me-1" /> Reunião em Vídeo
-                  </Link>
+                    <FaCalendarCheck className="me-1" />{" "}{pageText.text_024 ?? "Reunião em Vídeo"}</Link>
                 </div>
 
                 {/* Resumo de Erros Acessível */}
@@ -342,9 +305,7 @@ export default function Contato() {
                         className="me-2 flex-shrink-0"
                         size={16}
                       />
-                      <strong className="small">
-                        Corrija os seguintes campos para prosseguir:
-                      </strong>
+                      <strong className="small">{pageText.text_025 ?? "Corrija os seguintes campos para prosseguir:"}</strong>
                     </div>
                     <ul className="small mb-0 ps-3">
                       {Object.values(errors).map((err, i) => (
@@ -361,14 +322,8 @@ export default function Contato() {
                     role="status"
                   >
                     <FaCheckCircle className="text-success mb-2" size={40} />
-                    <h3 className="h5 fw-bold text-dark mb-1">
-                      Mensagem Encaminhada com Sucesso
-                    </h3>
-                    <p className="small text-muted mb-3">
-                      Seus dados foram validados e inseridos na esteira de
-                      atendimento técnico. O retorno será emitido em até 24 horas
-                      úteis.
-                    </p>
+                    <h3 className="h5 fw-bold text-dark mb-1">{pageText.text_026 ?? "Mensagem Encaminhada com Sucesso"}</h3>
+                    <p className="small text-muted mb-3">{pageText.text_027 ?? "Seus dados foram validados e inseridos na esteira de atendimento técnico. O retorno será emitido em até 24 horas úteis."}</p>
                     <button
                       type="button"
                       className="btn btn-sm btn-outline-secondary"
@@ -383,9 +338,7 @@ export default function Contato() {
                           mensagem: assunto ? `Gostaria de conversar sobre: ${assunto}.` : '',
                         });
                       }}
-                    >
-                      Enviar Nova Mensagem
-                    </button>
+                    >{pageText.text_028 ?? "Enviar Nova Mensagem"}</button>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} noValidate>
@@ -395,8 +348,7 @@ export default function Contato() {
                         <label
                           htmlFor="campo-nome"
                           className="form-label small fw-bold text-dark mb-1"
-                        >
-                          Nome Completo{' '}
+                        >{pageText.text_029 ?? "Nome Completo"}{' '}
                           <span className="text-danger">*</span>
                         </label>
                         <input
@@ -427,8 +379,7 @@ export default function Contato() {
                         <label
                           htmlFor="campo-email"
                           className="form-label small fw-bold text-dark mb-1"
-                        >
-                          E-mail Corporativo{' '}
+                        >{pageText.text_030 ?? "E-mail Corporativo"}{' '}
                           <span className="text-danger">*</span>
                         </label>
                         <input
@@ -462,8 +413,7 @@ export default function Contato() {
                         <label
                           htmlFor="campo-escopo"
                           className="form-label small fw-bold text-dark mb-1"
-                        >
-                          Escopo do Projeto{' '}
+                        >{pageText.text_031 ?? "Escopo do Projeto"}{' '}
                           <span className="text-danger">*</span>
                         </label>
                         <select
@@ -480,23 +430,12 @@ export default function Contato() {
                             errors.tipoDemanda ? 'erro-escopo' : undefined
                           }
                         >
-                          <option value="">-- Selecione o serviço --</option>
-                          <option value="auditoria-nbr">
-                            Auditoria Express NBR 17225:2025 &amp; Laudo
-                            Pericial
-                          </option>
-                          <option value="workshop-cadux">
-                            Workshop In-Company CADUX ® (Treinamento)
-                          </option>
-                          <option value="design-system">
-                            Consultoria para Design System Inclusivo
-                          </option>
-                          <option value="web-agentica">
-                            Projetos de P&amp;D em Web Agêntica e IA
-                          </option>
-                          <option value="conformidade-lbi">
-                            Adequação Regulatória (Art. 63 LBI / TAC)
-                          </option>
+                          <option value="">{pageText.text_032 ?? "-- Selecione o serviço --"}</option>
+                          <option value="auditoria-nbr">{pageText.text_033 ?? "Auditoria Express NBR 17225:2025 & Laudo Pericial"}</option>
+                          <option value="workshop-cadux">{pageText.text_034 ?? "Workshop In-Company CADUX ® (Treinamento)"}</option>
+                          <option value="design-system">{pageText.text_035 ?? "Consultoria para Design System Inclusivo"}</option>
+                          <option value="web-agentica">{pageText.text_036 ?? "Projetos de P&D em Web Agêntica e IA"}</option>
+                          <option value="conformidade-lbi">{pageText.text_037 ?? "Adequação Regulatória (Art. 63 LBI / TAC)"}</option>
                         </select>
                         {errors.tipoDemanda && (
                           <div
@@ -513,9 +452,7 @@ export default function Contato() {
                         <label
                           htmlFor="campo-empresa"
                           className="form-label small fw-bold text-dark mb-1"
-                        >
-                          Empresa / Instituição
-                        </label>
+                        >{pageText.text_038 ?? "Empresa / Instituição"}</label>
                         <input
                           type="text"
                           id="campo-empresa"
@@ -532,9 +469,7 @@ export default function Contato() {
                         <label
                           htmlFor="campo-telefone"
                           className="form-label small fw-bold text-dark mb-1"
-                        >
-                          Telefone com DDD
-                        </label>
+                        >{pageText.text_039 ?? "Telefone com DDD"}</label>
                         <input
                           type="tel"
                           id="campo-telefone"
@@ -551,9 +486,7 @@ export default function Contato() {
                         <label
                           htmlFor="campo-mensagem"
                           className="form-label small fw-bold text-dark mb-1"
-                        >
-                          Contexto da Demanda ou URL do Projeto *
-                        </label>
+                        >{pageText.text_040 ?? "Contexto da Demanda ou URL do Projeto *"}</label>
                         <textarea
                           required
                           minLength={5}
