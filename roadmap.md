@@ -69,7 +69,7 @@
 - [ ] Validação editorial de métricas, selos, vínculos e regras do manual: aguardam comprovação do proprietário.
 
 ## Identidade visual a partir das referências
-- [ ] Extrair paleta, registrar limites de identificação tipográfica e criar recursos vetoriais reutilizáveis.
-- [ ] Reconstruir Design System e Identidade Visual com fundamentos compartilhados.
-- [ ] Preparar estratégia de aplicação por famílias, sem alterar as demais páginas nesta etapa.
-- [ ] Conferir as duas apresentações no computador e celular.
+- [x] Extrair paleta, registrar limites de identificação tipográfica e criar recursos vetoriais reutilizáveis.
+- [x] Reconstruir Design System e Identidade Visual com fundamentos compartilhados.
+- [x] Preparar estratégia de aplicação por famílias em .lovable/reviews/brand-rollout.md e no manual, sem alterar as demais páginas nesta etapa.
+- [x] Conferir manual público, Design System e manual administrativo em 1280px e 390px; navegação, imagens, formulário e cópia de variáveis verificados com conta temporária.

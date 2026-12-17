@@ -63,3 +63,4 @@ use the editor.
 - Word/EPUB conversion runs in browser events with Mammoth and JSZip, sanitized XHTML and EPUB3 navigation; why: keep document bytes local until the administrator explicitly saves them.
 - Contact submissions persist to contact_messages before optional external email notification; why: missing email configuration must not lose requests.
 - Sanitize formatted lesson and slide text with an explicit tag/attribute/style allowlist; why: preserve formatting without script execution.
+- BrandFoundations shares both manuals; BrandSystem.css scopes --lf-brand-* tokens to them to preserve other pages.
