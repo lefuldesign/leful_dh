@@ -1,0 +1,2 @@
+ALTER TABLE public.page_texts DROP CONSTRAINT page_texts_page_check;
+ALTER TABLE public.page_texts ADD CONSTRAINT page_texts_page_check CHECK (page IN ('servicos','projetos','academy','home','sobre','manifesto','contato'));

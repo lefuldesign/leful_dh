@@ -1,7 +1,13 @@
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { publicContentOptions } from "@/lib/content.functions";
+import { ContentError, ContentNotFound } from "@/components/admin/ContentError";
 import { createFileRoute } from "@tanstack/react-router";
 import Page from "@/legacy/pages/Home";
 
 export const Route = createFileRoute("/")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(publicContentOptions("home")),
+  errorComponent: ContentError,
+  notFoundComponent: ContentNotFound,
   head: () => ({
     meta: [
       { title: "Início | LeFul" },
@@ -16,5 +22,8 @@ export const Route = createFileRoute("/")({
 });
 
 function HomePage() {
-  return <Page />;
+  const { data } = useSuspenseQuery(publicContentOptions("home"));
+  const content = data[0]?.content;
+  const pageText = content && typeof content === "object" && !Array.isArray(content) ? content : {};
+  return <Page pageText={pageText as Record<string, string>} />;
 }

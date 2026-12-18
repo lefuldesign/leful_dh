@@ -26,6 +26,7 @@ function AdminLayout() {
             <Link to="/admin" className="nav-link" activeProps={{ className: "nav-link active" }} activeOptions={{ exact: true }}>Visão geral</Link>
             <Link to="/admin/design-system" className="nav-link" activeProps={{ className: "nav-link active" }}>Design System</Link>
             <Link to="/admin/identidade-visual" className="nav-link" activeProps={{ className: "nav-link active" }}>Identidade Visual</Link>
+            <Link to="/admin/institucional" className="nav-link" activeProps={{ className: "nav-link active" }}>Institucional</Link>
             <Link to="/admin/servicos" className="nav-link" activeProps={{ className: "nav-link active" }}>Serviços</Link>
             <Link to="/admin/projetos" className="nav-link" activeProps={{ className: "nav-link active" }}>Projetos</Link>
             <Link to="/admin/academy" className="nav-link" activeProps={{ className: "nav-link active" }}>Academy</Link>

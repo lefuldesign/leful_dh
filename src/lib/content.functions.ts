@@ -11,6 +11,7 @@ import {
   updatePageTexts,
 } from "./content.server";
 import { pageSchema, saveContentSchema } from "./content-validation";
+import { institutionalPages } from "./institutional-config";
 import type { ContentPage } from "./content-config";
 import type { Json } from "@/integrations/supabase/types";
 
@@ -44,6 +45,7 @@ export const saveContent = createServerFn({ method: "POST" })
         data.content as NonNullable<Json>,
       );
     }
+    if (institutionalPages.includes(data.page as (typeof institutionalPages)[number])) throw new Error("As páginas institucionais só permitem editar o conjunto de textos existente.");
     const { data: texts, error: textsError } = await context.supabase
       .from("page_texts")
       .select("id")
@@ -62,7 +64,7 @@ export const saveContent = createServerFn({ method: "POST" })
       const table = context.supabase.from("servicos");
       result = await (data.id ? table.update(values).eq("id", data.id) : table.insert(values)).select("id").single();
     } else {
-      const table = context.supabase.from(contentTables[data.page]);
+      const table = context.supabase.from(contentTables[data.page as "projetos" | "academy"]);
       const full = { ...values, restricted: data.restricted };
       result = await (data.id ? table.update(full).eq("id", data.id) : table.insert(full)).select("id").single();
     }
@@ -75,6 +77,7 @@ export const deleteContent = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => z.object({ page: pageSchema, id: z.uuid() }).parse(input))
   .handler(async ({ context, data }) => {
     await requireContentAdmin(context.supabase, context.userId);
+    if (institutionalPages.includes(data.page as (typeof institutionalPages)[number])) throw new Error("As páginas institucionais só permitem editar o conjunto de textos existente.");
     const { data: texts, error: textsError } = await context.supabase
       .from("page_texts")
       .select("id")
@@ -83,7 +86,7 @@ export const deleteContent = createServerFn({ method: "POST" })
     if (textsError || texts)
       throw new Error("Os textos da página não podem ser excluídos; edite seus campos.");
     const { data: rows, error } = await context.supabase
-      .from(contentTables[data.page])
+      .from(contentTables[data.page as "projetos" | "academy"])
       .delete()
       .eq("id", data.id)
       .select("id");

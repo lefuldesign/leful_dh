@@ -62,6 +62,7 @@ import { Route as AuthenticatedAdminCursosRouteImport } from './routes/_authenti
 import { Route as AuthenticatedAdminDesignSystemRouteImport } from './routes/_authenticated/admin.design-system'
 import { Route as AuthenticatedAdminEpubRouteImport } from './routes/_authenticated/admin.epub'
 import { Route as AuthenticatedAdminIdentidadeVisualRouteImport } from './routes/_authenticated/admin.identidade-visual'
+import { Route as AuthenticatedAdminInstitucionalRouteImport } from './routes/_authenticated/admin.institucional'
 import { Route as AuthenticatedAdminMensagensRouteImport } from './routes/_authenticated/admin.mensagens'
 import { Route as AuthenticatedAdminMidiasRouteImport } from './routes/_authenticated/admin.midias'
 import { Route as AuthenticatedAdminProjetosRouteImport } from './routes/_authenticated/admin.projetos'
@@ -346,6 +347,12 @@ const AuthenticatedAdminIdentidadeVisualRoute =
     path: '/identidade-visual',
     getParentRoute: () => AuthenticatedAdminRoute,
   } as any)
+const AuthenticatedAdminInstitucionalRoute =
+  AuthenticatedAdminInstitucionalRouteImport.update({
+    id: '/institucional',
+    path: '/institucional',
+    getParentRoute: () => AuthenticatedAdminRoute,
+  } as any)
 const AuthenticatedAdminMensagensRoute =
   AuthenticatedAdminMensagensRouteImport.update({
     id: '/mensagens',
@@ -457,6 +464,7 @@ export interface FileRoutesByFullPath {
   '/admin/design-system': typeof AuthenticatedAdminDesignSystemRoute
   '/admin/epub': typeof AuthenticatedAdminEpubRoute
   '/admin/identidade-visual': typeof AuthenticatedAdminIdentidadeVisualRoute
+  '/admin/institucional': typeof AuthenticatedAdminInstitucionalRoute
   '/admin/mensagens': typeof AuthenticatedAdminMensagensRoute
   '/admin/midias': typeof AuthenticatedAdminMidiasRoute
   '/admin/projetos': typeof AuthenticatedAdminProjetosRoute
@@ -520,6 +528,7 @@ export interface FileRoutesByTo {
   '/admin/design-system': typeof AuthenticatedAdminDesignSystemRoute
   '/admin/epub': typeof AuthenticatedAdminEpubRoute
   '/admin/identidade-visual': typeof AuthenticatedAdminIdentidadeVisualRoute
+  '/admin/institucional': typeof AuthenticatedAdminInstitucionalRoute
   '/admin/mensagens': typeof AuthenticatedAdminMensagensRoute
   '/admin/midias': typeof AuthenticatedAdminMidiasRoute
   '/admin/projetos': typeof AuthenticatedAdminProjetosRoute
@@ -586,6 +595,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/design-system': typeof AuthenticatedAdminDesignSystemRoute
   '/_authenticated/admin/epub': typeof AuthenticatedAdminEpubRoute
   '/_authenticated/admin/identidade-visual': typeof AuthenticatedAdminIdentidadeVisualRoute
+  '/_authenticated/admin/institucional': typeof AuthenticatedAdminInstitucionalRoute
   '/_authenticated/admin/mensagens': typeof AuthenticatedAdminMensagensRoute
   '/_authenticated/admin/midias': typeof AuthenticatedAdminMidiasRoute
   '/_authenticated/admin/projetos': typeof AuthenticatedAdminProjetosRoute
@@ -652,6 +662,7 @@ export interface FileRouteTypes {
     | '/admin/design-system'
     | '/admin/epub'
     | '/admin/identidade-visual'
+    | '/admin/institucional'
     | '/admin/mensagens'
     | '/admin/midias'
     | '/admin/projetos'
@@ -715,6 +726,7 @@ export interface FileRouteTypes {
     | '/admin/design-system'
     | '/admin/epub'
     | '/admin/identidade-visual'
+    | '/admin/institucional'
     | '/admin/mensagens'
     | '/admin/midias'
     | '/admin/projetos'
@@ -780,6 +792,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/design-system'
     | '/_authenticated/admin/epub'
     | '/_authenticated/admin/identidade-visual'
+    | '/_authenticated/admin/institucional'
     | '/_authenticated/admin/mensagens'
     | '/_authenticated/admin/midias'
     | '/_authenticated/admin/projetos'
@@ -1214,6 +1227,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminIdentidadeVisualRouteImport
       parentRoute: typeof AuthenticatedAdminRoute
     }
+    '/_authenticated/admin/institucional': {
+      id: '/_authenticated/admin/institucional'
+      path: '/institucional'
+      fullPath: '/admin/institucional'
+      preLoaderRoute: typeof AuthenticatedAdminInstitucionalRouteImport
+      parentRoute: typeof AuthenticatedAdminRoute
+    }
     '/_authenticated/admin/mensagens': {
       id: '/_authenticated/admin/mensagens'
       path: '/mensagens'
@@ -1295,6 +1315,7 @@ interface AuthenticatedAdminRouteChildren {
   AuthenticatedAdminDesignSystemRoute: typeof AuthenticatedAdminDesignSystemRoute
   AuthenticatedAdminEpubRoute: typeof AuthenticatedAdminEpubRoute
   AuthenticatedAdminIdentidadeVisualRoute: typeof AuthenticatedAdminIdentidadeVisualRoute
+  AuthenticatedAdminInstitucionalRoute: typeof AuthenticatedAdminInstitucionalRoute
   AuthenticatedAdminMensagensRoute: typeof AuthenticatedAdminMensagensRoute
   AuthenticatedAdminMidiasRoute: typeof AuthenticatedAdminMidiasRoute
   AuthenticatedAdminProjetosRoute: typeof AuthenticatedAdminProjetosRoute
@@ -1312,6 +1333,7 @@ const AuthenticatedAdminRouteChildren: AuthenticatedAdminRouteChildren = {
   AuthenticatedAdminEpubRoute: AuthenticatedAdminEpubRoute,
   AuthenticatedAdminIdentidadeVisualRoute:
     AuthenticatedAdminIdentidadeVisualRoute,
+  AuthenticatedAdminInstitucionalRoute: AuthenticatedAdminInstitucionalRoute,
   AuthenticatedAdminMensagensRoute: AuthenticatedAdminMensagensRoute,
   AuthenticatedAdminMidiasRoute: AuthenticatedAdminMidiasRoute,
   AuthenticatedAdminProjetosRoute: AuthenticatedAdminProjetosRoute,

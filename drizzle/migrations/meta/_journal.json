@@ -43,6 +43,13 @@
       "when": 1797357964950,
       "tag": "0005_reserved_media_approval_rules",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797552876733,
+      "tag": "0006_institutional_page_texts",
+      "breakpoints": true
     }
   ]
 }

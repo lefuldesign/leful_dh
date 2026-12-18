@@ -73,3 +73,7 @@
 - [x] Reconstruir Design System e Identidade Visual com fundamentos compartilhados.
 - [x] Preparar estratégia de aplicação por famílias em .lovable/reviews/brand-rollout.md e no manual, sem alterar as demais páginas nesta etapa.
 - [x] Conferir manual público, Design System e manual administrativo em 1280px e 390px; navegação, imagens, formulário e cópia de variáveis verificados com conta temporária.
+
+## Módulo institucional unificado
+- [ ] Disponibilizar Início, Sobre, Manifesto e Contato em uma única área administrativa, preservando o visual e a redação atual.
+- [ ] Conectar os textos às páginas públicas, com salvamento restrito a administradores e testes de persistência.

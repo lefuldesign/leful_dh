@@ -1,10 +1,12 @@
-export type ContentPage = "servicos" | "projetos" | "academy";
+import { institutionalConfig, type InstitutionalPage } from "./institutional-config";
+export type ContentPage = "servicos" | "projetos" | "academy" | InstitutionalPage;
 export type ContentField = {
   key: string;
   label: string;
   kind: string;
   required: boolean;
   group?: string;
+  default?: string | string[];
 };
 export type ContentSection = {
   label: string;
@@ -18,6 +20,7 @@ export type ContentDefinition = {
   sections: Record<string, ContentSection>;
 };
 export const contentConfig: Record<ContentPage, ContentDefinition> = {
+  ...institutionalConfig,
   servicos: {
     label: "Serviços",
     description: "Apresente problemas, soluções, entregáveis e o próximo passo de contratação.",

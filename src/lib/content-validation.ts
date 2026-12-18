@@ -2,7 +2,7 @@ import { z } from "zod";
 import { contentConfig, type ContentPage } from "./content-config";
 import { MEDIA_PREFIX, RESTRICTED_PREFIX } from "./media";
 
-export const pageSchema = z.enum(["servicos", "projetos", "academy"]);
+export const pageSchema = z.enum(["servicos", "projetos", "academy", "home", "sobre", "manifesto", "contato"]);
 export const iconNames = [
   "FaShieldAlt",
   "FaChalkboardTeacher",
@@ -61,7 +61,7 @@ export function validateContent(
       value = z
         .array(z.string().trim().max(2000))
         .max(100)
-        .parse(raw ?? []);
+        .parse(raw ?? field.default ?? []);
     } else if (field.kind === "number") {
       value = z
         .number()
@@ -74,7 +74,7 @@ export function validateContent(
         .string()
         .trim()
         .max(field.kind === "textarea" ? 10000 : 2000)
-        .parse(raw ?? "");
+        .parse(raw ?? field.default ?? "");
       if (field.required && !text) throw new Error(`Preencha ${field.label.toLowerCase()}.`);
       if (
         (field.kind === "link" || field.kind === "https") &&

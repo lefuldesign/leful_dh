@@ -1,7 +1,8 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import type { Json } from "@/integrations/supabase/types";
 import type { Database } from "@/integrations/supabase/types";
-import type { ContentPage } from "./content-config";
+import { contentConfig, type ContentPage } from "./content-config";
+import { institutionalPages } from "./institutional-config";
 import { isMediaPath, RESTRICTED_BUCKET, RESTRICTED_PREFIX } from "./media";
 export const contentTables = {
   servicos: "servicos",
@@ -34,6 +35,13 @@ export async function listContent(
   page: ContentPage,
   onlyPublished: boolean,
 ) {
+  if (institutionalPages.includes(page as (typeof institutionalPages)[number])) {
+    const { data: texts, error } = await client.from("page_texts").select("id,content,updated_at").eq("page", page).single();
+    if (error) throw new Error("Não foi possível carregar os textos da página.");
+    const defaults = Object.fromEntries((contentConfig[page].sections["pageCopy"]?.fields ?? []).map((field) => [field.key, field.default ?? ""]));
+    const stored = texts.content && typeof texts.content === "object" && !Array.isArray(texts.content) ? texts.content : {};
+    return [{ ...texts, content: { ...defaults, ...stored }, section: "pageCopy", position: 0, published: true, restricted: false }];
+  }
   const fail = () => new Error("Não foi possível carregar os conteúdos. Tente novamente.");
   let data: { id: string; section: string; content: Database["public"]["Tables"]["servicos"]["Row"]["content"]; position: number; published: boolean; updated_at: string; restricted: boolean }[];
   if (page === "servicos") {
@@ -43,7 +51,7 @@ export async function listContent(
     if (result.error) throw fail();
     data = result.data.map((row) => ({ ...row, restricted: false }));
   } else {
-    let query = client.from(contentTables[page]).select("id,section,content,position,published,updated_at,restricted").order("position").order("created_at").order("id");
+    let query = client.from(contentTables[page as "projetos" | "academy"]).select("id,section,content,position,published,updated_at,restricted").order("position").order("created_at").order("id");
     // A vitrine pública nunca lista itens reservados, mesmo para quem está conectado.
     if (onlyPublished) query = query.eq("published", true).eq("restricted", false);
     const result = await query;

@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import { useMutation, useQueryClient, useSuspenseQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
+import { institutionalPages, institutionalPaths, type InstitutionalPage } from "@/lib/institutional-config";
 import { MediaField } from "./MediaField";
 import { contentConfig, type ContentPage, type ContentField } from "@/lib/content-config";
 import {
@@ -27,6 +28,8 @@ function recordContent(row: ContentRow): Record<string, unknown> {
 }
 export default function ContentManager({ page }: { page: ContentPage }) {
   const definition = contentConfig[page];
+  const institutional = institutionalPages.includes(page as InstitutionalPage);
+  const [activeGroup, setActiveGroup] = useState("");
   const { data: rows } = useSuspenseQuery(adminContentOptions(page));
   const queryClient = useQueryClient();
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -61,6 +64,7 @@ export default function ContentManager({ page }: { page: ContentPage }) {
     saveMutation.reset();
     deleteMutation.reset();
     setNotice("");
+    setActiveGroup("");
     const content = row ? recordContent(row) : {};
     if (!row)
       for (const field of definition.sections[section]?.fields ?? []) {
@@ -113,20 +117,20 @@ export default function ContentManager({ page }: { page: ContentPage }) {
   return (
     <main className="lf-cms-main container-fluid px-lg-5 py-5">
       <header className="mb-5">
-        <span className="lf-badge lf-badge-blue mb-3">Gestão de conteúdo</span>
+        <span className="lf-badge lf-badge-blue mb-3">{institutional ? "Páginas institucionais" : "Gestão de conteúdo"}</span>
         <h1 className="display-6 fw-bold mt-3">Gerenciar {definition.label}</h1>
         <p className="lead">{definition.description}</p>
         <Link
-          to={page === "servicos" ? "/servicos" : page === "projetos" ? "/projetos" : "/academy"}
+          to={institutional ? institutionalPaths[page as InstitutionalPage] : page === "servicos" ? "/servicos" : page === "projetos" ? "/projetos" : "/academy"}
           className="btn btn-outline-primary"
         >
           Ver página pública
         </Link>
       </header>
-      <p className="alert alert-light border">
+      {!institutional && <p className="alert alert-light border">
         Novos itens começam em rascunho. A ordem menor aparece primeiro em cada bloco. Revise
         afirmações, métricas e referências antes de publicar.
-      </p>
+      </p>}
       <p className="alert alert-primary">
         Em <strong>Textos da página</strong>, você pode editar títulos, introduções e chamadas.
         Salvar aplica os textos imediatamente ao site, sem mudar o visual. Títulos com palavras
@@ -140,6 +144,7 @@ export default function ContentManager({ page }: { page: ContentPage }) {
       {draft && selected ? (
         <section className="card lf-admin-card mb-5" aria-labelledby="content-editor-title">
           <div className="card-body p-4">
+            {institutional && <div className="mb-4"><label className="form-label fw-semibold" htmlFor="institutional-section">Seção da página</label><select id="institutional-section" className="form-select" value={activeGroup || selected.fields[0]?.group || "Geral"} onChange={(e) => setActiveGroup(e.target.value)}>{[...new Set(selected.fields.map((f) => f.group || "Geral"))].map((group) => <option key={group} value={group}>{group}</option>)}</select><p className="small text-muted mt-2">Alterne as seções para revisar os campos. Salvar aplica todas as alterações desta página.</p></div>}
             <h2 id="content-editor-title" className="h4 fw-bold">
               {draft.id ? "Editar" : "Novo conteúdo"} · {selected.label}
             </h2>
@@ -147,6 +152,7 @@ export default function ContentManager({ page }: { page: ContentPage }) {
               <fieldset disabled={busy}>
                 <div className="row g-3 mt-2">
                   {selected.fields.map((field, index) => {
+                    if (institutional && (field.group || "Geral") !== (activeGroup || selected.fields[0]?.group || "Geral")) return null;
                     const raw = readField(draft.content, field.key);
                     const value = Array.isArray(raw) ? raw.join("\n") : String(raw ?? "");
                     const id = `content-${field.key}`;

@@ -42,6 +42,7 @@ function AdminDashboard() {
 
         <div className="row g-4 mb-5">
           {[
+            { title:"Institucional", to:"/admin/institucional", description:"Início, Sobre, Manifesto e Contato: textos, liderança, trajetória e chamadas em um só lugar." },
             { title:"Serviços", to:"/admin/servicos", description:"Destaques, especialidades, soluções, processos, cases e depoimentos." },
             { title:"Projetos", to:"/admin/projetos", description:"Portfólio com categorias, instituições, registros, imagens e entregáveis." },
             { title:"Academy", to:"/admin/academy", description:"Publicações, livros, frameworks e vitrine de cursos e workshops." },
