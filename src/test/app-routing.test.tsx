@@ -1,5 +1,5 @@
 import { QueryClient } from "@tanstack/react-query";
-import { createRouter, rootRouteId } from "@tanstack/react-router";
+import { createMemoryHistory, createRouter, rootRouteId } from "@tanstack/react-router";
 import { describe, expect, it } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
@@ -14,4 +14,17 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+
+  it.each(["/inexistente-etapa-01", "/__l5e/assets-v1/ausente.png"])(
+    "returns not found for %s instead of successful HTML",
+    async (path) => {
+      const router = createRouter({
+        routeTree,
+        context: { queryClient: new QueryClient() },
+        history: createMemoryHistory({ initialEntries: [path] }),
+      });
+      await router.load();
+      expect(router.state.matches.at(-1)?.status).toBe("notFound");
+    },
+  );
 });
