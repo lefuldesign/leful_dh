@@ -1,0 +1,336 @@
+[
+  {
+    "id": "ACE-01",
+    "title": "Caminhos alternativos",
+    "cost": 3,
+    "dimension": "ACE",
+    "effects": {
+      "ACE": 12,
+      "USA": 4,
+      "FUN": 0,
+      "EMO": 2,
+      "VAL": 0
+    },
+    "intentions": [
+      "INT-01",
+      "INT-09"
+    ],
+    "intervention": "Oferecer canal equivalente de matrícula",
+    "risk": "Canal alternativo sem equivalência",
+    "validationIndicator": "Conclusão autônoma por canal",
+    "context": "digital",
+    "tags": []
+  },
+  {
+    "id": "ACE-05",
+    "title": "Compatibilidade assistiva",
+    "cost": 3,
+    "dimension": "ACE",
+    "effects": {
+      "ACE": 14,
+      "USA": 3,
+      "FUN": 0,
+      "EMO": 0,
+      "VAL": 0
+    },
+    "intentions": [
+      "INT-01",
+      "INT-04"
+    ],
+    "intervention": "Corrigir semântica, foco e controles",
+    "risk": "Correção apenas visual",
+    "validationIndicator": "Conclusão com leitor de tela",
+    "context": "digital",
+    "tags": []
+  },
+  {
+    "id": "ACE-06",
+    "title": "Linguagem compreensível",
+    "cost": 1,
+    "dimension": "ACE",
+    "effects": {
+      "ACE": 7,
+      "USA": 6,
+      "FUN": 0,
+      "EMO": 2,
+      "VAL": 0
+    },
+    "intentions": [
+      "INT-03",
+      "INT-10"
+    ],
+    "intervention": "Reescrever instruções em linguagem direta",
+    "risk": "Omitir requisitos",
+    "validationIndicator": "Compreensão dos requisitos",
+    "context": "digital",
+    "tags": []
+  },
+  {
+    "id": "USA-04",
+    "title": "Simplificação de fluxos",
+    "cost": 2,
+    "dimension": "USA",
+    "effects": {
+      "ACE": 2,
+      "USA": 10,
+      "FUN": 0,
+      "EMO": 3,
+      "VAL": 0
+    },
+    "intentions": [
+      "INT-02",
+      "INT-08"
+    ],
+    "intervention": "Eliminar campos redundantes",
+    "risk": "Eliminar requisito essencial",
+    "validationIndicator": "Tempo e erros",
+    "context": "digital",
+    "tags": []
+  },
+  {
+    "id": "USA-06",
+    "title": "Prevenção de erros",
+    "cost": 2,
+    "dimension": "USA",
+    "effects": {
+      "ACE": 0,
+      "USA": 8,
+      "FUN": 4,
+      "EMO": 2,
+      "VAL": 0
+    },
+    "intentions": [
+      "INT-08",
+      "INT-06"
+    ],
+    "intervention": "Validar campos antes do envio",
+    "risk": "Validação bloqueia entradas válidas",
+    "validationIndicator": "Erros evitáveis",
+    "context": "digital",
+    "tags": []
+  },
+  {
+    "id": "USA-07",
+    "title": "Recuperação de erros",
+    "cost": 2,
+    "dimension": "USA",
+    "effects": {
+      "ACE": 2,
+      "USA": 8,
+      "FUN": 5,
+      "EMO": 3,
+      "VAL": 0
+    },
+    "intentions": [
+      "INT-08",
+      "INT-05"
+    ],
+    "intervention": "Permitir corrigir e retomar",
+    "risk": "Perda de dados na recuperação",
+    "validationIndicator": "Recuperação bem-sucedida",
+    "context": "digital",
+    "tags": []
+  },
+  {
+    "id": "FUN-02",
+    "title": "Continuidade da tarefa",
+    "cost": 2,
+    "dimension": "FUN",
+    "effects": {
+      "ACE": 0,
+      "USA": 3,
+      "FUN": 12,
+      "EMO": 3,
+      "VAL": 0
+    },
+    "intentions": [
+      "INT-05",
+      "INT-08"
+    ],
+    "intervention": "Salvar progresso e restaurar sessão",
+    "risk": "Dados pessoais retidos indevidamente",
+    "validationIndicator": "Retomada sem perdas",
+    "context": "digital",
+    "tags": [
+      "infra"
+    ]
+  },
+  {
+    "id": "FUN-03",
+    "title": "Confiabilidade operacional",
+    "cost": 3,
+    "dimension": "FUN",
+    "effects": {
+      "ACE": 0,
+      "USA": 2,
+      "FUN": 14,
+      "EMO": 3,
+      "VAL": 0
+    },
+    "intentions": [
+      "INT-06",
+      "INT-08"
+    ],
+    "intervention": "Tratar falhas e repetição de envio",
+    "risk": "Complexidade de manutenção",
+    "validationIndicator": "Taxa de falhas",
+    "context": "digital",
+    "tags": [
+      "infra"
+    ]
+  },
+  {
+    "id": "FUN-14",
+    "title": "Conclusão efetiva",
+    "cost": 2,
+    "dimension": "FUN",
+    "effects": {
+      "ACE": 0,
+      "USA": 3,
+      "FUN": 10,
+      "EMO": 3,
+      "VAL": 4
+    },
+    "intentions": [
+      "INT-05",
+      "INT-10"
+    ],
+    "intervention": "Confirmar registro efetivo da matrícula",
+    "risk": "Confirmação sem registro",
+    "validationIndicator": "Registros confirmados",
+    "context": "digital",
+    "tags": []
+  },
+  {
+    "id": "EMO-01",
+    "title": "Confiança",
+    "cost": 2,
+    "dimension": "EMO",
+    "effects": {
+      "ACE": 0,
+      "USA": 0,
+      "FUN": 0,
+      "EMO": 12,
+      "VAL": 4
+    },
+    "intentions": [
+      "INT-06",
+      "INT-10"
+    ],
+    "intervention": "Explicar compromissos e proteção de dados",
+    "risk": "Promessas sem respaldo",
+    "validationIndicator": "Confiança relatada",
+    "context": "digital",
+    "tags": []
+  },
+  {
+    "id": "EMO-03",
+    "title": "Previsibilidade da interação",
+    "cost": 1,
+    "dimension": "EMO",
+    "effects": {
+      "ACE": 0,
+      "USA": 3,
+      "FUN": 0,
+      "EMO": 9,
+      "VAL": 0
+    },
+    "intentions": [
+      "INT-03",
+      "INT-06"
+    ],
+    "intervention": "Mostrar etapas, prazos e estados",
+    "risk": "Estimativas incorretas",
+    "validationIndicator": "Incerteza relatada",
+    "context": "digital",
+    "tags": []
+  },
+  {
+    "id": "EMO-14",
+    "title": "Encerramento positivo",
+    "cost": 1,
+    "dimension": "EMO",
+    "effects": {
+      "ACE": 0,
+      "USA": 0,
+      "FUN": 0,
+      "EMO": 10,
+      "VAL": 4
+    },
+    "intentions": [
+      "INT-10",
+      "INT-06"
+    ],
+    "intervention": "Comunicar conclusão e próximos passos",
+    "risk": "Celebração antes da conclusão",
+    "validationIndicator": "Compreensão do resultado",
+    "context": "digital",
+    "tags": []
+  },
+  {
+    "id": "VAL-01",
+    "title": "Benefício percebido",
+    "cost": 2,
+    "dimension": "VAL",
+    "effects": {
+      "ACE": 0,
+      "USA": 0,
+      "FUN": 0,
+      "EMO": 3,
+      "VAL": 12
+    },
+    "intentions": [
+      "INT-07",
+      "INT-10"
+    ],
+    "intervention": "Explicar benefícios concretos da matrícula",
+    "risk": "Promessas exageradas",
+    "validationIndicator": "Benefício compreendido",
+    "context": "digital",
+    "tags": []
+  },
+  {
+    "id": "VAL-03",
+    "title": "Utilidade prática",
+    "cost": 2,
+    "dimension": "VAL",
+    "effects": {
+      "ACE": 0,
+      "USA": 2,
+      "FUN": 3,
+      "EMO": 0,
+      "VAL": 12
+    },
+    "intentions": [
+      "INT-07",
+      "INT-02"
+    ],
+    "intervention": "Priorizar informações necessárias à tarefa",
+    "risk": "Ignorar necessidades minoritárias",
+    "validationIndicator": "Utilidade relatada",
+    "context": "digital",
+    "tags": []
+  },
+  {
+    "id": "VAL-10",
+    "title": "Expectativas realistas",
+    "cost": 1,
+    "dimension": "VAL",
+    "effects": {
+      "ACE": 0,
+      "USA": 0,
+      "FUN": 0,
+      "EMO": 4,
+      "VAL": 9
+    },
+    "intentions": [
+      "INT-07",
+      "INT-10"
+    ],
+    "intervention": "Comunicar prazos e condições reais",
+    "risk": "Informação desatualizada",
+    "validationIndicator": "Expectativas alinhadas",
+    "context": "digital",
+    "tags": []
+  }
+]

@@ -1,0 +1,2 @@
+# Jornada da Experiência — contrato MVP 0.4
+Leia GDD, MANUAL, GAME_ENGINE_SPEC, SCORING_RULES e ACCEPTANCE_TESTS antes de CODEX_INSTRUCTIONS. JSON é fonte de verdade operacional. Catálogo limitado a 15 cartas, duas personas, uma missão, seis conquistas e cinco eventos de base e variantes de Desempenho definidas em context.ts; expansão posterior. Dados fictícios, pesos não validados. Nenhum resultado comprova acessibilidade real. Divergências com propostas anteriores: prevalece este contrato provisório, sujeito a revisão do autor.

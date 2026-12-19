@@ -1,0 +1,27 @@
+[
+  {
+    "id": "ACE",
+    "name": "Acessibilidade",
+    "color": "#1769D2"
+  },
+  {
+    "id": "USA",
+    "name": "Usabilidade",
+    "color": "#7546D8"
+  },
+  {
+    "id": "FUN",
+    "name": "Funcionalidade",
+    "color": "#16834A"
+  },
+  {
+    "id": "EMO",
+    "name": "Emoção",
+    "color": "#B45309"
+  },
+  {
+    "id": "VAL",
+    "name": "Valor",
+    "color": "#087E8B"
+  }
+]

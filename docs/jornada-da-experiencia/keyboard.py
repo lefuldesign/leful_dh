@@ -1,0 +1,48 @@
+"""Run a keyboard-only smoke test with Playwright and a fresh Chromium profile."""
+from playwright.sync_api import sync_playwright
+import os
+
+with sync_playwright() as w:
+    browser=w.chromium.launch(executable_path=os.getenv('CHROMIUM','/usr/bin/chromium'))
+    p=browser.new_page(reduced_motion='reduce', viewport={'width':1280,'height':800})
+    p.goto(os.getenv('JOURNEY_URL','http://localhost:3000/jornada-da-experiencia'),wait_until='domcontentloaded')
+    def tab(target):
+        target.wait_for()
+        for _ in range(60):
+            if target.evaluate('el=>el===document.activeElement'):
+                assert target.evaluate("el=>el.matches(':focus-visible')")
+                return
+            p.keyboard.press('Tab')
+        raise AssertionError(target)
+    def press(name):
+        target=p.get_by_role('button',name=name,exact=True)
+        tab(target)
+        p.keyboard.press('Enter')
+        print(name)
+    p.wait_for_function('()=>document.querySelector(".je-hero button:enabled") !== null')
+    press('Manual')
+    p.locator('dialog').wait_for()
+    p.keyboard.press('Escape')
+    p.locator('dialog').wait_for(state='hidden')
+    assert p.get_by_role('button',name='Manual',exact=True).evaluate('el=>el===document.activeElement')
+    for name in ['Iniciar jornada','Configurar missão','Ver briefing','Entrar na arena']:
+        press(name)
+    assert p.locator('.je-hud .je-pop').evaluate("e=>getComputedStyle(e).animationName")=='none'
+    for i in range(6):
+        press('Lançar dado')
+        press('Definir estratégia')
+        if i==0:
+            tab(p.locator('.je-play select'))
+            p.keyboard.press('ArrowDown')
+            p.keyboard.press('Enter')
+            tab(p.locator('.je-card button').first)
+            p.keyboard.press('Space')
+            press('Revelar reviravolta')
+            press('Confirmar intervenções')
+        else:
+            press('Passar sem intervir')
+        press('Ver conquista')
+        press('Avançar território' if i<5 else 'Encerrar missão')
+    p.locator('.je-report').wait_for()
+    print('Final',p.locator('.je-report h1').inner_text())
+    browser.close()

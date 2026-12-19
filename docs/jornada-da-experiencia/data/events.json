@@ -1,0 +1,39 @@
+[
+  {
+    "id": "EVT-08",
+    "title": "Informação contraditória",
+    "blockedTags": [],
+    "blockedCost": null,
+    "freeEvidence": false
+  },
+  {
+    "id": "EVT-30",
+    "title": "Estabilidade",
+    "blockedTags": [],
+    "blockedCost": null,
+    "freeEvidence": false
+  },
+  {
+    "id": "EVT-25",
+    "title": "Nova evidência",
+    "blockedTags": [],
+    "blockedCost": null,
+    "freeEvidence": true
+  },
+  {
+    "id": "EVT-01",
+    "title": "Prazo antecipado",
+    "blockedTags": [],
+    "blockedCost": 3,
+    "freeEvidence": false
+  },
+  {
+    "id": "EVT-03",
+    "title": "Infraestrutura congelada",
+    "blockedTags": [
+      "infra"
+    ],
+    "blockedCost": null,
+    "freeEvidence": false
+  }
+]

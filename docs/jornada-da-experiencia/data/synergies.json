@@ -1,0 +1,37 @@
+[
+  {
+    "cards": [
+      "ACE-01",
+      "ACE-05"
+    ],
+    "bonus": 5
+  },
+  {
+    "cards": [
+      "USA-04",
+      "EMO-03"
+    ],
+    "bonus": 5
+  },
+  {
+    "cards": [
+      "FUN-02",
+      "USA-07"
+    ],
+    "bonus": 5
+  },
+  {
+    "cards": [
+      "FUN-14",
+      "EMO-14"
+    ],
+    "bonus": 5
+  },
+  {
+    "cards": [
+      "ACE-06",
+      "VAL-10"
+    ],
+    "bonus": 5
+  }
+]

@@ -1,0 +1,128 @@
+[
+  {
+    "id": "MIS-01-S01-E1",
+    "situation": "MIS-01-S01",
+    "text": "Página inicial e edital informam datas diferentes.",
+    "persona": null,
+    "cost": 1
+  },
+  {
+    "id": "MIS-01-S01-E2",
+    "situation": "MIS-01-S01",
+    "text": "Marina consulta o celular no intervalo do trabalho.",
+    "persona": "PER-01",
+    "cost": 1
+  },
+  {
+    "id": "MIS-01-S01-E3",
+    "situation": "MIS-01-S01",
+    "text": "Rafael encontra datas divergentes no leitor de tela.",
+    "persona": "PER-04",
+    "cost": 1
+  },
+  {
+    "id": "MIS-01-S02-E1",
+    "situation": "MIS-01-S02",
+    "text": "Controle de autenticação não possui nome acessível e não há alternativa equivalente.",
+    "persona": null,
+    "cost": 1
+  },
+  {
+    "id": "MIS-01-S02-E2",
+    "situation": "MIS-01-S02",
+    "text": "Marina não consegue recuperar o acesso pelo celular.",
+    "persona": "PER-01",
+    "cost": 1
+  },
+  {
+    "id": "MIS-01-S02-E3",
+    "situation": "MIS-01-S02",
+    "text": "Rafael não identifica o controle de autenticação.",
+    "persona": "PER-04",
+    "cost": 1
+  },
+  {
+    "id": "MIS-01-S03-E1",
+    "situation": "MIS-01-S03",
+    "text": "Orientações estão dispersas em páginas sem sequência.",
+    "persona": null,
+    "cost": 1
+  },
+  {
+    "id": "MIS-01-S03-E2",
+    "situation": "MIS-01-S03",
+    "text": "Marina alterna entre páginas e perde a referência.",
+    "persona": "PER-01",
+    "cost": 1
+  },
+  {
+    "id": "MIS-01-S03-E3",
+    "situation": "MIS-01-S03",
+    "text": "Rafael encontra links sem descrição.",
+    "persona": "PER-04",
+    "cost": 1
+  },
+  {
+    "id": "MIS-01-S04-E1",
+    "situation": "MIS-01-S04",
+    "text": "Campos repetidos e erros sem indicação de correção.",
+    "persona": null,
+    "cost": 1
+  },
+  {
+    "id": "MIS-01-S04-E2",
+    "situation": "MIS-01-S04",
+    "text": "Marina precisa digitar dados repetidamente.",
+    "persona": "PER-01",
+    "cost": 1
+  },
+  {
+    "id": "MIS-01-S04-E3",
+    "situation": "MIS-01-S04",
+    "text": "Rafael não identifica mensagens de erro.",
+    "persona": "PER-04",
+    "cost": 1
+  },
+  {
+    "id": "MIS-01-S05-E1",
+    "situation": "MIS-01-S05",
+    "text": "Sessão expira e apaga dados sem aviso.",
+    "persona": null,
+    "cost": 1
+  },
+  {
+    "id": "MIS-01-S05-E2",
+    "situation": "MIS-01-S05",
+    "text": "Marina alterna conexão móvel e Wi-Fi.",
+    "persona": "PER-01",
+    "cost": 1
+  },
+  {
+    "id": "MIS-01-S05-E3",
+    "situation": "MIS-01-S05",
+    "text": "Rafael precisa percorrer novamente todo o formulário.",
+    "persona": "PER-04",
+    "cost": 1
+  },
+  {
+    "id": "MIS-01-S06-E1",
+    "situation": "MIS-01-S06",
+    "text": "A tela final não informa se a matrícula foi registrada.",
+    "persona": null,
+    "cost": 1
+  },
+  {
+    "id": "MIS-01-S06-E2",
+    "situation": "MIS-01-S06",
+    "text": "Marina não sabe se precisa repetir o envio.",
+    "persona": "PER-01",
+    "cost": 1
+  },
+  {
+    "id": "MIS-01-S06-E3",
+    "situation": "MIS-01-S06",
+    "text": "Rafael não recebe anúncio do resultado.",
+    "persona": "PER-04",
+    "cost": 1
+  }
+]

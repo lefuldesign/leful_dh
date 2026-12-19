@@ -1,0 +1,16 @@
+[
+  {
+    "id": "PER-01",
+    "name": "Marina",
+    "age": 23,
+    "context": "Estudante trabalhadora, celular e conexão variável",
+    "goal": "Concluir matrícula autonomamente"
+  },
+  {
+    "id": "PER-04",
+    "name": "Rafael",
+    "age": 29,
+    "context": "Analista cego, utiliza leitor de tela",
+    "goal": "Concluir matrícula com acesso equivalente"
+  }
+]

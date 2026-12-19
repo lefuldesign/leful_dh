@@ -1,0 +1,28 @@
+[
+  {
+    "id": "MIS-01",
+    "title": "A matrícula que ninguém consegue concluir",
+    "personas": [
+      "PER-01",
+      "PER-04"
+    ],
+    "initialRP": 24,
+    "initialDimensions": {
+      "ACE": 40,
+      "USA": 45,
+      "FUN": 65,
+      "EMO": 35,
+      "VAL": 55
+    },
+    "targetIQE": 75,
+    "situations": [
+      "MIS-01-S01",
+      "MIS-01-S02",
+      "MIS-01-S03",
+      "MIS-01-S04",
+      "MIS-01-S05",
+      "MIS-01-S06"
+    ],
+    "maxRevisits": 2
+  }
+]

@@ -1,0 +1,173 @@
+[
+  {
+    "id": "MIS-01-S01",
+    "stage": "Descoberta",
+    "title": "Prazos contraditórios",
+    "primaryCards": [
+      "ACE-06",
+      "VAL-10",
+      "EMO-03"
+    ],
+    "supportCards": [
+      "VAL-01",
+      "VAL-03"
+    ],
+    "intentions": [
+      "INT-03",
+      "INT-10",
+      "INT-07"
+    ],
+    "evidenceIds": [
+      "MIS-01-S01-E1",
+      "MIS-01-S01-E2",
+      "MIS-01-S01-E3"
+    ],
+    "barrier": null,
+    "resolvers": [],
+    "event": "EVT-08"
+  },
+  {
+    "id": "MIS-01-S02",
+    "stage": "Acesso",
+    "title": "Autenticação impeditiva",
+    "primaryCards": [
+      "ACE-01",
+      "ACE-05"
+    ],
+    "supportCards": [
+      "ACE-06",
+      "EMO-01",
+      "USA-07"
+    ],
+    "intentions": [
+      "INT-01",
+      "INT-04",
+      "INT-09"
+    ],
+    "evidenceIds": [
+      "MIS-01-S02-E1",
+      "MIS-01-S02-E2",
+      "MIS-01-S02-E3"
+    ],
+    "barrier": "B-02",
+    "resolvers": [
+      "ACE-01",
+      "ACE-05"
+    ],
+    "event": "EVT-30"
+  },
+  {
+    "id": "MIS-01-S03",
+    "stage": "Navegação",
+    "title": "Documentos difíceis de localizar",
+    "primaryCards": [
+      "ACE-06",
+      "EMO-03",
+      "ACE-05"
+    ],
+    "supportCards": [
+      "USA-04",
+      "VAL-03"
+    ],
+    "intentions": [
+      "INT-03",
+      "INT-10",
+      "INT-02"
+    ],
+    "evidenceIds": [
+      "MIS-01-S03-E1",
+      "MIS-01-S03-E2",
+      "MIS-01-S03-E3"
+    ],
+    "barrier": null,
+    "resolvers": [],
+    "event": "EVT-25"
+  },
+  {
+    "id": "MIS-01-S04",
+    "stage": "Utilização",
+    "title": "Formulário redundante",
+    "primaryCards": [
+      "USA-04",
+      "USA-06",
+      "USA-07",
+      "ACE-05"
+    ],
+    "supportCards": [
+      "ACE-06",
+      "EMO-03"
+    ],
+    "intentions": [
+      "INT-02",
+      "INT-08",
+      "INT-01"
+    ],
+    "evidenceIds": [
+      "MIS-01-S04-E1",
+      "MIS-01-S04-E2",
+      "MIS-01-S04-E3"
+    ],
+    "barrier": null,
+    "resolvers": [],
+    "event": "EVT-01"
+  },
+  {
+    "id": "MIS-01-S05",
+    "stage": "Desempenho",
+    "title": "Perda de progresso",
+    "primaryCards": [
+      "FUN-02",
+      "FUN-03",
+      "USA-07"
+    ],
+    "supportCards": [
+      "EMO-03",
+      "USA-06"
+    ],
+    "intentions": [
+      "INT-05",
+      "INT-08",
+      "INT-06"
+    ],
+    "evidenceIds": [
+      "MIS-01-S05-E1",
+      "MIS-01-S05-E2",
+      "MIS-01-S05-E3"
+    ],
+    "barrier": "B-05",
+    "resolvers": [
+      "FUN-02",
+      "USA-07"
+    ],
+    "event": "EVT-03"
+  },
+  {
+    "id": "MIS-01-S06",
+    "stage": "Feedback",
+    "title": "Ausência de confirmação",
+    "primaryCards": [
+      "FUN-14",
+      "EMO-14"
+    ],
+    "supportCards": [
+      "EMO-01",
+      "VAL-10",
+      "ACE-05"
+    ],
+    "intentions": [
+      "INT-10",
+      "INT-05",
+      "INT-06"
+    ],
+    "evidenceIds": [
+      "MIS-01-S06-E1",
+      "MIS-01-S06-E2",
+      "MIS-01-S06-E3"
+    ],
+    "barrier": "B-06",
+    "resolvers": [
+      "FUN-14"
+    ],
+    "event": "EVT-30"
+  }
+]

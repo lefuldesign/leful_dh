@@ -1,0 +1,82 @@
+{
+  "dimensions": [
+    "ACE",
+    "USA",
+    "FUN",
+    "EMO",
+    "VAL"
+  ],
+  "rows": {
+    "barrier": [
+      5,
+      3,
+      3,
+      2,
+      2
+    ],
+    "complexity": [
+      3,
+      5,
+      2,
+      3,
+      2
+    ],
+    "disorientation": [
+      4,
+      5,
+      2,
+      3,
+      1
+    ],
+    "failure": [
+      2,
+      3,
+      5,
+      4,
+      3
+    ],
+    "uncertainty": [
+      2,
+      3,
+      4,
+      5,
+      3
+    ],
+    "relevance": [
+      1,
+      2,
+      3,
+      3,
+      5
+    ],
+    "continuity": [
+      3,
+      4,
+      5,
+      3,
+      3
+    ],
+    "exclusion": [
+      5,
+      2,
+      2,
+      4,
+      5
+    ],
+    "communication": [
+      4,
+      5,
+      2,
+      4,
+      3
+    ],
+    "effort": [
+      4,
+      5,
+      3,
+      3,
+      4
+    ]
+  },
+  "runtime": false
+}

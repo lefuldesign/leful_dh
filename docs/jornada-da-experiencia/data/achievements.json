@@ -1,0 +1,38 @@
+[
+  {
+    "id": "CON-01",
+    "title": "Olhar investigativo",
+    "metric": "uniqueEvidence",
+    "minimum": 6
+  },
+  {
+    "id": "CON-02",
+    "title": "Experiência para todos",
+    "metric": "allBarriersResolved",
+    "minimum": 1
+  },
+  {
+    "id": "CON-03",
+    "title": "Jornada completa",
+    "metric": "visited",
+    "minimum": 6
+  },
+  {
+    "id": "CON-04",
+    "title": "Decisão precisa",
+    "metric": "maxPX",
+    "minimum": 90
+  },
+  {
+    "id": "CON-05",
+    "title": "Missão cumprida",
+    "metric": "success",
+    "minimum": 1
+  },
+  {
+    "id": "CON-06",
+    "title": "Aprender e revisar",
+    "metric": "resolvedOnRevisit",
+    "minimum": 1
+  }
+]

@@ -1,0 +1,410 @@
+import { abilities, phases } from "./presentation";
+import { useState, useEffect, useRef } from "react";
+import {
+  BookOpen,
+  Compass,
+  Layers,
+  Settings2,
+  ArrowLeft,
+  Flag,
+  Save,
+  Play,
+  UserRound,
+  Pentagon,
+} from "lucide-react";
+import {
+  catalog,
+  mission,
+  start,
+  reduce,
+  available,
+  view,
+  report,
+  modes,
+  reservation,
+  type Mode,
+  type State,
+  type Action,
+} from "@/lib/jornadaExperiencia";
+import { GameArena } from "./GameArena";
+import { Board } from "./art";
+import { Tutorial, Manual, Library, Modal, Goal, Next } from "./Resources";
+import { Report } from "./Report";
+import { loadGame, saveGame, clearGame } from "./storage";
+import "./jornada-experiencia.css";
+
+const pages = ["Portal", "Missões", "Configuração", "Briefing", "Jogo"] as const;
+export function ExperienceGame() {
+  const [page, go] = useState(0),
+    [panel, open] = useState(""),
+    [game, setGame] = useState<State | null>(null),
+    [message, notice] = useState(""),
+    [error, fail] = useState(""),
+    [loading, wait] = useState(true);
+  const [persona, person] = useState(catalog.personas[0]!),
+    [role, job] = useState(catalog.roles[0]!),
+    [mode, change] = useState<Mode>("Desafio"),
+    [motion, limit] = useState(false),
+    [seed, chooseSeed] = useState("");
+  const [invalid, mark] = useState(false);
+  const root = useRef<HTMLElement>(null);
+  const playing = page === 4 && game;
+  const phase = playing ? game.phase : null;
+  useEffect(() => {
+    let live = true;
+    loadGame()
+      .then((g) => {
+        if (live) setGame(g);
+      })
+      .catch((e) => {
+        if (live) {
+          mark(true);
+          fail(e instanceof Error ? e.message : "Não foi possível restaurar o progresso.");
+        }
+      })
+      .finally(() => {
+        if (live) wait(false);
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
+  useEffect(() => {
+    if (!page) return;
+    const node = root.current?.querySelector<HTMLElement>(
+      phase && phase !== "FINISHED" ? "#je-turn" : "h1",
+    );
+    if (node) {
+      node.tabIndex = -1;
+      node.focus({ preventScroll: true });
+      if (phase === "SITUATION" || !phase || phase === "FINISHED")
+        root.current?.scrollIntoView({ block: "start" });
+      else node.scrollIntoView({ block: "nearest" });
+    }
+  }, [page, phase]);
+  function save(g: State) {
+    notice("Salvando…");
+    saveGame(g)
+      .then((done) => {
+        if (done) notice("Salvo neste navegador");
+      })
+      .catch(() => {
+        notice("");
+        fail(
+          "Não foi possível salvar. Verifique a permissão de armazenamento e use HTTPS ou localhost. A partida continua nesta aba.",
+        );
+      });
+  }
+  function commit(g: State) {
+    fail("");
+    setGame(g);
+    save(g);
+  }
+  function begin() {
+    if (
+      (game || invalid) &&
+      !window.confirm("Substituir a partida armazenada por uma nova jornada?")
+    )
+      return;
+    try {
+      const next = start(
+        {
+          id: crypto.randomUUID?.() ?? "local-" + Date.now(),
+          persona: persona.id,
+          role: role.id,
+          seed: seed ? Number(seed) : crypto.getRandomValues(new Uint32Array(1))[0] || 1,
+        },
+        mode,
+      );
+      commit(next);
+      mark(false);
+      go(4);
+    } catch {
+      fail("Confira a semente nas configurações. Use um inteiro de 1 a 4294967295.");
+    }
+  }
+  function send(a: Action) {
+    if (!game) return;
+    try {
+      commit(reduce(game, a));
+    } catch (e) {
+      fail(e instanceof Error ? e.message : "Ação inválida.");
+    }
+  }
+  const back = () => {
+    go(playing ? 0 : page - 1);
+    if (playing) root.current?.focus();
+  };
+  return (
+    <main ref={root} tabIndex={-1} className={"je-game " + (motion ? "je-reduced" : "")}>
+      <div className="je-wrap">
+        <header className="je-between je-nav je-no-print">
+          {page ? (
+            <button onClick={back}>
+              <ArrowLeft size={17} />
+              {playing ? "Portal" : pages[page - 1]}
+            </button>
+          ) : (
+            <span className="je-label">
+              <Pentagon aria-label="Símbolo provisório da Jornada" size={18} /> LeFul Academy
+            </span>
+          )}
+          <div className="je-row">
+            {playing && (
+              <button onClick={() => save(game)} aria-label="Salvar partida">
+                <Save size={18} />
+                <span>Salvar</span>
+              </button>
+            )}
+            <button onClick={() => open("Tutorial")} aria-label="Tutorial">
+              <Compass />
+              <span>Tutorial</span>
+            </button>
+            <button onClick={() => open("Manual")} aria-label="Manual">
+              <BookOpen size={18} />
+              <span>Manual</span>
+            </button>
+            <button onClick={() => open("Biblioteca de cartas")} aria-label="Biblioteca de cartas">
+              <Layers size={18} />
+              <span>Biblioteca</span>
+            </button>
+            <button onClick={() => open("Configurações")} aria-label="Configurações">
+              <Settings2 size={19} />
+            </button>
+          </div>
+        </header>
+        <div className="je-save je-no-print" role="status">
+          {playing && message}
+        </div>
+        {error && <p role="alert">{error}</p>}
+        {page === 0 && (
+          <>
+            <div className="je-hero">
+              <div>
+                <div className="je-label">
+                  <span className="je-line" /> Jogo de estratégia em UX
+                </div>
+                <h1>
+                  Jornada da <br />
+                  <em>Experiência</em>
+                </h1>
+                <h2>Cada decisão transforma uma experiência.</h2>
+                <p>
+                  Investigue pistas, combine cartas e remova barreiras em uma jornada por seis
+                  territórios da experiência de uso.
+                </p>
+                <div className="je-row">
+                  {game && (
+                    <button className="je-primary" onClick={() => go(4)}>
+                      <Play size={19} />
+                      {game.phase === "FINISHED" ? "Ver relatório" : "Continuar partida"}
+                    </button>
+                  )}
+                  <button
+                    disabled={loading}
+                    className={!game ? "je-primary" : ""}
+                    onClick={() => go(1)}
+                  >
+                    Iniciar jornada <Play size={19} fill="currentColor" />
+                  </button>
+                </div>
+              </div>
+              <Board />
+            </div>
+            <div className="je-mission je-between">
+              <div className="je-row">
+                <Flag size={38} />
+                <div>
+                  <div className="je-label">Missão disponível · {mission.id}</div>
+                  <h3>{mission.title}</h3>
+                </div>
+              </div>
+              <div className="je-row">
+                <span>
+                  <UserRound size={18} /> Individual
+                </span>
+                <span>
+                  <Layers size={18} /> {catalog.cards.length} cartas
+                </span>
+              </div>
+            </div>
+          </>
+        )}
+        {page > 0 && page < 4 && (
+          <div className="je-flow">
+            <p className="je-label">
+              0{page} / 03 · {pages[page]}
+            </p>
+            {page === 1 && (
+              <div className="je-hero">
+                <div>
+                  <h1>Central de missões</h1>
+                  <p className="je-label">{mission.id} · 6 territórios</p>
+                  <h2>{mission.title}</h2>
+                  <p>
+                    O sistema de matrícula apresenta dificuldades do primeiro contato à confirmação.
+                    Ajude Marina ou Rafael a concluir a inscrição com autonomia.
+                  </p>
+                  <Goal />
+                  <Next onClick={() => go(2)}>Configurar missão</Next>
+                </div>
+                <Board />
+              </div>
+            )}
+            {page === 2 && (
+              <>
+                <h1>Configure sua jornada</h1>
+                <fieldset>
+                  <legend>Quem você acompanha?</legend>
+                  <div className="je-choices">
+                    {catalog.personas.map((p) => (
+                      <button
+                        key={p.id}
+                        aria-pressed={persona.id === p.id}
+                        onClick={() => person(p)}
+                      >
+                        <strong>
+                          {p.name}, {p.age}
+                        </strong>
+                        {p.context}. {p.goal}.
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+                <fieldset>
+                  <legend>Seu papel · uma habilidade por partida</legend>
+                  <div className="je-choices je-three">
+                    {catalog.roles.map((r) => (
+                      <button key={r.id} aria-pressed={role.id === r.id} onClick={() => job(r)}>
+                        <strong>{r.title}</strong>
+                        {abilities[r.ability]}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+                <fieldset>
+                  <legend>Modo de jogo</legend>
+                  <div className="je-choices">
+                    {(["Desafio", "Aprendizagem"] as const).map((m) => (
+                      <button aria-pressed={mode === m} key={m} onClick={() => change(m)}>
+                        <strong>
+                          {m} · {modes[m]} RP
+                        </strong>
+                        {m === "Desafio" ? "Configuração oficial" : "Experimental · em validação"}
+                      </button>
+                    ))}
+                  </div>
+                </fieldset>
+                <Goal />
+                <Next onClick={() => go(3)}>Ver briefing</Next>
+              </>
+            )}
+            {page === 3 && (
+              <>
+                <h1>Briefing da missão</h1>
+                <p className="je-label">
+                  {mission.id} · {mode} · {modes[mode]} RP
+                </p>
+                <h2>{mission.title}</h2>
+                <section className="je-panel">
+                  <h2>
+                    {persona.name}, {persona.age} anos
+                  </h2>
+                  <p>Persona educacional simulada · {persona.context}.</p>
+                  <p>
+                    Objetivo — {persona.goal}. A matrícula começa com orientações conflitantes e
+                    exige atenção até o registro final. Descubra onde surgem as dificuldades e
+                    escolha como intervir.
+                  </p>
+                  <h3>Seu papel · {role.title}</h3>
+                  <p>{abilities[role.ability]}</p>
+                  <Goal />
+                </section>
+                <Next onClick={begin}>Entrar na arena</Next>
+              </>
+            )}
+          </div>
+        )}
+        {playing && (
+          <>
+            <span className="je-sr" aria-live="polite">
+              {phases[game.phase]} · {game.rp} RP · {game.px} PX
+            </span>
+            {game.phase === "FINISHED" ? (
+              <Report g={report(game)} />
+            ) : (
+              <GameArena
+                v={view(game)}
+                can={(a) => available(game, a)}
+                send={send}
+                quote={(ids, d) => reservation(game, ids, d)}
+              />
+            )}
+          </>
+        )}
+        {panel && (
+          <Modal name={panel} close={() => open("")}>
+            {panel === "Tutorial" ? (
+              <Tutorial close={() => open("")} />
+            ) : panel === "Manual" ? (
+              <Manual />
+            ) : panel === "Biblioteca de cartas" ? (
+              <Library />
+            ) : (
+              <>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={motion}
+                    onChange={(e) => limit(e.target.checked)}
+                  />{" "}
+                  Reduzir movimento nesta sessão
+                </label>
+                <label>
+                  Semente da próxima partida (opcional)
+                  <input
+                    type="number"
+                    min="1"
+                    max="4294967295"
+                    placeholder="Aleatória"
+                    value={seed}
+                    onChange={(e) => chooseSeed(e.target.value)}
+                  />
+                </label>
+                <p>
+                  Use um inteiro de 1 a 4294967295 para reproduzir o cenário.{" "}
+                  {game && "Semente atual — " + game.seed}
+                </p>
+                <p>
+                  O progresso é salvo somente neste navegador. Não certifica desempenho acadêmico ou
+                  competitivo.
+                </p>
+                {(game || invalid) && (
+                  <button
+                    onClick={() => {
+                      if (window.confirm("Excluir permanentemente a partida deste navegador?")) {
+                        try {
+                          clearGame();
+                          setGame(null);
+                          mark(false);
+                          fail("");
+                          notice("");
+                          open("");
+                          go(0);
+                        } catch {
+                          fail("Não foi possível excluir.");
+                        }
+                      }
+                    }}
+                  >
+                    Excluir partida
+                  </button>
+                )}
+              </>
+            )}
+          </Modal>
+        )}
+      </div>
+    </main>
+  );
+}

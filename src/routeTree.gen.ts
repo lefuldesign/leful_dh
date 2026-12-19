@@ -31,6 +31,7 @@ import { Route as ContatoRouteImport } from './routes/contato'
 import { Route as CursoacessibilidadeRouteImport } from './routes/cursoacessibilidade'
 import { Route as CursogcRouteImport } from './routes/cursogc'
 import { Route as IdentidadeVisualRouteImport } from './routes/identidade-visual'
+import { Route as JornadaDaExperienciaRouteImport } from './routes/jornada-da-experiencia'
 import { Route as ManifestoRouteImport } from './routes/manifesto'
 import { Route as Modulo1gcRouteImport } from './routes/modulo1gc'
 import { Route as Modulo2gcRouteImport } from './routes/modulo2gc'
@@ -181,6 +182,11 @@ const CursogcRoute = CursogcRouteImport.update({
 const IdentidadeVisualRoute = IdentidadeVisualRouteImport.update({
   id: '/identidade-visual',
   path: '/identidade-visual',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JornadaDaExperienciaRoute = JornadaDaExperienciaRouteImport.update({
+  id: '/jornada-da-experiencia',
+  path: '/jornada-da-experiencia',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ManifestoRoute = ManifestoRouteImport.update({
@@ -434,6 +440,7 @@ export interface FileRoutesByFullPath {
   '/cursoacessibilidade': typeof CursoacessibilidadeRoute
   '/cursogc': typeof CursogcRoute
   '/identidade-visual': typeof IdentidadeVisualRoute
+  '/jornada-da-experiencia': typeof JornadaDaExperienciaRoute
   '/manifesto': typeof ManifestoRoute
   '/modulo1gc': typeof Modulo1gcRoute
   '/modulo2gc': typeof Modulo2gcRoute
@@ -499,6 +506,7 @@ export interface FileRoutesByTo {
   '/cursoacessibilidade': typeof CursoacessibilidadeRoute
   '/cursogc': typeof CursogcRoute
   '/identidade-visual': typeof IdentidadeVisualRoute
+  '/jornada-da-experiencia': typeof JornadaDaExperienciaRoute
   '/manifesto': typeof ManifestoRoute
   '/modulo1gc': typeof Modulo1gcRoute
   '/modulo2gc': typeof Modulo2gcRoute
@@ -565,6 +573,7 @@ export interface FileRoutesById {
   '/cursoacessibilidade': typeof CursoacessibilidadeRoute
   '/cursogc': typeof CursogcRoute
   '/identidade-visual': typeof IdentidadeVisualRoute
+  '/jornada-da-experiencia': typeof JornadaDaExperienciaRoute
   '/manifesto': typeof ManifestoRoute
   '/modulo1gc': typeof Modulo1gcRoute
   '/modulo2gc': typeof Modulo2gcRoute
@@ -632,6 +641,7 @@ export interface FileRouteTypes {
     | '/cursoacessibilidade'
     | '/cursogc'
     | '/identidade-visual'
+    | '/jornada-da-experiencia'
     | '/manifesto'
     | '/modulo1gc'
     | '/modulo2gc'
@@ -697,6 +707,7 @@ export interface FileRouteTypes {
     | '/cursoacessibilidade'
     | '/cursogc'
     | '/identidade-visual'
+    | '/jornada-da-experiencia'
     | '/manifesto'
     | '/modulo1gc'
     | '/modulo2gc'
@@ -762,6 +773,7 @@ export interface FileRouteTypes {
     | '/cursoacessibilidade'
     | '/cursogc'
     | '/identidade-visual'
+    | '/jornada-da-experiencia'
     | '/manifesto'
     | '/modulo1gc'
     | '/modulo2gc'
@@ -829,6 +841,7 @@ export interface RootRouteChildren {
   CursoacessibilidadeRoute: typeof CursoacessibilidadeRoute
   CursogcRoute: typeof CursogcRoute
   IdentidadeVisualRoute: typeof IdentidadeVisualRoute
+  JornadaDaExperienciaRoute: typeof JornadaDaExperienciaRoute
   ManifestoRoute: typeof ManifestoRoute
   Modulo1gcRoute: typeof Modulo1gcRoute
   Modulo2gcRoute: typeof Modulo2gcRoute
@@ -1008,6 +1021,13 @@ declare module '@tanstack/react-router' {
       path: '/identidade-visual'
       fullPath: '/identidade-visual'
       preLoaderRoute: typeof IdentidadeVisualRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jornada-da-experiencia': {
+      id: '/jornada-da-experiencia'
+      path: '/jornada-da-experiencia'
+      fullPath: '/jornada-da-experiencia'
+      preLoaderRoute: typeof JornadaDaExperienciaRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/manifesto': {
@@ -1387,6 +1407,7 @@ const rootRouteChildren: RootRouteChildren = {
   CursoacessibilidadeRoute: CursoacessibilidadeRoute,
   CursogcRoute: CursogcRoute,
   IdentidadeVisualRoute: IdentidadeVisualRoute,
+  JornadaDaExperienciaRoute: JornadaDaExperienciaRoute,
   ManifestoRoute: ManifestoRoute,
   Modulo1gcRoute: Modulo1gcRoute,
   Modulo2gcRoute: Modulo2gcRoute,

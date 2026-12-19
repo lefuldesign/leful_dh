@@ -1,0 +1,42 @@
+[
+  {
+    "id": "INT-01",
+    "title": "Eliminar barreira"
+  },
+  {
+    "id": "INT-02",
+    "title": "Simplificar e reduzir esforço"
+  },
+  {
+    "id": "INT-03",
+    "title": "Melhorar clareza e orientação"
+  },
+  {
+    "id": "INT-04",
+    "title": "Ampliar autonomia e controle"
+  },
+  {
+    "id": "INT-05",
+    "title": "Melhorar continuidade e integração"
+  },
+  {
+    "id": "INT-06",
+    "title": "Aumentar confiança e segurança"
+  },
+  {
+    "id": "INT-07",
+    "title": "Ampliar utilidade e valor"
+  },
+  {
+    "id": "INT-08",
+    "title": "Prevenir erros e frustrações"
+  },
+  {
+    "id": "INT-09",
+    "title": "Oferecer caminhos alternativos"
+  },
+  {
+    "id": "INT-10",
+    "title": "Melhorar comunicação e feedback"
+  }
+]

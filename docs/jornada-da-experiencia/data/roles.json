@@ -1,0 +1,38 @@
+[
+  {
+    "id": "PAP-01",
+    "title": "Pesquisador",
+    "ability": "freeEvidence",
+    "uses": 1
+  },
+  {
+    "id": "PAP-02",
+    "title": "Estrategista",
+    "ability": "discountOne",
+    "uses": 1
+  },
+  {
+    "id": "PAP-03",
+    "title": "Designer de interação",
+    "ability": "swapBefore",
+    "uses": 1
+  },
+  {
+    "id": "PAP-04",
+    "title": "Especialista em inclusão",
+    "ability": "revealBarrier",
+    "uses": 1
+  },
+  {
+    "id": "PAP-05",
+    "title": "Especialista técnico",
+    "ability": "previewEvent",
+    "uses": 1
+  },
+  {
+    "id": "PAP-06",
+    "title": "Facilitador",
+    "ability": "swapAfter",
+    "uses": 1
+  }
+]
