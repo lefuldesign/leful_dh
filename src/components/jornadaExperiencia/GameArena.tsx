@@ -135,6 +135,13 @@ function Strategy({ v, send, can, quote }: Props) {
         Escolha primeiro a carta principal e depois os apoios. Selecione de novo para remover. A
         reserva só será debitada na confirmação.
       </p>
+      <div className="je-sr" role="status" aria-atomic="true">
+        {selected.length
+          ? selected
+              .map((id, i) => (i ? "Apoio " + i : "Principal") + " · " + title(catalog.cards, id))
+              .join(". ")
+          : "Nenhuma carta selecionada."}
+      </div>
       <div className="je-hand">
         {v.hand.map((c) => {
           const chosenIndex = selected.indexOf(c.id);
@@ -173,6 +180,23 @@ function Strategy({ v, send, can, quote }: Props) {
           );
         })}
       </div>
+      {selected.length > 0 && (
+        <section className="je-plan" aria-label="Plano selecionado">
+          {selected.map((id, i) => {
+            const c = v.hand.find((item) => item.id === id)!;
+            return (
+              <button key={id} onClick={() => show(c)}>
+                <span className="je-sr">Consultar </span>
+                <small>
+                  {id} · {i ? "Apoio " + i : "Principal"} · {c.cost} RP
+                </small>
+                {c.title}
+              </button>
+            );
+          })}
+          <strong>Reserva total · {quote(selected, chosen)} RP</strong>
+        </section>
+      )}
       {card && (
         <Modal name="Carta da experiência" close={() => show(undefined)}>
           <Detail card={card} game={v} />
@@ -226,7 +250,15 @@ export function GameArena(props: Props) {
       <div className="je-between je-hud">
         <div>
           <span className="je-label">
-            {mission.id} · {v.mode}
+            {mission.id} · {v.mode} ·{" "}
+            {(v.history.length >= v.territories.length &&
+              !["CONSEQUENCE", "CONQUEST"].includes(v.phase)) ||
+            h?.revisit
+              ? "Revisita"
+              : "Território " +
+                (v.territories.findIndex((t) => t.current) + 1) +
+                " de " +
+                v.territories.length}
             {v.mode === "Aprendizagem" ? " em validação" : ""}
           </span>
           <h1>
@@ -384,7 +416,10 @@ export function GameArena(props: Props) {
       </div>
       <section className="je-play">
         <div className="je-strip">
-          {v.persona.name} · {s.stage} · {v.rp} RP disponíveis · {v.px} PX · IQE {v.iqe}
+          {v.persona.name} · {s.stage} · {v.rp} RP · {v.px} PX · IQE {v.iqe.toLocaleString("pt-BR")}
+          {v.selected.length > 0 && ["STRATEGY", "TWIST"].includes(v.phase) && (
+            <span className="je-picks"> {v.selected.join(" + ")}</span>
+          )}
         </div>
         <ol className="je-phases">
           {Object.entries(phases)
@@ -448,7 +483,10 @@ export function GameArena(props: Props) {
         {v.phase === "CONQUEST" && h && (
           <>
             <Score h={h} />
-            <Effects h={h} />
+            <details>
+              <summary>Rever impacto nas dimensões</summary>
+              <Effects h={h} />
+            </details>
             <p className="je-pop je-award">
               <Trophy /> Conquistas acumuladas ·{" "}
               {v.achievements.map((id) => title(catalog.achievements, id)).join(" · ") ||

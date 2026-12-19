@@ -138,3 +138,93 @@ it("salva rascunho sem permitir executar uma estratégia incompleta", () => {
       .allowed,
   ).toBe(false);
 });
+
+async function arena() {
+  await setupGame();
+  click("Ver briefing");
+  click("Entrar na arena");
+  await screen.findByText("Salvo neste navegador");
+}
+const focusMode = "Focar na arena";
+it("ativa a arena compacta, anuncia o estado e mantém os controles", async () => {
+  await arena();
+  click(focusMode);
+  expect(button(focusMode)).toHaveAttribute("aria-pressed", "true");
+  expect(screen.getByRole("main")).toHaveAttribute("data-immersive", "true");
+  expect(screen.getByText(/Modo imersivo ativado/)).toBeInTheDocument();
+  for (const label of [
+    "Salvar partida",
+    "Biblioteca de cartas",
+    "Configurações",
+    "Portal",
+    "Tutorial",
+    "Manual",
+  ])
+    expect(button(label)).toBeEnabled();
+});
+it("desativa o modo sem perder a investigação ou salvar outra partida", async () => {
+  await arena();
+  click("Lançar dado");
+  const face = screen.getByText(/Face [1-6]/).textContent;
+  const count = vi.mocked(saveGame).mock.calls.length;
+  click(focusMode);
+  click(focusMode);
+  expect(button(focusMode)).toHaveAttribute("aria-pressed", "false");
+  expect(screen.getByText(/Face [1-6]/).textContent).toBe(face);
+  expect(saveGame).toHaveBeenCalledTimes(count);
+  await screen.findByText("Salvo neste navegador");
+});
+it("preserva intenção, principal e apoio ao alternar durante a reviravolta", async () => {
+  await arena();
+  click("Lançar dado");
+  click("Definir estratégia");
+  fireEvent.change(screen.getByLabelText("Intenção"), { target: { value: "INT-03" } });
+  click(/^ACE-06/);
+  click(/^VAL-10/);
+  click(focusMode);
+  expect(screen.getByLabelText("Plano selecionado")).toHaveTextContent("Reserva total · 2 RP");
+  click("Revelar reviravolta");
+  click(focusMode);
+  expect(screen.getByLabelText("Intenção")).toHaveValue("INT-03");
+  for (const name of [/^ACE-06/, /^VAL-10/])
+    expect(button(name)).toHaveAttribute("aria-pressed", "true");
+  expect(button("Confirmar intervenções")).toBeEnabled();
+  await screen.findByText("Salvo neste navegador");
+});
+it("mantém o modo com o manual aberto e devolve o foco ao sair pelo teclado", async () => {
+  await arena();
+  const proto = HTMLDialogElement.prototype;
+  const original = Object.getOwnPropertyDescriptors(proto);
+  Object.assign(proto, {
+    showModal(this: HTMLDialogElement) {
+      this.open = true;
+    },
+    close(this: HTMLDialogElement) {
+      this.open = false;
+    },
+  });
+  try {
+    click(focusMode);
+    click("Manual");
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+    expect(button(focusMode)).toHaveAttribute("aria-pressed", "true");
+    click("Fechar Manual");
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(button(focusMode)).toHaveFocus();
+    expect(button(focusMode)).toHaveAttribute("aria-pressed", "false");
+  } finally {
+    for (const method of ["showModal", "close"] as const) {
+      if (original[method]) Object.defineProperty(proto, method, original[method]);
+      else Reflect.deleteProperty(proto, method);
+    }
+  }
+});
+it("restaura o portal institucional e permite continuar a partida", async () => {
+  await arena();
+  click(focusMode);
+  click("Portal");
+  expect(screen.getByRole("main")).not.toHaveAttribute("data-immersive");
+  click("Continuar partida");
+  expect(button(focusMode)).toHaveAttribute("aria-pressed", "false");
+  expect(button("Lançar dado")).toBeEnabled();
+});

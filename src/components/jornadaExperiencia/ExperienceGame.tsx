@@ -2,6 +2,8 @@ import { abilities, phases } from "./presentation";
 import { useState, useEffect, useRef } from "react";
 import {
   BookOpen,
+  Maximize2,
+  Minimize2,
   Compass,
   Layers,
   Settings2,
@@ -49,6 +51,31 @@ export function ExperienceGame() {
   const [invalid, mark] = useState(false);
   const root = useRef<HTMLElement>(null);
   const playing = page === 4 && game;
+  const [focused, setFocused] = useState(false);
+  const toggle = useRef<HTMLButtonElement>(null);
+  const wasImmersive = useRef(false);
+  const immersive = Boolean(playing && focused);
+  useEffect(() => {
+    if (wasImmersive.current && !immersive && toggle.current) {
+      toggle.current.focus({ preventScroll: true });
+      toggle.current.scrollIntoView({ block: "center", behavior: "instant" });
+    }
+    wasImmersive.current = immersive;
+    if (!immersive) return;
+    root.current?.scrollIntoView({ block: "start", behavior: "instant" });
+    function escape(event: KeyboardEvent) {
+      if (
+        event.key !== "Escape" ||
+        event.defaultPrevented ||
+        event.repeat ||
+        root.current?.querySelector("dialog[open]")
+      )
+        return;
+      setFocused(false);
+    }
+    document.addEventListener("keydown", escape);
+    return () => document.removeEventListener("keydown", escape);
+  }, [immersive]);
   const phase = playing ? game.phase : null;
   useEffect(() => {
     let live = true;
@@ -79,6 +106,8 @@ export function ExperienceGame() {
       node.focus({ preventScroll: true });
       if (phase === "SITUATION" || !phase || phase === "FINISHED")
         root.current?.scrollIntoView({ block: "start" });
+      else if (root.current?.dataset["immersive"])
+        node.closest(".je-play")?.scrollIntoView({ block: "start", behavior: "instant" });
       else node.scrollIntoView({ block: "nearest" });
     }
   }, [page, phase]);
@@ -132,24 +161,54 @@ export function ExperienceGame() {
     }
   }
   const back = () => {
+    setFocused(false);
     go(playing ? 0 : page - 1);
     if (playing) root.current?.focus();
   };
   return (
-    <main ref={root} tabIndex={-1} className={"je-game " + (motion ? "je-reduced" : "")}>
+    <main
+      ref={root}
+      tabIndex={-1}
+      data-immersive={immersive || undefined}
+      className={"je-game " + (motion ? "je-reduced" : "")}
+    >
       <div className="je-wrap">
         <header className="je-between je-nav je-no-print">
-          {page ? (
-            <button onClick={back}>
-              <ArrowLeft size={17} />
-              {playing ? "Portal" : pages[page - 1]}
-            </button>
-          ) : (
-            <span className="je-label">
-              <Pentagon aria-label="Símbolo provisório da Jornada" size={18} /> LeFul Academy
-            </span>
-          )}
-          <div className="je-row">
+          <div className="je-row je-actions">
+            {immersive && (
+              <a className="je-brand" href="/" aria-label="Página inicial da LeFul">
+                <Pentagon size={20} />
+                LeFul
+              </a>
+            )}
+            {page ? (
+              <button onClick={back}>
+                <ArrowLeft size={17} />
+                {playing ? "Portal" : pages[page - 1]}
+              </button>
+            ) : (
+              <span className="je-label">
+                <Pentagon aria-label="Símbolo provisório da Jornada" size={18} /> LeFul Academy
+              </span>
+            )}
+            {playing && (
+              <button
+                className="je-focus"
+                ref={toggle}
+                aria-pressed={immersive}
+                aria-label="Focar na arena"
+                title={
+                  immersive
+                    ? "Voltar à visualização institucional (Esc)"
+                    : "Recolher cabeçalho e rodapé do portal"
+                }
+                onClick={() => setFocused(!immersive)}
+              >
+                {immersive ? <Minimize2 size={17} /> : <Maximize2 size={17} />}Focar na arena
+              </button>
+            )}
+          </div>
+          <div className="je-row je-tools">
             {playing && (
               <button onClick={() => save(game)} aria-label="Salvar partida">
                 <Save size={18} />
@@ -173,6 +232,12 @@ export function ExperienceGame() {
             </button>
           </div>
         </header>
+        <span className="je-sr" role="status" aria-atomic="true">
+          {playing &&
+            (immersive
+              ? "Modo imersivo ativado. Pressione Escape para voltar à visualização institucional."
+              : "Visualização institucional ativa.")}
+        </span>
         <div className="je-save je-no-print" role="status">
           {playing && message}
         </div>
@@ -385,6 +450,7 @@ export function ExperienceGame() {
                       if (window.confirm("Excluir permanentemente a partida deste navegador?")) {
                         try {
                           clearGame();
+                          setFocused(false);
                           setGame(null);
                           mark(false);
                           fail("");

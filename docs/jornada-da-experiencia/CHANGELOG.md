@@ -22,3 +22,6 @@
 
 ## 02B · DEC-VIS-01
 Pentágono da Experiência, órbita independente, orientação opcional, estados das cartas, radar consultável e comparação impressa. Novos testes, capturas reais e protocolo formativo. Histórico, catálogo e regras preservados.
+
+## 03B · Experiência imersiva
+Modo opcional de foco com saída por Escape, preservação de controles e partida, progresso territorial, resumo consultável das cartas selecionadas e revisão expansível de efeitos na Conquista. Acrescentados cinco testes de interface, roteiros de navegador, relatórios e capturas de comparação. Sem alterações de regras ou de catálogo.
