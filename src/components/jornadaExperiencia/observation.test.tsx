@@ -101,11 +101,11 @@ it("repete a proveniência em todos os CSV sem atribuir um commit ao ambiente de
   const files = s.export()!;
   expect(JSON.parse(files.sessao).meta).toMatchObject({
     commit: null,
-    versao: "03D",
+    versao: "03E",
     esquema: "03D.1",
   });
   for (const table of [files.eventos, files.indicadores, files.respostas]) {
     for (const row of table.split("\r\n").slice(1))
-      expect(row.startsWith('"' + s.id + '","MVP 0.4","03D","03D.1","NA",')).toBe(true);
+      expect(row.startsWith('"' + s.id + '","MVP 0.4","03E","03D.1","NA",')).toBe(true);
   }
 });

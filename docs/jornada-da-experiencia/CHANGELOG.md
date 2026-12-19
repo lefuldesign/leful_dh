@@ -30,3 +30,9 @@ Modo opcional de foco com saída por Escape, preservação de controles e partid
 
 - Laboratório opcional em memória, consentimento, interrupção, descarte, escala experimental e exportações locais.
 - [Plano](RESEARCH_PLAN_03C.md), protocolo, atividades equivalentes, [testes](TEST_REPORT_03C.md) e atualização do README oficial. Mantidos catálogo, motor e identidade pentagonal. Nenhuma coleta iniciada.
+
+## Tarefa 03E · estabilização pré-piloto
+
+- Integrações sequenciais da 03C e 03D confirmadas. Prévia local compilada via Wrangler e Nitro.
+- Identificação 03E no formato 03D.1. Ensaio verifica também permanência dos downloads e ausência do código nas requisições observadas.
+- [Parecer](STABILIZATION_REPORT_03E.md), [execução local](LOCAL_SETUP.md) e [pendências](PRE_PILOT_RELEASE_CHECKLIST.md). Uso restrito a ensaios sintéticos.

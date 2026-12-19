@@ -5,7 +5,7 @@ O JSON contém meta, eventos, indicadores e respostas. CSV em UTF-8 com vírgula
 | Campo | Significado |
 |---|---|
 | meta.id, data, ativa | Código aleatório local, início ISO UTC, observação em andamento na exportação |
-| jogo, versao, esquema, commit | Contrato MVP 0.4, entrega 03D, formato 03D.1 e SHA completo da revisão compilada em árvore Git limpa |
+| jogo, versao, esquema, commit | Contrato MVP 0.4, entrega 03E, formato 03D.1 e SHA completo da revisão compilada em árvore Git limpa |
 | dispositivo, modalidade | Categorias opcionais autodeclaradas, sem detecção automática |
 | missao, persona, papel, modo, semente | Códigos fictícios do catálogo, Desafio ou Aprendizagem e inteiro inicial |
 | inicio | integral desde a entrada ou parcial em uma retomada |
