@@ -75,5 +75,5 @@
 - [x] Conferir manual público, Design System e manual administrativo em 1280px e 390px; navegação, imagens, formulário e cópia de variáveis verificados com conta temporária.
 
 ## Módulo institucional unificado
-- [ ] Disponibilizar Início, Sobre, Manifesto e Contato em uma única área administrativa, preservando o visual e a redação atual.
-- [ ] Conectar os textos às páginas públicas, com salvamento restrito a administradores e testes de persistência.
+- [x] Disponibilizar Início, Sobre, Manifesto e Contato em uma única área administrativa, preservando o visual e a redação atual.
+- [x] Conectar os textos às páginas públicas, com salvamento restrito a administradores e testes de persistência; 57 testes passaram, painel e páginas públicas conferidos no navegador, gravação dos textos originais de Contato exercitada com conta temporária.

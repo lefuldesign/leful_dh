@@ -118,7 +118,7 @@ export default function ContentManager({ page }: { page: ContentPage }) {
     <main className="lf-cms-main container-fluid px-lg-5 py-5">
       <header className="mb-5">
         <span className="lf-badge lf-badge-blue mb-3">{institutional ? "Páginas institucionais" : "Gestão de conteúdo"}</span>
-        <h1 className="display-6 fw-bold mt-3">Gerenciar {definition.label}</h1>
+        {institutional ? <h2 className="h3 fw-bold mt-3">Gerenciar {definition.label}</h2> : <h1 className="display-6 fw-bold mt-3">Gerenciar {definition.label}</h1>}
         <p className="lead">{definition.description}</p>
         <Link
           to={institutional ? institutionalPaths[page as InstitutionalPage] : page === "servicos" ? "/servicos" : page === "projetos" ? "/projetos" : "/academy"}
