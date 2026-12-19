@@ -245,10 +245,10 @@ git clone https://github.com/lefuldesign/leful_dh.git
 cd leful_dh
 ```
 
-## Revisar o Laboratório 03C antes da integração
+## Revisar a estabilização 03E
 
 ```bash
-git switch feature/jornada-experiencia-03c
+git switch feature/jornada-experiencia-03e
 ```
 
 ## Instalar as dependências
@@ -295,6 +295,8 @@ npm run build
 ```
 
 ## Visualizar o build localmente
+
+Após o build, use a prévia local do Worker Nitro com Node 24 e npm. O primeiro uso baixa o Wrangler fixado. Consulte [execução e dependências externas](docs/jornada-da-experiencia/LOCAL_SETUP.md). A rota é http://127.0.0.1:4219/jornada-da-experiencia.
 
 ```bash
 npm run preview
@@ -380,7 +382,7 @@ A avaliação com pessoas, tecnologias assistivas e diferentes condições de ac
 O desenvolvimento utiliza branches específicas para preservar a estabilidade do portal.
 
 - `main`: linha principal do projeto.
-- `feature/jornada-experiencia-03c`: desenvolvimento da Jornada da Experiência.
+- `feature/jornada-experiencia-03e`: desenvolvimento da Jornada da Experiência.
 
 Novas funcionalidades devem ser desenvolvidas em branches apropriadas, acompanhadas de testes, documentação e revisão técnica.
 
