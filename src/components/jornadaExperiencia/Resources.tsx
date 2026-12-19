@@ -76,7 +76,7 @@ export function CardFace({
       >
         <span className="je-between">
           <b>{c.id}</b>
-          <b>{c.cost} RP</b>
+          <b className="je-price">{c.cost} RP</b>
         </span>
         <span className="je-symbol" style={{ background: dim.color }}>
           <Icon size={29} />
