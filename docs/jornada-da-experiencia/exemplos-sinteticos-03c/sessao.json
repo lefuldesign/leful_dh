@@ -1,0 +1,104 @@
+{
+  "meta": {
+    "jogo": "MVP 0.4",
+    "esquema": "03C.1",
+    "referencia": "5abfa462e2f2fe6520a2cf8bd4f12d2689531781",
+    "id": "SINTETICO-03C",
+    "data": "2026-12-19T12:46:31.419Z",
+    "dispositivo": null,
+    "modalidade": null,
+    "ativa": false,
+    "missao": "MIS-01",
+    "persona": "PER-01",
+    "papel": "PAP-01",
+    "semente": 3073779188,
+    "modo": "Desafio",
+    "inicio": "integral"
+  },
+  "eventos": [
+    {
+      "ms": 0,
+      "tipo": "sessao",
+      "alvo": null
+    },
+    {
+      "ms": 748,
+      "tipo": "partida",
+      "alvo": null
+    },
+    {
+      "ms": 748,
+      "tipo": "territorio",
+      "alvo": "MIS-01-S01"
+    },
+    {
+      "ms": 748,
+      "tipo": "momento",
+      "alvo": "SITUATION"
+    },
+    {
+      "ms": 1001,
+      "tipo": "salvar",
+      "alvo": null
+    },
+    {
+      "ms": 1250,
+      "tipo": "dado",
+      "alvo": "4"
+    },
+    {
+      "ms": 1250,
+      "tipo": "momento",
+      "alvo": "INVESTIGATION"
+    },
+    {
+      "ms": 1289,
+      "tipo": "salvar",
+      "alvo": null
+    },
+    {
+      "ms": 2105,
+      "tipo": "fim_sessao",
+      "alvo": null
+    }
+  ],
+  "indicadores": {
+    "sessao_ms": 2105,
+    "partida_ms": 1357,
+    "ativo_ms": 1357,
+    "interrupcao_ms": 0,
+    "resultado": null,
+    "rp_gastos": 0,
+    "pendentes": 3,
+    "resolvidas": 0,
+    "evidencia": 0,
+    "detalhe": 0,
+    "revisao": 0,
+    "revisita": 0,
+    "manual": 0,
+    "biblioteca": 0,
+    "imersao_on": 0,
+    "imersao_off": 0,
+    "alternancias": 0,
+    "territorio_MIS-01-S01_ms": 1357,
+    "momento_SITUATION_ms": 502,
+    "momento_INVESTIGATION_ms": 855
+  },
+  "respostas": {
+    "Acessibilidade1": null,
+    "Acessibilidade2": null,
+    "Acessibilidade3": null,
+    "Usabilidade1": null,
+    "Usabilidade2": null,
+    "Usabilidade3": null,
+    "Funcionalidade1": null,
+    "Funcionalidade2": null,
+    "Funcionalidade3": null,
+    "Emoção1": null,
+    "Emoção2": null,
+    "Emoção3": null,
+    "Valor1": null,
+    "Valor2": null,
+    "Valor3": null
+  }
+}

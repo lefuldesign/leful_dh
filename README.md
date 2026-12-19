@@ -2,9 +2,9 @@
 
 ### Design, tecnologia e conhecimento para transformar experiências.
 
-![React](https://img.shields.io/badge/React-18-61DAFB?logo=react&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-5-646CFF?logo=vite&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
 ![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?logo=supabase&logoColor=white)
 ![Status](https://img.shields.io/badge/Status-Em%20desenvolvimento-F57C00)
 
@@ -22,7 +22,7 @@ Mais do que desenvolver interfaces, a LeFul busca transformar conhecimento em ex
 
 ## Sobre este repositório
 
-O `leful-accessible-futures` constitui o repositório oficial do portal digital da LeFul Design House e de seus produtos e experiências integrados.
+O `leful_dh` constitui o repositório oficial do portal digital da LeFul Design House e de seus produtos e experiências integrados.
 
 O projeto reúne a presença institucional da marca, a apresentação de serviços e projetos, ambientes educacionais e ferramentas digitais voltadas ao desenvolvimento de competências em design, inovação e experiência de uso.
 
@@ -167,30 +167,19 @@ Os dois produtos podem compartilhar conhecimentos e princípios de design, prese
 
 # Arquitetura tecnológica
 
-## Front-end
+## Aplicação e serviços
 
-- React 18.
-- TypeScript 5.8.
-- Vite 5.
-- React Router 6.
-- Tailwind CSS 3.
-- Bootstrap 5.
-- shadcn/ui.
-- Radix UI.
-- Lucide React.
-- Recharts.
+Versões declaradas em [package.json](package.json). O portal usa TanStack Start 1.168.61 e TanStack Router 1.170.42 com rotas por arquivo, React ^19.2.0, TypeScript ^5.8.3 e Vite 8.1.7. Tailwind CSS ^4.3.5 convive com Bootstrap 5.3.5 e estilos institucionais. As páginas legadas usam um adaptador do roteador em src/lib.
 
-## Serviços e integração
+Supabase JS ^2.120.0 dá suporte aos serviços do portal. A Jornada mantém a partida no navegador. Os registros opcionais do [Laboratório de Experiência](docs/jornada-da-experiencia/RESEARCH_PLAN_03C.md) duram apenas na página aberta. O piloto depende de aprovação.
 
-- Supabase.
-- TanStack Query.
-- Zod.
-- GitHub.
-- Lovable.
+## Lovable e GitHub
+
+O [editor Lovable](https://lovable.dev/projects/4f98e26f-62bd-4ba6-a513-a13d29040f81) está vinculado ao [repositório oficial](https://github.com/lefuldesign/leful_dh). Alterações no editor geram commits e mudanças na main sincronizam de volta com o editor. Preserve o histórico publicado, os arquivos gerados e a gestão de serviços pelo Lovable. Consulte [AGENTS.md](AGENTS.md) antes de editar. Verifique a sincronização no editor após integração.
 
 ## Qualidade e testes
 
-- Vitest.
+- Vitest ^4.1.12.
 - Testing Library.
 - jsdom.
 - ESLint.
@@ -202,7 +191,7 @@ Os dois produtos podem compartilhar conhecimentos e princípios de design, prese
 ## Estrutura do projeto
 
 ```text
-leful-accessible-futures/
+leful_dh/
 ├── docs/
 │   └── jornada-da-experiencia/
 ├── public/
@@ -213,9 +202,9 @@ leful-accessible-futures/
 │   ├── lib/
 │   │   └── jornadaExperiencia/
 │   ├── test/
-│   └── App.tsx
+│   └── routes/jornada-da-experiencia.tsx
 ├── package.json
-├── package-lock.json
+├── bun.lock
 ├── vitest.config.ts
 └── README.md
 ```
@@ -245,27 +234,29 @@ A separação entre motor e apresentação permite a evolução da experiência 
 ## Pré-requisitos
 
 - Git.
-- Node.js compatível com as dependências do projeto.
+- Node.js 24 usado na homologação.
 - npm.
 - Acesso autorizado ao repositório.
 
 ## Clonar o repositório
 
 ```bash
-git clone https://github.com/RenanBinda/leful-accessible-futures.git
-cd leful-accessible-futures
+git clone https://github.com/lefuldesign/leful_dh.git
+cd leful_dh
 ```
 
-## Acessar a branch de desenvolvimento da Jornada
+## Revisar o Laboratório 03C antes da integração
 
 ```bash
-git switch feature/jornada-da-experiencia
+git switch feature/jornada-experiencia-03c
 ```
 
 ## Instalar as dependências
 
+O repositório mantém bun.lock. O fluxo npm abaixo não gera outro lockfile e pode resolver versões diferentes dentro das faixas declaradas.
+
 ```bash
-npm ci
+npm install --no-package-lock
 ```
 
 ## Executar o ambiente de desenvolvimento
@@ -293,6 +284,7 @@ npm test
 ## Verificar o código
 
 ```bash
+npx tsc --noEmit
 npm run lint
 ```
 
@@ -388,7 +380,7 @@ A avaliação com pessoas, tecnologias assistivas e diferentes condições de ac
 O desenvolvimento utiliza branches específicas para preservar a estabilidade do portal.
 
 - `main`: linha principal do projeto.
-- `feature/jornada-da-experiencia`: desenvolvimento da Jornada da Experiência.
+- `feature/jornada-experiencia-03c`: desenvolvimento da Jornada da Experiência.
 
 Novas funcionalidades devem ser desenvolvidas em branches apropriadas, acompanhadas de testes, documentação e revisão técnica.
 

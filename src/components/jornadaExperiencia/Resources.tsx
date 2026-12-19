@@ -146,7 +146,7 @@ export function Detail({ card: c, game }: { card: Card; game?: PublicState }) {
     </>
   );
 }
-export function Library() {
+export function Library({ detail }: { detail?: (id: string) => void }) {
   const [q, query] = useState(""),
     [filter, set] = useState(""),
     [card, show] = useState<Card>();
@@ -182,7 +182,14 @@ export function Library() {
       </p>
       <div className="je-collection">
         {list.map((c) => (
-          <CardFace key={c.id} card={c} choose={() => show(c)} />
+          <CardFace
+            key={c.id}
+            card={c}
+            choose={() => {
+              detail?.(c.id);
+              show(c);
+            }}
+          />
         ))}
       </div>
       {card && (
