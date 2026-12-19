@@ -43,7 +43,7 @@ export const options = [
 declare const __JORNADA_REVISION__: string | null;
 export const version = {
   jogo: "MVP 0.4",
-  versao: "03D",
+  versao: "03E",
   esquema: "03D.1",
   commit:
     import.meta.env.PROD && typeof __JORNADA_REVISION__ !== "undefined"
