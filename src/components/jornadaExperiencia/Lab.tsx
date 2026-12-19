@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Session, items, questions, options } from "./observation";
+import { Session, items, questions, options, version } from "./observation";
 function download(s: Session, key: keyof NonNullable<ReturnType<Session["export"]>>) {
   const json = key === "sessao";
   const link = document.createElement("a");
@@ -27,7 +27,7 @@ export function Lab({
   if (!s)
     return (
       <div className="je-lab">
-        <strong>Piloto formativo · participação opcional</strong>
+        <strong>Ensaio técnico · somente dados sintéticos</strong>
         <p>
           Você pode jogar sem participar. Para estudar o uso do jogo, registramos nesta aba um
           código aleatório, data, configuração da missão, decisões, consultas, tempos, pausas da
@@ -38,9 +38,30 @@ export function Lab({
           laboratório para interromper, baixar ou excluir. Sair da página ou recarregar descarta os
           registros. Arquivos baixados ficam sob seu controle.
         </p>
+        <p>
+          O objetivo é localizar dificuldades e orientar melhorias no jogo. Participar é opcional.
+          Você pode parar sem prejuízo e pular perguntas.
+        </p>
+        <section aria-label="Pendências para o piloto">
+          <h3>Antes de receber participantes</h3>
+          <p>
+            A equipe ainda precisa informar o responsável, o contato acessível, quem terá acesso, o
+            local de guarda, o prazo e o método de descarte.
+          </p>
+          <p>
+            Para retirar registros desta aba, escolha Observando ou Avaliação e depois Excluir
+            avaliação. A exclusão preserva a partida. Para retirar cópias compartilhadas, será
+            preciso informar o código da sessão ao responsável. Canal e prazo ainda pendentes. Não
+            compartilhe arquivos nesta etapa.
+          </p>
+        </section>
+        <p>
+          Versão {version.versao} ·{" "}
+          {version.commit ?? "Revisão não verificável. Uso restrito a testes."}
+        </p>
         <label>
           <input type="checkbox" checked={ok} onChange={(e) => consent(e.target.checked)} /> Li e
-          concordo com a observação local desta sessão.
+          concordo com a observação local deste ensaio sintético.
         </label>
         {ok && (
           <>
@@ -155,6 +176,10 @@ export function Lab({
         </>
       )}
       <h3>Baixar registros locais</h3>
+      <p>Código da sessão · {s.id}</p>
+      {s.active && (
+        <p>Arquivos parciais. Interrompa a observação antes de comparar as quatro exportações.</p>
+      )}
       <div className="je-row">
         {(["sessao", "eventos", "indicadores", "respostas"] as const).map((k, i) => (
           <button key={k} onClick={() => download(s, k)}>

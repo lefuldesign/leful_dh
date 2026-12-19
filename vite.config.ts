@@ -9,7 +9,23 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 
+import { execFileSync } from "node:child_process";
+
+// Somente builds limpos podem identificar uma revisão para o piloto.
+function revision() {
+  try {
+    const git = (...args: string[]) =>
+      execFileSync("git", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    if (git("status", "--porcelain")) return null;
+    const sha = git("rev-parse", "--verify", "HEAD");
+    return /^[0-9a-f]{40}$/.test(sha) ? sha : null;
+  } catch {
+    return null;
+  }
+}
+
 export default defineConfig({
+  vite: { define: { __JORNADA_REVISION__: JSON.stringify(revision()) } },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this
