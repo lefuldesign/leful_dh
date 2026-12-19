@@ -17,3 +17,7 @@ Usar três arquivos de trabalho separados por finalidade. Manter diagnóstico t�
 ## Governança proposta
 
 Antes do piloto, designar responsável e contato para retirada, validar termo acessível, prazo e destino. Propor acesso exclusivo da equipe autorizada em armazenamento institucional protegido, exclusão dos brutos em até 30 dias após análise e remoção imediata a pedido quando localizáveis pelo código. Confirmar o prazo com a instituição. Evitar combinações identificáveis em grupos pequenos. O código aleatório e a data permitem associação contextual. Tratar os registros como potencialmente reidentificáveis. Não anexar dados de pesquisa ao GitHub.
+
+## Revisão de prontidão 03D
+
+Mantêm-se o desenho e a amostra exploratória. O prazo sugerido acima não foi aprovado. A equipe deve preencher [termo](CONSENT_TEMPLATE_03D.md), validar o canal de retirada e habilitar o uso com pessoas apenas após [liberação](PILOT_CHECKLIST_03D.md). Registrar separadamente revisão compilada, configuração do ambiente, termo e decisão da direção. Conferir sincronização no editor antes de escolher a revisão. Não combinar ensaios sintéticos, versões divergentes ou registros sem procedência com material do piloto. O [parecer](READINESS_REPORT_03D.md) descreve as pendências.

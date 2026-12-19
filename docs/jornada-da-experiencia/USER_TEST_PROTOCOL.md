@@ -1,6 +1,8 @@
 # Primeira partida da MIS-01 · protocolo proposto
 
-## Piloto 03C aguardando aprovação
+## Piloto 03D aguardando aprovação
+
+A tela atual é exclusiva para ensaio sintético. Antes de receber participantes, concluir a [lista de liberação](PILOT_CHECKLIST_03D.md), validar o [termo](CONSENT_TEMPLATE_03D.md) e atualizar a interface com os dados aprovados. Conferir SHA nos quatro arquivos de teste antes de cada rodada. Não misturar arquivos de revisões distintas.
 
 Não recrutar nem iniciar coleta antes da aprovação da direção metodológica e criativa. Seguir [plano e governança](RESEARCH_PLAN_03C.md). Incluir adultos que possam consentir livremente e estejam na primeira partida da MIS-01, com os apoios de sua escolha. Se faltar uma adaptação, adiar e providenciar o recurso. Não condicionar o jogo à pesquisa.
 
@@ -8,7 +10,7 @@ Não recrutar nem iniciar coleta antes da aprovação da direção metodológica
 Investigar se jogadores distinguem cinco dimensões, seis territórios e seis momentos, se conseguem decidir autonomamente e como compreendem efeitos, custos e limites da simulação. Piloto formativo de 6 a 8 adultos, sem representatividade estatística. Procurar equilíbrio entre iniciantes e pessoas com prática de UX, diferentes hábitos de jogo e dispositivos. Incluir usuários habituais de teclado, ampliação e leitor de tela, conforme necessidades autodeclaradas, com suas próprias configurações. Não pedir diagnóstico. Confirmar acessibilidade dos materiais e do ambiente com antecedência. Este documento não inicia recrutamento ou coleta.
 
 ## Antes de qualquer sessão
-Verificar exigências éticas institucionais e autorizações antes de pesquisa científica. Definir responsável, contato, prazo de retenção, acesso restrito e descarte seguro. Disponibilizar consentimento em formato acessível. Explicar objetivo, duração, desconfortos, pausas, desistência sem prejuízo, uso dos registros e retirada dos dados. Obter consentimento livre antes de iniciar, separando autorização de áudio/tela da participação. Recusa de gravação permite anotações autorizadas. Identificar por código. Não registrar senhas, dados reais de matrícula ou tela pessoal. Se não houver consentimento, encerrar.
+Verificar exigências éticas institucionais e autorizações antes de pesquisa científica. Definir responsável, contato, prazo de retenção, acesso restrito e descarte seguro. Disponibilizar consentimento em formato acessível. Explicar objetivo, duração, desconfortos, pausas, desistência sem prejuízo, uso dos registros e retirada dos dados. Obter consentimento livre antes de iniciar, separando participação, observação, notas e entrega de arquivos. Não realizar gravação audiovisual. Identificar por código. Não registrar senhas, dados reais de matrícula ou tela pessoal. Se não houver consentimento, encerrar.
 
 ## Roteiro individual de 60 a 80 minutos, ajustável
 1. Acolhimento e consentimento (5 min). Dizer “Estamos avaliando o jogo. Você pode parar ou pedir ajuda quando quiser.” Verificar acesso, idioma, controle de movimento e navegação. Usar perfil de teste limpo, sem excluir partidas pessoais.
@@ -19,7 +21,7 @@ Verificar exigências éticas institucionais e autorizações antes de pesquisa 
 6. Solicitar em momentos naturais que localize território e objetivo, explique o dado, investigue uma pista, monte uma intenção com principal e apoio, confira a reserva e reaja ao evento. Perguntar o que mudou no saldo e para a pessoa após a confirmação. Observar se entende melhora, perda e barreira. Pedir que explique quando revisitaria e por quê. Se indisponível, registrar como não observado. Concluir ou respeitar a interrupção. Localizar o relatório e explicar a sobreposição dos radares.
 7. Ao concluir ou interromper, conferir o encerramento da observação. Aplicar a forma alternativa de aprendizagem (7 min) antes de discutir estratégias. Permitir deixar questões em branco.
 8. Entrevista (10 a 15 min). Oferecer os [15 itens e seis perguntas abertas](EVALUATION_INSTRUMENT.md) em formato acessível. Perguntar como percebeu as diferenças entre RP, PX e IQE. Não pedir dados pessoais. Respeitar silêncio e desistência.
-9. Conferir com a pessoa se deseja autorizar a transferência dos arquivos. Exportar somente os aprovados. Confirmar o código para retirada e o prazo de descarte. Excluir a ficha da aba e remover cópias temporárias. O salvamento do jogo permanece no perfil de teste, que deve ser descartado ao fim.
+9. Conferir com a pessoa se deseja autorizar a transferência dos arquivos. Encerrar a observação e finalizar as respostas antes de exportar somente os arquivos aprovados. Comparar com o JSON apenas se autorizado. Informar o código antes de excluir. Confirmar o código para retirada e o prazo de descarte. Excluir a ficha da aba e remover cópias temporárias. O salvamento do jogo permanece no perfil de teste, que deve ser descartado ao fim.
 
 ## Ficha em branco e análise
 Código | tarefa | dispositivo | início e fim | ação esperada e observada | ajuda | erro e recuperação | fala autorizada | impacto | reprodução | prioridade | reteste

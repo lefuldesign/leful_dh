@@ -1,11 +1,11 @@
-# Dicionário 03C.1
+# Dicionário 03D.1
 
-O JSON contém meta, eventos, indicadores e respostas. CSV em UTF-8 com vírgulas, cabeçalho, aspas duplas e id comum. Guardar o JSON com os CSV para preservar a versão. null no JSON e NA no CSV indicam ausência. Campo inexistente indica contexto ainda indisponível. Zero representa contagem observada nula. Não imputar valores.
+O JSON contém meta, eventos, indicadores e respostas. CSV em UTF-8 com vírgulas, cabeçalho, aspas duplas e id comum. Cada linha dos três CSV começa por id, jogo, versao, esquema e commit, nessa ordem. Os cinco valores devem coincidir com meta no JSON. null no JSON e NA no CSV indicam ausência. Campo inexistente indica contexto ainda indisponível. Zero representa contagem observada nula. Não imputar valores.
 
 | Campo | Significado |
 |---|---|
 | meta.id, data, ativa | Código aleatório local, início ISO UTC, observação em andamento na exportação |
-| jogo, esquema, referencia | Versão do contrato, formato, SHA da base integrada 03B. Registrar também o SHA do build avaliado na ficha técnica |
+| jogo, versao, esquema, commit | Contrato MVP 0.4, entrega 03D, formato 03D.1 e SHA completo da revisão compilada em árvore Git limpa |
 | dispositivo, modalidade | Categorias opcionais autodeclaradas, sem detecção automática |
 | missao, persona, papel, modo, semente | Códigos fictícios do catálogo, Desafio ou Aprendizagem e inteiro inicial |
 | inicio | integral desde a entrada ou parcial em uma retomada |
@@ -35,3 +35,9 @@ O JSON contém meta, eventos, indicadores e respostas. CSV em UTF-8 com vírgula
 - evidencia, detalhe, revisao, revisita, manual, biblioteca, imersao_on e imersao_off contam ocorrências, incluindo repetições. alternancias soma as duas últimas. Pistas automáticas ficam fora das consultas.
 - rp_gastos é orçamento menos saldo, inclusive antes de uma retomada. pendentes conta barreiras abertas. resolvidas conta as fechadas desde a entrada observada. resultado admite vitoria ou derrota somente no encerramento. São dados da simulação.
 - Não se aplica e Prefiro não responder preservam escolhas distintas de um item em branco. Não exportar justificativas pessoais.
+
+## Rastreabilidade
+
+Em desenvolvimento, com alterações pendentes ou sem Git verificável, commit fica null no JSON e NA nos CSV. Impedir uso no piloto. O SHA identifica o código no build, sem atestar ambiente, dependências ou integridade dos arquivos após download. Reiniciar e recompilar a cada revisão. A versão de entrega identifica a série, o SHA identifica a revisão exata.
+
+Exportações ativas são instantâneos independentes. Para comparação, exigir ativa falsa, respostas finalizadas e mesmo código. Conferir cada evento em ordem, inclusive empates, e cada par indicador/valor e item/resposta. A pasta exemplos-sinteticos-03c preserva o formato anterior com referencia histórica e não serve de comprovação da revisão atual.
