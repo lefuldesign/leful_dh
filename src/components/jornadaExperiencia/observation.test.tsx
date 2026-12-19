@@ -95,3 +95,17 @@ it("encerra ao trocar de partida e não combina duas missões", () => {
   expect(s.active).toBe(false);
   expect(JSON.parse(s.export()!.sessao).meta.semente).toBe(14);
 });
+it("repete a proveniência em todos os CSV sem atribuir um commit ao ambiente de testes", () => {
+  const s = new Session("", "");
+  s.stop();
+  const files = s.export()!;
+  expect(JSON.parse(files.sessao).meta).toMatchObject({
+    commit: null,
+    versao: "03D",
+    esquema: "03D.1",
+  });
+  for (const table of [files.eventos, files.indicadores, files.respostas]) {
+    for (const row of table.split("\r\n").slice(1))
+      expect(row.startsWith('"' + s.id + '","MVP 0.4","03D","03D.1","NA",')).toBe(true);
+  }
+});

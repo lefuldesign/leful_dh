@@ -40,10 +40,15 @@ export const options = [
   "Não se aplica",
   "Prefiro não responder",
 ];
+declare const __JORNADA_REVISION__: string | null;
 export const version = {
   jogo: "MVP 0.4",
-  esquema: "03C.1",
-  referencia: "5abfa462e2f2fe6520a2cf8bd4f12d2689531781",
+  versao: "03D",
+  esquema: "03D.1",
+  commit:
+    import.meta.env.PROD && typeof __JORNADA_REVISION__ !== "undefined"
+      ? __JORNADA_REVISION__
+      : null,
 };
 type Entry = { ms: number; tipo: string; alvo: string | null };
 function csv(rows: unknown[][]) {
@@ -223,7 +228,17 @@ export class Session {
     };
     const answers = items.map(({ key }) => [key, this.answers[key] || null]);
     const table = (head: string[], rows: unknown[][]) =>
-      csv([["id", ...head], ...rows.map((row) => [this.id, ...row])]);
+      csv([
+        ["id", "jogo", "versao", "esquema", "commit", ...head],
+        ...rows.map((row) => [
+          this.id,
+          version.jogo,
+          version.versao,
+          version.esquema,
+          version.commit,
+          ...row,
+        ]),
+      ]);
     return {
       sessao: JSON.stringify(
         {
