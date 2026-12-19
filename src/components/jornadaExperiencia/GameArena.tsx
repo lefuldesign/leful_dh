@@ -27,6 +27,7 @@ import { Board, Radar } from "./art";
 import { CardFace, Modal, Detail, Next } from "./Resources";
 import { Score, Effects, Outcome } from "./Report";
 type Props = {
+  detail?: (id: string) => void;
   v: PublicState;
   send: (a: Action) => void;
   can: (a: Action) => { allowed: boolean; reason: string | null };
@@ -70,7 +71,7 @@ function EventInfo({ v }: { v: PublicState }) {
     </div>
   );
 }
-function Strategy({ v, send, can, quote }: Props) {
+function Strategy({ detail, v, send, can, quote }: Props) {
   const [card, show] = useState<Card>(),
     [discount, setDiscount] = useState("");
   const ids = v.selected;
@@ -156,7 +157,10 @@ function Strategy({ v, send, can, quote }: Props) {
                 blocked={c.restriction}
                 over={quote(chosenIndex >= 0 ? selected : next, chosen) > v.rp}
                 choose={() => update(next, intention)}
-                details={() => show(c)}
+                details={() => {
+                  detail?.(c.id);
+                  show(c);
+                }}
                 disabled={
                   chosenIndex < 0 &&
                   !can({
@@ -185,7 +189,13 @@ function Strategy({ v, send, can, quote }: Props) {
           {selected.map((id, i) => {
             const c = v.hand.find((item) => item.id === id)!;
             return (
-              <button key={id} onClick={() => show(c)}>
+              <button
+                key={id}
+                onClick={() => {
+                  detail?.(c.id);
+                  show(c);
+                }}
+              >
                 <span className="je-sr">Consultar </span>
                 <small>
                   {id} · {i ? "Apoio " + i : "Principal"} · {c.cost} RP

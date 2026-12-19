@@ -25,3 +25,8 @@ Pentágono da Experiência, órbita independente, orientação opcional, estados
 
 ## 03B · Experiência imersiva
 Modo opcional de foco com saída por Escape, preservação de controles e partida, progresso territorial, resumo consultável das cartas selecionadas e revisão expansível de efeitos na Conquista. Acrescentados cinco testes de interface, roteiros de navegador, relatórios e capturas de comparação. Sem alterações de regras ou de catálogo.
+
+## Tarefa 03C · piloto em preparação
+
+- Laboratório opcional em memória, consentimento, interrupção, descarte, escala experimental e exportações locais.
+- [Plano](RESEARCH_PLAN_03C.md), protocolo, atividades equivalentes, [testes](TEST_REPORT_03C.md) e atualização do README oficial. Mantidos catálogo, motor e identidade pentagonal. Nenhuma coleta iniciada.

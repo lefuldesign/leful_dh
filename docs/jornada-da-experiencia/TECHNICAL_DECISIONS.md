@@ -29,11 +29,11 @@ A gravação automática usa um único espaço em localStorage e assinatura Web 
 ## DEC-VIS-01 · Tarefa 02B
 O mesmo SVG recebe indicadores públicos ou séries do relatório. A projeção polar usa raio proporcional ao valor na escala fixa, com coordenadas arredondadas a quatro casas para evitar divergências entre renderização no servidor e Chromium. A órbita usa seis posições independentes. A tabela faz apenas a subtração entre estados. Comandos, orçamento, autorização, IQE e replay permanecem no motor. Abertura do radar e etapa do tutorial são estados efêmeros locais.
 
-## Integração em RenanBinda/leful-accessible-futures
+## Histórico anterior à migração para TanStack · integração em RenanBinda/leful-accessible-futures
 
 Base 39769e5. Os 11 commits da Jornada foram reaplicados com novos identificadores. Os relatórios e imagens de 01 a 02B documentam a execução no projeto anterior. Os 52 testes específicos da Jornada estão nos quatro arquivos de teste do módulo. Os outros 57 testes do site de origem não pertencem a esta aplicação.
 
-A rota /jornada-da-experiencia é registrada em src/App.tsx com React Router. O catálogo e os comandos usam a API zod/v4 fornecida por Zod 3.25.76. A verificação de modo usa Object.prototype.hasOwnProperty.call para compatibilidade com o alvo TypeScript do projeto. Não houve alteração de regras. Usar npm ci, npm test e npm run build. Para os scripts de navegador, configurar JOURNEY_URL com a URL completa da rota no servidor local.
+A rota /jornada-da-experiencia é registrada em src/App.tsx com React Router. O catálogo e os comandos usam a API zod/v4 fornecida por Zod 3.25.76. A verificação de modo usa Object.prototype.hasOwnProperty.call para compatibilidade com o alvo TypeScript do projeto. Não houve alteração de regras. O fluxo antigo usava npm ci. Para o portal atual, consultar LOCAL_SETUP.md. Para os scripts de navegador, configurar JOURNEY_URL com a URL completa da rota no servidor local.
 
 ## Integração em lefuldesign/leful_dh
 

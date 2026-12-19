@@ -1,6 +1,9 @@
+import { Lab } from "./Lab";
+import { Session } from "./observation";
 import { abilities, phases } from "./presentation";
 import { useState, useEffect, useRef } from "react";
 import {
+  FlaskConical,
   BookOpen,
   Maximize2,
   Minimize2,
@@ -76,6 +79,26 @@ export function ExperienceGame() {
     document.addEventListener("keydown", escape);
     return () => document.removeEventListener("keydown", escape);
   }, [immersive]);
+  const [session, setSession] = useState<Session | null>(null);
+  const previous = useRef({ panel, immersive });
+  useEffect(() => {
+    const prev = previous.current;
+    if (prev.immersive !== immersive) session?.log(immersive ? "imersao_on" : "imersao_off");
+    if (prev.panel !== panel) {
+      if (prev.panel === "Tutorial") session?.log("fim_tutorial");
+      if (panel === "Tutorial") session?.log("tutorial");
+      if (panel === "Manual") session?.log("manual");
+      if (panel === "Biblioteca de cartas") session?.log("biblioteca");
+    }
+    previous.current = { panel, immersive };
+  }, [session, panel, immersive]);
+  useEffect(() => {
+    if (!session) return;
+    const visibility = () => session.log(document.hidden ? "ocultar" : "mostrar");
+    document.addEventListener("visibilitychange", visibility);
+    return () => document.removeEventListener("visibilitychange", visibility);
+  }, [session]);
+  const detail = (id: string) => session?.log("detalhe", id);
   const phase = playing ? game.phase : null;
   useEffect(() => {
     let live = true;
@@ -115,6 +138,7 @@ export function ExperienceGame() {
     notice("Salvando…");
     saveGame(g)
       .then((done) => {
+        if (done) session?.save(g.id);
         if (done) notice("Salvo neste navegador");
       })
       .catch(() => {
@@ -145,6 +169,7 @@ export function ExperienceGame() {
         },
         mode,
       );
+      session?.enter(next);
       commit(next);
       mark(false);
       go(4);
@@ -155,13 +180,16 @@ export function ExperienceGame() {
   function send(a: Action) {
     if (!game) return;
     try {
-      commit(reduce(game, a));
+      const next = reduce(game, a);
+      commit(next);
+      session?.action(a, game, next);
     } catch (e) {
       fail(e instanceof Error ? e.message : "Ação inválida.");
     }
   }
   const back = () => {
     setFocused(false);
+    if (playing) session?.log("portal");
     go(playing ? 0 : page - 1);
     if (playing) root.current?.focus();
   };
@@ -227,6 +255,20 @@ export function ExperienceGame() {
               <Layers size={18} />
               <span>Biblioteca</span>
             </button>
+            <button
+              className="je-lab-toggle"
+              aria-label={session?.active ? "Observando" : session ? "Avaliação" : "Laboratório"}
+              onClick={() => open("Laboratório de Experiência")}
+            >
+              {session?.active ? (
+                "Observando"
+              ) : (
+                <>
+                  <FlaskConical size={18} />
+                  <span>{session ? "Avaliação" : "Laboratório"}</span>
+                </>
+              )}
+            </button>
             <button onClick={() => open("Configurações")} aria-label="Configurações">
               <Settings2 size={19} />
             </button>
@@ -260,7 +302,13 @@ export function ExperienceGame() {
                 </p>
                 <div className="je-row">
                   {game && (
-                    <button className="je-primary" onClick={() => go(4)}>
+                    <button
+                      className="je-primary"
+                      onClick={() => {
+                        session?.enter(game!, true);
+                        go(4);
+                      }}
+                    >
                       <Play size={19} />
                       {game.phase === "FINISHED" ? "Ver relatório" : "Continuar partida"}
                     </button>
@@ -399,6 +447,7 @@ export function ExperienceGame() {
               <Report g={report(game)} />
             ) : (
               <GameArena
+                detail={detail}
                 v={view(game)}
                 can={(a) => available(game, a)}
                 send={send}
@@ -409,12 +458,21 @@ export function ExperienceGame() {
         )}
         {panel && (
           <Modal name={panel} close={() => open("")}>
-            {panel === "Tutorial" ? (
+            {panel === "Laboratório de Experiência" ? (
+              <Lab
+                session={session}
+                set={(s) => {
+                  if (s && playing) s.enter(playing, true);
+                  setSession(s);
+                }}
+                close={() => open("")}
+              />
+            ) : panel === "Tutorial" ? (
               <Tutorial close={() => open("")} />
             ) : panel === "Manual" ? (
               <Manual />
             ) : panel === "Biblioteca de cartas" ? (
-              <Library />
+              <Library detail={detail} />
             ) : (
               <>
                 <label>
