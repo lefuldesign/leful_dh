@@ -23,7 +23,7 @@ function CursoGC() {
             <li><Link to="#modulos">Módulos</Link></li>
             <li><Link to="#resources">Recursos</Link></li>
             <li><Link to="#instructors">Instrutores</Link></li>
-            <li><Link to="/InscricaoGC">Inscreva-se</Link></li>
+            <li><Link to="/InscricaoGC">Consultar inscrição</Link></li>
           </ul>
         </div>
       </nav>
@@ -46,13 +46,13 @@ function CursoGC() {
           <div className="course-features">
             <div className="feature">
               <i className="icon"><BookOpen size={20} aria-hidden="true" className="lf-inline-icon" /></i>
-              <h3>9 Módulos Completos</h3>
-              <p>Cobrindo desde conceitos básicos até implementação prática</p>
+              <h3>9 módulos previstos</h3>
+              <p>Os cinco primeiros têm páginas individuais.</p>
             </div>
             <div className="feature">
               <i className="icon"><GraduationCap size={20} aria-hidden="true" className="lf-inline-icon" /></i>
               <h3>Certificado</h3>
-              <p>Receba um certificado ao concluir o curso</p>
+              <p>Condições a confirmar</p>
             </div>
             <div className="feature">
               <i className="icon"><Clock size={20} aria-hidden="true" className="lf-inline-icon" /></i>

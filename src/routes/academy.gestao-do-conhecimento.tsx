@@ -2,7 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import Page from "@/legacy/pages/Academy/CursoGC.jsx";
 
 const title = "Gestão do Conhecimento no Setor Público | LeFul Academy";
-const description = "Curso de extensão em 9 módulos sobre Gestão do Conhecimento aplicada ao setor público: valor público, compartilhamento e competências organizacionais.";
+const description =
+  "Programa em 9 módulos sobre Gestão do Conhecimento aplicada ao setor público: valor público, compartilhamento e competências organizacionais.";
 
 export const Route = createFileRoute("/academy/gestao-do-conhecimento")({
   head: () => ({
