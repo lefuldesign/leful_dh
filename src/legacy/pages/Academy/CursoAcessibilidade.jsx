@@ -143,7 +143,7 @@ const CursoAcessibilidade = () => {
     publicoAlvo: "Profissionais da educação, desenvolvedores, designers, pesquisadores, gestores e demais interessados em acessibilidade digital, do nível técnico ao superior, iniciantes ou especialistas.",
     cargaHoraria: "101 horas",
     modalidade: "Online com atividades síncronas e assíncronas",
-    certificacao: "Certificado reconhecido pelo MEC como curso de extensão"
+    certificacao: "Condições a confirmar"
   };
 
   // Diferenciais do curso
@@ -154,7 +154,7 @@ const CursoAcessibilidade = () => {
     "Acesso progressivo aos conteúdos",
     "Fóruns temáticos por unidade",
     "Avaliações formativas e feedback contínuo",
-    "Materiais totalmente acessíveis"
+    "Revisão de acessibilidade dos materiais"
   ];
 
   return (
@@ -200,7 +200,7 @@ const CursoAcessibilidade = () => {
                 ></div>
                 
                 <p className="lead" style={{ fontSize: '1.25rem', lineHeight: '1.6' }}>
-                  Curso completo com foco em acessibilidade digital, preparando profissionais para criar experiências inclusivas e acessíveis.
+                  Programa com foco em acessibilidade digital, preparando profissionais para criar experiências inclusivas e acessíveis.
                 </p>
                 
                 <div className="d-flex gap-3 mt-5">
@@ -265,8 +265,8 @@ const CursoAcessibilidade = () => {
                 <strong>Certificação:</strong> {sobreCurso.certificacao}
               </p>
               
-              <h3 className="mt-4 mb-3" style={{ fontSize: '1.5rem' }}>Diferenciais:</h3>
-              <ul className="split-list" aria-label="Diferenciais do curso">
+              <h3 className="mt-4 mb-3" style={{ fontSize: '1.5rem' }}>Recursos previstos, sujeitos a confirmação</h3>
+              <ul className="split-list" aria-label="Recursos previstos">
                 {diferenciais.map((item, index) => (
                   <li key={index}>• {item}</li>
                 ))}
@@ -291,7 +291,7 @@ const CursoAcessibilidade = () => {
                 Estrutura do <span style={{ color: '#EB5F2C' }}>Curso</span>
               </h2>
               <p className="lead mx-auto" style={{ maxWidth: '700px' }}>
-                Conheça as 8 unidades que compõem o curso completo de Design Inclusivo e Acessibilidade Digital
+                Conheça as 8 unidades previstas no programa de Design Inclusivo e Acessibilidade Digital
               </p>
             </div>
             
@@ -393,8 +393,7 @@ const CursoAcessibilidade = () => {
                   <div className="card-body">
                     <h3 className="h4 mb-4">Recursos e Ferramentas</h3>
                     <p>
-                      Todos os materiais são desenvolvidos seguindo princípios de acessibilidade e design universal, 
-                      garantindo que todos os participantes tenham igual acesso ao conhecimento.
+                      A lista apresenta formatos previstos. Confirme a disponibilidade e as alternativas acessíveis de cada material com a equipe.
                     </p>
                     <div className="row mt-4">
                       <div className="col-6">
@@ -434,7 +433,7 @@ const CursoAcessibilidade = () => {
               Inscreva-se no <span style={{ color: '#EB5F2C' }}>Curso</span>
             </h2>
             <p className="lead mb-5 mx-auto" style={{ maxWidth: '700px' }}>
-              Garanta sua vaga no curso completo de Design Inclusivo e Acessibilidade Digital
+              Consulte a equipe sobre a próxima turma. A pré-inscrição não garante vaga.
             </p>
             
             <div className="row justify-content-center">
@@ -569,8 +568,7 @@ const CursoAcessibilidade = () => {
                   data-bs-parent="#accordionFAQ"
                 >
                   <div className="accordion-body">
-                    Sim, ao concluir todas as atividades e atingir pelo menos 70% de aproveitamento, 
-                    você receberá um certificado de conclusão reconhecido como curso de extensão.
+                    Consulte a equipe sobre os critérios de conclusão e a possibilidade de certificação.
                   </div>
                 </div>
               </div>
@@ -595,8 +593,7 @@ const CursoAcessibilidade = () => {
                   data-bs-parent="#accordionFAQ"
                 >
                   <div className="accordion-body">
-                    Os materiais ficam disponíveis em nossa plataforma de aprendizagem 24 horas por dia. 
-                    Cada unidade é liberada progressivamente, conforme você avança no curso.
+                    Confirme com a equipe quais materiais já podem ser consultados.
                   </div>
                 </div>
               </div>
@@ -621,8 +618,7 @@ const CursoAcessibilidade = () => {
                   data-bs-parent="#accordionFAQ"
                 >
                   <div className="accordion-body">
-                    Sim, temos tutores disponíveis para responder dúvidas em fóruns dedicados e em horários 
-                    de plantão. Além disso, a comunidade de alunos é muito ativa e colaborativa.
+                    Consulte a equipe sobre as condições de acompanhamento.
                   </div>
                 </div>
               </div>
@@ -647,8 +643,7 @@ const CursoAcessibilidade = () => {
                   data-bs-parent="#accordionFAQ"
                 >
                   <div className="accordion-body">
-                    Sim, todos os materiais são desenvolvidos seguindo as diretrizes de acessibilidade WCAG 2.2 AA. 
-                    Se você precisar de algum ajuste adicional, entre em contato conosco que faremos o possível para atender sua necessidade.
+                    A acessibilidade de cada material precisa ser verificada. Consulte a equipe sobre adaptações antes de iniciar.
                   </div>
                 </div>
               </div>
