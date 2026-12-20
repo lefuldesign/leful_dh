@@ -1,6 +1,7 @@
+import { EssenceHero } from "./expression/Concepts";
 import { Link } from "@/lib/legacy-router";
 import { institutionalConfig } from "@/lib/institutional-config";
-import { Structure } from "./Structure";
+
 import { Action, Contact, Row } from "./Elements";
 
 const pillars = [
@@ -35,31 +36,32 @@ export default function Home({ pageText }: { pageText: Record<string, string> })
   const heading = copy(1, 4, "A LeFul Design House é uma casa de projetos");
   const services = pageText["text_058"] || "/servicos";
   const projects = pageText["text_023"] || "/projetos";
+  const message = (
+    <>
+      {" "}
+      <p className="p-tag">Design · Tecnologia · Educação</p>
+      <h1>
+        {heading}
+        {!/[.!?]$/.test(heading) && <span>.</span>}
+      </h1>
+      <p className="p-lead">
+        {copy(
+          5,
+          11,
+          "Projetamos serviços, produtos digitais e experiências de aprendizagem com as pessoas que vão usá-los.",
+        )}
+      </p>
+      <div className="p-actions">
+        <Action to={services}>{copy(59, 59, "Conhecer os serviços")}</Action>
+        <Action secondary to={projects}>
+          {copy(24, 24, "Explorar projetos")}
+        </Action>
+      </div>
+    </>
+  );
   return (
     <main className="p2 p-home">
-      <div className="p-wrap p-intro">
-        <div>
-          <p className="p-tag">Design · Tecnologia · Educação</p>
-          <h1>
-            {heading}
-            {!/[.!?]$/.test(heading) && <span>.</span>}
-          </h1>
-          <p className="p-lead">
-            {copy(
-              5,
-              11,
-              "Projetamos serviços, produtos digitais e experiências de aprendizagem com as pessoas que vão usá-los.",
-            )}
-          </p>
-          <div className="p-actions">
-            <Action to={services}>{copy(59, 59, "Conhecer os serviços")}</Action>
-            <Action secondary to={projects}>
-              {copy(24, 24, "Explorar projetos")}
-            </Action>
-          </div>
-        </div>
-        <Structure />
-      </div>
+      <EssenceHero>{message}</EssenceHero>
       <section className="p-dark">
         <div className="p-wrap p-section">
           <p className="p-tag">{copy(39, 39, "Três pilares")}</p>

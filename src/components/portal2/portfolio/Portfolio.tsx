@@ -1,3 +1,4 @@
+import { Fold } from "../expression/Graphics";
 import { useState } from "react";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { Link } from "@/lib/legacy-router";
@@ -59,7 +60,10 @@ export function ProjectCard({ project }: { project: Project }) {
     <article className="pf-card">
       <Cover project={project} />
       {project.id === ids.place && <PreviewNote />}
-      <p className="p-tag">{categories[project.category]}</p>
+      <div className="vx-label">
+        <p className="p-tag">{categories[project.category]}</p>
+        <Fold reverse />
+      </div>
       <h3>
         <Link to={project.url}>
           {project.name}
@@ -105,7 +109,10 @@ export function Portfolio({
         <Trail />
         <header className="pf-intro">
           <div>
-            <p className="p-tag">Portfólio</p>
+            <div className="vx-label">
+              <p className="p-tag">Portfólio</p>
+              <Fold reverse />
+            </div>
             <h1>
               Projetos que conectam pessoas, tecnologia e conhecimento<span>.</span>
             </h1>
@@ -224,7 +231,10 @@ export function ProjectDetail({
         {project.id === ids.place && <PreviewNote />}
         <header className="pf-detail p-pair">
           <div>
-            <p className="p-tag">{categories[project.category]}</p>
+            <div className="vx-label">
+              <p className="p-tag">{categories[project.category]}</p>
+              <Fold reverse />
+            </div>
             <h1>{project.name}</h1>
             <p className="p-lead">{project.summary}</p>
           </div>

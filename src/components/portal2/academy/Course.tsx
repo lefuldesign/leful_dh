@@ -1,3 +1,4 @@
+import { Fold } from "../expression/Graphics";
 import { Link } from "@/lib/legacy-router";
 import { type Course, type Unit, lessonKindLabels } from "@/lib/course-validation";
 import { LessonMedia } from "@/legacy/course/CoursePages";
@@ -32,6 +33,7 @@ export function CourseLanding({ course: c }: { course: Course }) {
         </div>
       </header>
       <section className="p-wrap p-section">
+        <Fold />
         <h2>Programa por unidade</h2>
         <p>
           {c.units.length} unidades · {c.units.flatMap((u) => u.lessons).length} aulas cadastradas

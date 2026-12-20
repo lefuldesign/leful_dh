@@ -1,3 +1,4 @@
+import { Fold } from "./expression/Graphics";
 import { ArrowRight } from "lucide-react";
 import { Link } from "@/lib/legacy-router";
 import {
@@ -27,7 +28,10 @@ export default function Services({
         <Trail />
         <header className="p-commercial p-pair">
           <div>
-            <p className="p-tag">Soluções</p>
+            <div className="vx-label">
+              <p className="p-tag">Soluções</p>
+              <Fold />
+            </div>
             <h1>
               Qual decisão sua equipe precisa tomar<span>?</span>
             </h1>
