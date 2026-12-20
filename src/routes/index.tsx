@@ -2,7 +2,7 @@ import { useSuspenseQuery } from "@tanstack/react-query";
 import { publicContentOptions } from "@/lib/content.functions";
 import { ContentError, ContentNotFound } from "@/components/admin/ContentError";
 import { createFileRoute } from "@tanstack/react-router";
-import Page from "@/legacy/pages/Home";
+import Page from "@/components/portal2/Home";
 
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(publicContentOptions("home")),
@@ -11,9 +11,17 @@ export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
       { title: "Início | LeFul" },
-      { name: "description", content: "Início — LeFul: Design, Tecnologia e Educação, com acessibilidade como princípio." },
+      {
+        name: "description",
+        content:
+          "Início — LeFul: Design, Tecnologia e Educação, com acessibilidade como princípio.",
+      },
       { property: "og:title", content: "Início | LeFul" },
-      { property: "og:description", content: "Início — LeFul: Design, Tecnologia e Educação, com acessibilidade como princípio." },
+      {
+        property: "og:description",
+        content:
+          "Início — LeFul: Design, Tecnologia e Educação, com acessibilidade como princípio.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
