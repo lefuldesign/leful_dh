@@ -1,3 +1,4 @@
+import css from "@/components/portal/workspace.css?url";
 import { useState, type FormEvent } from "react";
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 
@@ -17,11 +18,18 @@ export const Route = createFileRoute("/auth")({
     if (data.user) throw redirect({ to: getSafeRedirect(search.redirect), replace: true });
   },
   head: () => ({
+    links: [{ rel: "stylesheet", href: css }],
     meta: [
-      { title: "Acesso administrativo | LeFul" },
-      { name: "description", content: "Acesso restrito à área administrativa da LeFul Design House." },
-      { property: "og:title", content: "Acesso administrativo | LeFul" },
-      { property: "og:description", content: "Acesso restrito à área administrativa da LeFul Design House." },
+      { title: "Entrar na LeFul" },
+      {
+        name: "description",
+        content: "Acesse seus cursos, projetos e atividades conforme o vínculo com a LeFul.",
+      },
+      { property: "og:title", content: "Entrar na LeFul" },
+      {
+        property: "og:description",
+        content: "Acesse seus cursos, projetos e atividades conforme o vínculo com a LeFul.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
@@ -65,9 +73,11 @@ function AuthPage() {
     });
     setLoading(false);
     if (signInError) {
-      setError(signInError.message === "Email not confirmed"
-        ? "Confirme seu e-mail antes de entrar."
-        : "E-mail ou senha incorretos. Tente novamente.");
+      setError(
+        signInError.message === "Email not confirmed"
+          ? "Confirme seu e-mail antes de entrar."
+          : "E-mail ou senha incorretos. Tente novamente.",
+      );
       return;
     }
 
@@ -75,30 +85,47 @@ function AuthPage() {
   }
 
   return (
-    <main className="lf-auth-page lf-grid">
+    <main className="ws-access lf-auth-page lf-grid">
       <div className="container py-5">
         <div className="row justify-content-center">
           <div className="col-md-11 col-lg-10 col-xl-9">
             <section className="card border-0 shadow-lg lf-auth-card" aria-labelledby="auth-title">
               <aside className="lf-auth-brand" aria-label="LeFul Design House">
-                <img src={identityAsset.url} alt="LeFul" width="1227" height="1227" fetchPriority="high" />
-                <p className="lf-auth-brand-name">Uma casa de projetos.</p>
+                <img
+                  onError={(e) => {
+                    e.currentTarget.hidden = true;
+                  }}
+                  src={identityAsset.url}
+                  alt="LeFul"
+                  width="1227"
+                  height="1227"
+                  fetchPriority="high"
+                />
+                <p className="lf-auth-brand-name">LeFul Design House</p>
                 <p className="lf-auth-brand-pillars">Design · Tecnologia · Educação</p>
                 <div className="lf-divider" aria-hidden="true" />
-                <p className="lf-auth-brand-note">Um espaço para organizar a marca,<br />conectar ideias e cuidar de cada projeto.</p>
+                <p className="lf-auth-brand-note">
+                  Um espaço para organizar a marca,
+                  <br />
+                  conectar ideias e cuidar de cada projeto.
+                </p>
               </aside>
               <div className="card-body p-4 p-md-5 lf-auth-form">
-                <span className="lf-auth-eyebrow">Área restrita</span>
-                <h1 id="auth-title" className="h2 fw-bold mt-3 lf-auth-heading">{recovery ? "Recuperar senha" : <>Acesso<br />administrativo</>}</h1>
+                <span className="lf-auth-eyebrow">Minha conta</span>
+                <h1 aria-live="polite" id="auth-title" className="h2 fw-bold mt-3 lf-auth-heading">
+                  {recovery ? "Recuperar senha" : "Entrar na LeFul"}
+                </h1>
                 <p className="text-muted mb-4">
                   {recovery
                     ? "Informe seu e-mail para receber um link seguro de recuperação."
-                    : "Entre com seus dados para acessar os manuais e o perfil da LeFul."}
+                    : "Acesse seus cursos, projetos e atividades conforme o vínculo com a LeFul."}
                 </p>
 
                 <form onSubmit={handleSubmit} noValidate>
                   <div className="mb-3">
-                    <label htmlFor="auth-email" className="form-label fw-semibold">E-mail</label>
+                    <label htmlFor="auth-email" className="form-label fw-semibold">
+                      E-mail
+                    </label>
                     <input
                       id="auth-email"
                       type="email"
@@ -114,7 +141,9 @@ function AuthPage() {
 
                   {!recovery && (
                     <div className="mb-3">
-                      <label htmlFor="auth-password" className="form-label fw-semibold">Senha</label>
+                      <label htmlFor="auth-password" className="form-label fw-semibold">
+                        Senha
+                      </label>
                       <input
                         id="auth-password"
                         type="password"
@@ -128,10 +157,22 @@ function AuthPage() {
                     </div>
                   )}
 
-                  {error && <div className="alert alert-danger" role="alert"><strong>Erro:</strong> {error}</div>}
-                  {message && <div className="alert alert-success" role="status"><strong>Verifique seu e-mail:</strong> {message}</div>}
+                  {error && (
+                    <div className="alert alert-danger" role="alert">
+                      <strong>Erro:</strong> {error}
+                    </div>
+                  )}
+                  {message && (
+                    <div className="alert alert-success" role="status">
+                      <strong>Verifique seu e-mail:</strong> {message}
+                    </div>
+                  )}
 
-                  <button type="submit" className="btn btn-primary btn-lg w-100" disabled={loading || !email.trim() || (!recovery && !password)}>
+                  <button
+                    type="submit"
+                    className="btn btn-primary btn-lg w-100"
+                    disabled={loading || !email.trim() || (!recovery && !password)}
+                  >
                     {loading ? "Aguarde..." : recovery ? "Enviar recuperação" : "Entrar"}
                   </button>
                 </form>
@@ -139,14 +180,27 @@ function AuthPage() {
                 <button
                   type="button"
                   className="btn btn-link px-0 mt-3"
-                  onClick={() => { setRecovery((value) => !value); setError(""); setMessage(""); }}
+                  onClick={() => {
+                    document.getElementById("auth-email")?.focus();
+                    setRecovery((value) => !value);
+                    setError("");
+                    setMessage("");
+                  }}
                 >
                   {recovery ? "Voltar para o login" : "Esqueci minha senha"}
                 </button>
-                <p className="small text-muted mt-3 mb-0 lf-auth-access-note">Acesso exclusivo à administração da LeFul. Se precisar entrar, solicite sua conta à equipe responsável.</p>
+                <p className="small text-muted mt-3 mb-0 lf-auth-access-note">
+                  Para estudar, <Link to="/cadastro">crie uma conta de estudante</Link>. Para
+                  acessar projetos contratados, use o e-mail vinculado pela equipe ou{" "}
+                  <Link to="/contato">fale com a LeFul</Link>.
+                </p>
               </div>
             </section>
-            <div className="text-center mt-4"><Link to="/" className="btn btn-outline-primary">Voltar ao site</Link></div>
+            <div className="text-center mt-4">
+              <Link to="/" className="btn btn-outline-primary">
+                Voltar ao site
+              </Link>
+            </div>
           </div>
         </div>
       </div>
