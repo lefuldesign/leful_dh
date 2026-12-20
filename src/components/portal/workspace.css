@@ -1,0 +1,170 @@
+.ws,
+.ws-access {
+  overflow-wrap: anywhere;
+  hyphens: none;
+}
+.ws {
+  --display: clamp(2rem, 4.5vw, 4rem);
+  --space: clamp(2rem, 5vw, 4.5rem);
+}
+.ws-heading {
+  padding-block: var(--space);
+}
+.ws-heading .p-tag {
+  margin-top: 1.5rem;
+}
+.ws-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1rem;
+}
+#conteudo .ws a:not(.btn),
+.ws-access a:not(.btn) {
+  color: #075478;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  font-weight: 650;
+}
+.ws-links a {
+  background: white;
+  padding: 1.25rem;
+  border-top: 4px solid var(--signal);
+}
+.ws-links a:first-child {
+  border-color: var(--energy);
+}
+.ws-links a:hover {
+  box-shadow: 0 0 0 2px var(--link);
+}
+.ws-board {
+  border-top: 2px solid var(--ink);
+  padding-block: 1.5rem;
+}
+#conteudo .ws h2 {
+  font-size: clamp(1.5rem, 2.6vw, 2.2rem);
+}
+#conteudo .ws h3 {
+  font-size: 1.22rem;
+  letter-spacing: -0.02em;
+}
+.ws :is(h2, article, a, input, select, button),
+.ws-access :is(input, button, a) {
+  scroll-margin-block: 6rem;
+}
+.ws .lf-kanban-col {
+  min-height: auto;
+}
+.ws .lf-task {
+  margin-top: 1rem;
+  padding: 1rem;
+}
+.ws .lf-task p {
+  margin-top: 0;
+}
+.ws .ws-unit {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 0.65rem;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+.ws input[type="checkbox"] {
+  width: 1.4rem;
+  height: 1.4rem;
+  min-height: 0;
+  padding: 0;
+  flex-shrink: 0;
+}
+.ws select,
+.ws input {
+  max-width: 100%;
+  min-width: 0;
+}
+.ws .btn,
+.ws-access .btn {
+  min-height: 2.75rem;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ws .btn-outline-primary,
+.ws .btn-outline-secondary {
+  color: #075478;
+  border-color: #075478;
+  background: white;
+}
+.ws .btn-outline-primary:hover,
+.ws .btn-outline-secondary:hover {
+  background: #075478;
+  color: white;
+}
+.ws .lf-btn-orange,
+.ws-access .lf-btn-orange,
+.ws-access .btn-primary {
+  background: #075478 !important;
+  color: white !important;
+  border-color: #075478 !important;
+}
+.ws .btn-dark {
+  color: white;
+}
+.ws .btn:disabled {
+  opacity: 0.8;
+}
+.ws-admin nav {
+  margin-bottom: 2rem;
+}
+.ws-admin form h2 {
+  margin-bottom: 1rem !important;
+}
+.ws-admin label {
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+.ws :is(select, article, h2):focus-visible,
+.ws label:focus-within,
+.ws-access :focus-visible {
+  outline: 3px solid #004c79;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white;
+}
+.ws-access .btn-link {
+  color: #075478;
+}
+.ws-access .lf-auth-heading {
+  font-size: clamp(1.85rem, 3vw, 2.65rem);
+}
+@media (max-width: 65rem) {
+  .ws .lf-kanban {
+    grid-template-columns: 1fr;
+  }
+  .ws-board form > div {
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws *,
+  .ws-access * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+.ws .btn-dark {
+  background: #1e2229;
+}
+.ws a.d-block {
+  display: block;
+  min-height: 2.75rem;
+  padding-block: 0.6rem;
+}
+.ws-access .lf-auth-brand:has(img[hidden]) {
+  grid-template-columns: 1fr;
+}
+.ws-access .lf-auth-brand img[hidden] {
+  display: none !important;
+}
+.ws :is(input, button, select, textarea):focus-visible,
+.ws .lf-task:focus {
+  outline: 3px solid #004c79 !important;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 3px white !important;
+}
