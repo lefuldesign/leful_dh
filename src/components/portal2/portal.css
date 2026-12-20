@@ -526,3 +526,30 @@
     gap: 0.5rem;
   }
 }
+
+/* 2.1 · marcas de seção restritas aos cabeçalhos editoriais */
+.p2 .vx-fold {
+  --vx-water: #27afbd;
+  color: var(--ink);
+  flex: none;
+  max-width: 100%;
+  margin-bottom: 1.3rem;
+}
+.p2 .vx-label {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+.p2 .vx-label :is(.p-tag, .vx-fold) {
+  margin: 0;
+}
+.p2 .vx-label .p-tag::before {
+  display: none;
+}
+@media (max-width: 32rem) {
+  .p2 .vx-label .vx-fold {
+    width: 6rem;
+  }
+}

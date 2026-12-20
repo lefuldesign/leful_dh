@@ -1,0 +1,150 @@
+.vx {
+  --vx-chalk: #f6f4ee;
+}
+.vx-stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.vx-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 4%;
+  align-items: center;
+  padding-block: clamp(3rem, 6vw, 6rem);
+  min-height: clamp(33rem, 46vw, 47rem);
+}
+.vx-art {
+  pointer-events: none;
+  position: relative;
+}
+.vx-art svg {
+  width: 100%;
+  display: block;
+  overflow: visible;
+}
+.vx-relief {
+  filter: drop-shadow(6px 14px 9px #161a263d);
+}
+.vx-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem 1.8rem;
+  flex-wrap: wrap;
+  padding-block: 0.9rem;
+  font-size: 0.93rem;
+}
+.vx-switch a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+}
+.vx-switch a[aria-current] {
+  font-weight: bold;
+  text-decoration-color: var(--energy);
+  text-decoration-thickness: 3px;
+}
+#conteudo .vx h1 {
+  font-size: clamp(2.55rem, 4.7vw, 4.65rem);
+  max-width: 16ch;
+  text-wrap: pretty;
+}
+.vx-a .vx-stage,
+.vx-c .vx-stage {
+  color: white;
+  background: var(--ink);
+}
+.vx-a .vx-layout {
+  grid-template-columns: 1fr 1fr;
+  gap: 7%;
+}
+.vx-a .vx-art {
+  grid-area: 1/1;
+}
+.vx-a .vx-stage:before {
+  content: "";
+  position: absolute;
+  inset: 0 46% 0 0;
+  z-index: -1;
+  clip-path: polygon(0 0, 100% 0, 80% 100%, 0 100%);
+  background: linear-gradient(130deg, #fb7643, #d7491a);
+}
+.vx-a .vx-stage:after {
+  content: "";
+  position: absolute;
+  inset: 0 46% 0 0;
+  z-index: -1;
+  clip-path: polygon(100% 0, 82% 100%, 81.7% 100%);
+  background: #fff;
+}
+.vx-b .vx-stage {
+  background: linear-gradient(116deg, var(--vx-chalk) 57%, #e3e5df 57%);
+}
+.vx-b .vx-art {
+  transform: rotate(-4deg);
+}
+.vx-c .vx-stage {
+  background: radial-gradient(ellipse at 74% 52%, #135965, #101c27 54%);
+}
+.vx-c .vx-art {
+  align-self: center;
+}
+.vx:is(.vx-a, .vx-c) .p-lead {
+  color: #e3ebee;
+}
+.vx:is(.vx-a, .vx-c) .p-action {
+  background: white;
+  color: var(--ink);
+  border-color: white;
+}
+.vx:is(.vx-a, .vx-c) .p-outline {
+  background: transparent;
+  color: white;
+}
+.vx .p-action:hover {
+  background: var(--link);
+  color: white;
+}
+@media (max-width: 60rem) {
+  .vx .vx-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 1rem;
+    padding-block: 1.8rem;
+    min-height: 0;
+  }
+  .vx .vx-art {
+    width: min(83%, 20rem);
+    margin: auto;
+  }
+  .vx-a .vx-art {
+    order: -1;
+    width: min(66%, 16rem);
+  }
+  .vx-a .vx-stage:before {
+    inset: 0 0 auto;
+    height: min(49vw, 12rem);
+    clip-path: polygon(0 0, 100% 0, 100% 62%, 0 100%);
+  }
+  .vx-a .vx-stage:after {
+    display: none;
+  }
+  .vx-b .vx-stage {
+    background: linear-gradient(166deg, var(--vx-chalk) 68%, #e3e5df 68%);
+  }
+  .vx .vx-copy {
+    max-width: 38rem;
+    margin: auto;
+  }
+  #conteudo .vx h1 {
+    font-size: clamp(2rem, 8.45vw, 3.3rem);
+  }
+  .vx .p-lead {
+    margin-block: 1rem;
+  }
+  .vx-switch {
+    gap: 0.25rem 1rem;
+  }
+}

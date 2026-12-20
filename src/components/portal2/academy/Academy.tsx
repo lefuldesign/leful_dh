@@ -1,3 +1,4 @@
+import { Flight } from "../expression/Graphics";
 import { Link } from "@/lib/legacy-router";
 import type { Course } from "@/lib/course-validation";
 import { Access, Card } from "./Shared";
@@ -68,10 +69,10 @@ function Publication({ item }: { item: Entry }) {
 }
 const paths = [
   ["cursos", "Estudar em um curso"],
-  ["workshops", "Participar de uma oficina"],
+  ["workshops", "Consultar oficinas"],
   ["publicacoes", "Consultar pesquisas"],
   ["jogos", "Explorar um jogo"],
-  ["modelos", "Experimentar uma ferramenta"],
+  ["modelos", "Conhecer as ferramentas"],
 ];
 export default function Academy({
   courses,
@@ -91,30 +92,27 @@ export default function Academy({
             <p className="p-tag">LeFul Academy</p>
             <h1 id="academy-heading">Aprender com os problemas do mundo real.</h1>
             <p className="p-lead">
-              Explore cursos, publicações e experiências de aprendizagem que aproximam design,
-              tecnologia, conhecimento e inclusão.
+              O que muda quando uma pessoa tenta usar uma interface só com o teclado? Investigue uma
+              barreira, conheça a pesquisa e experimente outra forma de projetar.
             </p>
-            <a href="#metodologia">Conhecer um tema</a>
+            <div className="p-actions">
+              <a href="#metodologia">
+                Investigar uma barreira <span aria-hidden="true">↓</span>
+              </a>
+              <a href="#jogos">Explorar os jogos</a>
+            </div>
           </div>
-          <svg aria-hidden="true" viewBox="0 0 400 360">
-            <circle cx="286" cy="102" r="72" fill="var(--energy)" />
-            {Array.from({ length: 12 }, (_, i) => (
-              <path
-                key={i}
-                transform={`rotate(${i * 6 - 34} 186 300)`}
-                d="M186 300 Q115 256 58 274 V84 Q135 73 186 110 Q242 76 314 84 V274 Q253 253 186 300 V110"
-                fill="white"
-                stroke={i === 11 ? "var(--ink)" : "var(--signal)"}
-                strokeWidth="2.5"
-              />
-            ))}
-          </svg>
+          <Flight />
         </div>
       </header>
+      <h2 className="p-wrap ac-choose">Por onde você quer começar?</h2>
       <nav aria-label="Caminhos de aprendizagem" className="ac-index p-wrap">
         {paths.map(([id, label], i) => (
           <a key={id} href={"#" + id}>
-            <small>0{i + 1}</small>
+            <small>
+              0{i + 1}
+              <span aria-hidden="true">↘</span>
+            </small>
             {label}
           </a>
         ))}

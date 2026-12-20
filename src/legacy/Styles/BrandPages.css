@@ -491,3 +491,20 @@ body.lf-page--education { background-color: var(--lf-paper, #fff); font-family: 
 .lf-page[data-page="/contato"] .lf-contact-form-panel :is(.invalid-feedback, #erro-mensagem) {
   color: #9e2424 !important;
 }
+
+/* 2.1 · ponta de dobra no início do canal de contato */
+.lf-page[data-page="/contato"] #contato-heading + div {
+  position: relative;
+}
+.lf-page[data-page="/contato"] #contato-heading + div::after {
+  content: "";
+  position: absolute;
+  left: calc(100% + 8px);
+  top: -5px;
+  border-inline: 8px solid transparent;
+  border-top: 14px solid #69e2e6;
+  pointer-events: none;
+}
+.lf-page[data-page="/contato"] .lf-contact-details > .badge {
+  color: #075478 !important;
+}
