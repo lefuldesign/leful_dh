@@ -1,3 +1,4 @@
+import { editorialValues } from "@/lib/editorial";
 import { Flight } from "../expression/Graphics";
 import { Link } from "@/lib/legacy-router";
 import type { Course } from "@/lib/course-validation";
@@ -81,6 +82,7 @@ export default function Academy({
   courses: Course[];
   content: Record<string, Entry[]>;
 }) {
+  const t = editorialValues("academy", content["pageCopy"]?.[0] ?? {});
   const activities = content["workshops"] ?? [],
     workshops = activities.filter((w) => !game(w)),
     publications = content["publicacoes"] ?? [];
@@ -90,23 +92,19 @@ export default function Academy({
         <div className="p-wrap p-section ac-hero">
           <div>
             <p className="p-tag">LeFul Academy</p>
-            <h1 id="academy-heading">Aprender com os problemas do mundo real.</h1>
-            <p className="p-lead">
-              Como transformar uma pergunta em um projeto? Na LeFul Academy, design, tecnologia e
-              educação se encontram. Explore pesquisas, experimente jogos e compartilhe o
-              conhecimento que nasce da prática.
-            </p>
+            <h1 id="academy-heading">{t.academy0}</h1>
+            <p className="p-lead">{t.academy1}</p>
             <div className="p-actions">
               <a href="#metodologia">
-                Conhecer a metodologia <span aria-hidden="true">↓</span>
+                {t.academy2} <span aria-hidden="true">↓</span>
               </a>
-              <a href="#jogos">Explorar os jogos</a>
+              <a href="#jogos">{t.academy3}</a>
             </div>
           </div>
           <Flight />
         </div>
       </header>
-      <h2 className="p-wrap ac-choose">Por onde você quer começar?</h2>
+      <h2 className="p-wrap ac-choose">{t.academy4}</h2>
       <nav aria-label="Caminhos de aprendizagem" className="ac-index p-wrap">
         {paths.map(([id, label], i) => (
           <a key={id} href={"#" + id}>
