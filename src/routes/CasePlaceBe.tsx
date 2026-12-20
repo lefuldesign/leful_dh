@@ -1,20 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
-import Page from "@/legacy/pages/Projetos/CasePlaceBe.jsx";
+import { ContentError, ContentNotFound } from "@/components/admin/ContentError";
+import { loadProject } from "@/components/portal2/portfolio/loader";
+import { ProjectPage } from "@/components/portal2/portfolio/ProjectPage";
+import { ids } from "@/components/portal2/portfolio/catalog";
+import css from "@/components/portal2/portfolio/portfolio.css?url";
 
 export const Route = createFileRoute("/CasePlaceBe")({
+  loader: ({ context }) => loadProject(context.queryClient, ids.place),
+  errorComponent: ContentError,
+  notFoundComponent: ContentNotFound,
   head: () => ({
-    meta: [
-      { title: "Place Be | LeFul" },
-      { name: "description", content: "Place Be — LeFul: Design, Tecnologia e Educação, com acessibilidade como princípio." },
-      { property: "og:title", content: "Place Be | LeFul" },
-      { property: "og:description", content: "Place Be — LeFul: Design, Tecnologia e Educação, com acessibilidade como princípio." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
+    links: [{ rel: "stylesheet", href: css }],
+    meta: [{ title: "Acervo | LeFul" }, { name: "robots", content: "noindex" }],
   }),
-  component: CasePlaceBeRoute,
+  component: () => <ProjectPage id={ids.place} />,
 });
-
-function CasePlaceBeRoute() {
-  return <Page />;
-}

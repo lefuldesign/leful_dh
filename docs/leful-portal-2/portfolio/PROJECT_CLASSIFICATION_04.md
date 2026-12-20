@@ -1,0 +1,25 @@
+# Classificação e conferência do acervo
+
+Comparação de leitura pública de projetos e academy_itens com o [inventário inicial](../SERVICES_PRODUCTS_INVENTORY.md), [proposta de portfólio](../strategy/PRODUCTS_PORTFOLIO_PROPOSAL.md) e [matriz](../strategy/CONTENT_APPROVAL_MATRIX.md). Os oito títulos coincidem com a sequência 55–62 do inventário. Foram lidos somente itens publicados e não restritos, sem sessão privada. O cadastro é mutável.
+
+**C** indica confirmação da existência do registro ou da rota. **D** indica declaração encontrada no material. **P** identifica recorte ou relação editorial proposta. **R** indica comprovação pendente. Os nomes abaixo reproduzem o cadastro para comparação interna. Não equivalem a validação de marca. As URLs curtas usam a resolução pelo mesmo ID da rota canônica título--id.
+
+| Título cadastrado e fonte | Tema e problema | Participação, evidência e pendência | Destino e decisão |
+|---|---|---|---|
+| Framework CADUX ® · 55, Academy 78–79, 82 | Método de cartas para discutir barreiras em tarefas digitais | C publicação na Academy e registro. D autoria e estrutura do método. R titular, edição e licença | /projetos/cadux--93c0b907-73f6-471b-acd2-3128413bbe99 · metodologia, síntese pública, workshops |
+| Plataforma CoIn · 56, Serviços 31 | Investigar o que uma análise automatizada pode identificar em uma página | C registro e menção em Serviços. D desenvolvimento e alcance da ferramenta. R operação, direitos e cobertura | /projetos/coin--1d5a74be-c354-4347-ad7f-4e44779a0a48 · pesquisa, ligação temática à auditoria, sem oferta de software |
+| Jornada da Acessibilidade · 57, Academy 83 | Dinâmica para comparar alternativas de design em equipe | C descrição em dois catálogos. D facilitação e regras. R material, edição, autoria e licença | /projetos/jornada--46ee36dd-75d7-42e6-b021-adbd5d62374a · experiência educacional, workshops e CADUX |
+| Comissão ABNT NBR 17225:2025 · 58, Academy 77 | Relacionar requisitos normativos a decisões de uso | C referência ao capítulo. R contribuição individual e institucional na comissão. Sem uso de selo ou atribuição de endosso | /projetos/normas--c13f7156-1e1c-4707-a31e-6ad4435e9f6b · pesquisa sob título temático, link ao capítulo e ao método |
+| Livro: Janelas para o Futuro · 59, Academy 76 | Explorar o acesso à aprendizagem por mídias diferentes | C registro do livro e programa distinto. R edição, autores, editora e direito de reprodução | /projetos/janelas--8ff0710f-17b9-4e97-b2e7-071b80dee6f6 · pesquisa, programa educacional e referência de leitura |
+| PlayStory: Livro-Jogo · 60 | Investigar caminhos de leitura em histórias ramificadas | C ficha. D proposta interativa. R autoria, estágio, obras licenciadas e avaliação de aprendizagem | /projetos/playstory--e5d6ca24-ac46-42bc-86de-546c07167c31 · experiência educacional, recursos de aprendizagem, sem demonstração prometida |
+| PlaceBe: Placemaking & GC · 61 e /CasePlaceBe | Conhecimento de comunidades e decisões sobre espaços públicos | C cadastro e material legado. D sistema e metodologia. R grafia, contribuição, participantes e versão | /projetos/placebe--ea8d544f-02f7-47b7-82f8-3446199b3602 · P pesquisa interna, relação com gestão do conhecimento, sem case público |
+| Identidade Sistêmica COSEMS/SC · 62 | Identidade e consistência visual entre aplicações | C registro. D intervenção gráfica. R relação contratual, autoria, peças e consentimento nominal | /projetos/identidade--a88c9876-4be7-4010-b9c7-b1cbeb72988e · P projetos e cases, sem cartão, ficha em revisão. Relação potencial com estratégia de marca |
+
+Para os oito itens, autoria exclusiva, parceiros, resultados, permissões comerciais e créditos finais continuam pendentes na ausência de documentos primários. A LeFul mantém as referências no portal. Essa constatação não define o papel da empresa na execução. Não foram associados clientes ou instituições por inferência. A [matriz de mídia](MEDIA_RIGHTS_REPORT_04.md) relaciona cada registro ao arquivo encontrado.
+
+## Demais iniciativas
+
+- Jornada da Experiência · C jogo em /jornada-da-experiencia e documentação própria. P experiência educacional. Link independente no fechamento, fora do catálogo de oito itens. Sem vínculo atribuído a CADUX, alteração do jogo ou convite ao piloto.
+- Educação e sustentabilidade · há menções em Manifesto, gestão do conhecimento, Place Be, /CaseFotografiaEmpodera e /CaseLivro. Não há outro registro público específico entre os oito que comprove programa de sustentabilidade ou impacto. Não criar case por associação temática.
+- Fotografia para Empoderamento Social e projeto gráfico do livro de gestão do conhecimento · C páginas antigas, P arquivo de projetos. R créditos, direitos de imagem, autorização e equivalência com registros atuais. Permanecem nos endereços antigos sem novo destaque. O livro de gestão não foi associado a Janelas.
+- SIM, Design Science Research e publicações · referências da Academy. Não classificados como produtos próprios. Ver [plano educacional](../strategy/ACADEMY_CONTENT_PLAN.md).
