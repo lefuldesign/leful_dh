@@ -11,7 +11,7 @@ export const Route = createFileRoute("/$")({
 function MissingPage() {
   return (
     <main className="lf-feedback">
-      <p className="lf-kicker">LeFul · 404</p>
+      <p className="lf-kicker text-dark">LeFul · 404</p>
       <h1>Página não encontrada</h1>
       <p>
         Este endereço não está disponível. Continue explorando os serviços, projetos e cursos da
@@ -27,7 +27,7 @@ function MissingPage() {
         <Link to="/projetos" className="btn btn-outline-primary">
           Projetos
         </Link>
-        <Link to="/academy" className="btn lf-btn-orange">
+        <Link to="/academy" className="btn btn-dark">
           Academy
         </Link>
       </nav>
