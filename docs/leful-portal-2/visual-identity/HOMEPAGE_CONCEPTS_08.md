@@ -1,20 +1,13 @@
-# Três aberturas para a mesma Home
+# Essência LeFul · Home padrão
 
-## Comparação local
+A direção escolheu A para desenvolvimento no [PR #13](https://github.com/lefuldesign/leful_dh/pull/13). Abrir / diretamente. O servidor entrega a composição completa, inclusive sem JavaScript. Não há seletor, condição de host ou leitura do parâmetro composicao. O cabeçalho institucional permanece independente do SVG decorativo.
 
-Em ambiente autorizado com dependências e acesso de leitura pública configurados, executar npm run homologacao. Em rede que exige proxy autorizado para o Node, usar NODE_USE_ENV_PROXY=1 npm run homologacao. Abrir os endereços no navegador da própria máquina.
+No desktop, a largura superior da faixa laranja passou de 54% a 46%. Sua borda inferior ocupa 36,8%. O triângulo turquesa passou de 244 a 308 unidades de largura no desenho de 640. Um filete turquesa acompanha o corte. Abaixo de 60rem, a faixa tem altura máxima de 11rem e a dupla precede o texto. Os fragmentos de título, descrição, chamadas e destinos continuam vindo do mesmo agrupamento editorial em Home.tsx.
 
-| Composição | Endereço de desenvolvimento | Escolha espacial |
-|---|---|---|
-| Base | http://127.0.0.1:4173/ | Axonometria e campo claro atuais |
-| A | http://127.0.0.1:4173/?composicao=a | Grafismo à esquerda, plano laranja oblíquo e texto à direita sobre grafite |
-| B | http://127.0.0.1:4173/?composicao=b | Construção em perspectiva, trama de pontos e planos separados sobre fundo mineral |
-| C | http://127.0.0.1:4173/?composicao=c | Linhas convergentes, vazios, núcleo quente e campo escuro contínuo |
+| Estudo de origem | Referência para a direção |
+|---|---|
+| [A · Essência LeFul](screenshots/home-a-1440.jpg) | Memória do laranja e dos dois planos opostos |
+| [B · LeFul em construção](screenshots/home-b-1440.jpg) | Perspectiva e materialidade dos planos |
+| [C · LeFul conectada](screenshots/home-c-1440.jpg) | Traçados de conexão para aplicações pontuais |
 
-A faixa Estudo local troca a composição ou volta à Base 2.0. Ela é posterior às ações na leitura por teclado. A navegação institucional, a proposta de valor e o restante da Home permanecem funcionais. Se a porta estiver ocupada, iniciar Vite em outra porta de loopback e trocar apenas o número.
-
-O componente Home mantém o agrupamento editorial e a estrutura original. LocalStudy fica condicionado a import.meta.env.DEV e host de loopback. Após hidratar, interpreta apenas a, b ou c. O SSR inicial entrega a base. A troca pode produzir uma breve mudança de composição durante o desenvolvimento. Não há rota nova, preferência persistente, cookie ou seleção remota. O build público usa a abertura 2.0.
-
-## Decisão
-
-Examinar as capturas em desktop e celular antes de escolher a referência. Conferir se a identidade é reconhecível sem o símbolo, se a primeira frase continua clara e se as duas ações têm destaque suficiente. A escolha de A, B ou C deve gerar uma mudança própria após aprovação da direção. Não promover o seletor de estudo ao site.
+B e C ficam no acervo documental. O código experimental está no histórico em 7730e12. [Conferir as composições finais](VISUAL_COMPARISON_08.md).

@@ -1,7 +1,7 @@
-import { LocalStudy } from "./expression/Concepts";
+import { EssenceHero } from "./expression/Concepts";
 import { Link } from "@/lib/legacy-router";
 import { institutionalConfig } from "@/lib/institutional-config";
-import { Structure } from "./Structure";
+
 import { Action, Contact, Row } from "./Elements";
 
 const pillars = [
@@ -59,15 +59,9 @@ export default function Home({ pageText }: { pageText: Record<string, string> })
       </div>
     </>
   );
-  const original = (
-    <div className="p-wrap p-intro">
-      <div>{message}</div>
-      <Structure />
-    </div>
-  );
   return (
     <main className="p2 p-home">
-      {import.meta.env.DEV ? <LocalStudy original={original}>{message}</LocalStudy> : original}
+      <EssenceHero>{message}</EssenceHero>
       <section className="p-dark">
         <div className="p-wrap p-section">
           <p className="p-tag">{copy(39, 39, "Três pilares")}</p>

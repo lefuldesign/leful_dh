@@ -1,4 +1,18 @@
-# Comparação visual
+# Aceite visual · PR #13
+
+Capturas do Worker compilado nas rotas / e /academy, sem controles experimentais.
+
+| Página | 320 | 390 | 768 | 1440 |
+|---|---|---|---|---|
+| Home | [320 px](screenshots/final-home-320.jpg) | [390 px](screenshots/final-home-390.jpg) | [768 px](screenshots/final-home-768.jpg) | [1440 px](screenshots/final-home-1440.jpg) |
+| Academy | [320 px](screenshots/final-academy-320.jpg) | [390 px](screenshots/final-academy-390.jpg) | [768 px](screenshots/final-academy-768.jpg) | [1440 px](screenshots/final-academy-1440.jpg) |
+
+![Home final](screenshots/final-home-1440.jpg)
+
+![Academy final](screenshots/final-academy-1440.jpg)
+
+## Arquivo da primeira rodada · 7730e12
+
 
 Começar pela [Home histórica](../design-system/screenshots/antes-home-1440.jpg) e pelo [recorte móvel](../design-system/screenshots/antes-home-390.jpg). Comparar o contraste do laranja histórico com a área clara da base 2.0. Em A observar o recorte no celular, em B a separação dos planos e em C o equilíbrio entre as linhas e o título.
 

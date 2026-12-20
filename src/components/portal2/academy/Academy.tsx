@@ -92,12 +92,13 @@ export default function Academy({
             <p className="p-tag">LeFul Academy</p>
             <h1 id="academy-heading">Aprender com os problemas do mundo real.</h1>
             <p className="p-lead">
-              O que muda quando uma pessoa tenta usar uma interface só com o teclado? Investigue uma
-              barreira, conheça a pesquisa e experimente outra forma de projetar.
+              Como transformar uma pergunta em um projeto? Na LeFul Academy, design, tecnologia e
+              educação se encontram. Explore pesquisas, experimente jogos e compartilhe o
+              conhecimento que nasce da prática.
             </p>
             <div className="p-actions">
               <a href="#metodologia">
-                Investigar uma barreira <span aria-hidden="true">↓</span>
+                Conhecer a metodologia <span aria-hidden="true">↓</span>
               </a>
               <a href="#jogos">Explorar os jogos</a>
             </div>

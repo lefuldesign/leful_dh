@@ -1,5 +1,18 @@
 # Responsividade e acessibilidade
 
+## Refinamento para aceite
+
+Chromium e Playwright no Worker local compilado. Home e Academy retornaram HTTP 200 com um h1 e largura do documento igual à janela em 320, 390, 768 e 1440 px. As [oito capturas finais](VISUAL_COMPARISON_08.md) mostram a primeira janela após hidratação. Não houve seletor ou link de composição.
+
+Na primeira inspeção visual a descrição da Home herdava a cor de parágrafo padrão. O axe não apontou a falha. A regra específica agora garante #e3ebee sobre #1e2229. Conferimos a cor computada nas quatro larguras. A Academy usa branco. No build corrigido, axe-core retornou zero violações nas duas páginas em 320 e 1440 com os grupos wcag2a, wcag2aa, wcag21aa e wcag22aa.
+
+Zoom nativo a 200% em janela de 1440 px resultou em 720 px úteis e 720 de conteúdo nas duas páginas. A navegação da Academy excedeu 20 segundos numa tentativa concorrente. A repetição isolada passou. Tab da primeira ação à segunda mostrou contorno sólido em Projetos e Explorar os jogos. Enter abriu Serviços, os sete atalhos internos da Academy, Janelas e a primeira unidade. Acesso público apenas.
+
+Projetos, CADUX, Janelas, Serviços e Contato retornaram 200 nas quatro larguras com um h1 e sem rolagem horizontal antes do ajuste de cor restrito à Home. O axe sinalizou target-size na navegação de Janelas em 1440 e 320 na primeira varredura.
+Na repetição isolada com espera de 4,5 s no build final, Janelas passou nas quatro larguras e o axe não reproduziu o alerta nos dois extremos. Manter a navegação durante o carregamento em observação. Sem validação em aparelhos físicos ou com leitores de tela reais.
+
+## Histórico da rodada anterior · 7730e12
+
 Ensaio local em Chromium com Playwright. Após a hidratação, comparar scrollWidth e innerWidth, contar h1 e testar com axe-core nas regras wcag2a, wcag2aa, wcag21aa e wcag22aa.
 
 | Amostra | Larguras CSS | Resultado |

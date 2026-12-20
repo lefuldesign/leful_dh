@@ -14,7 +14,7 @@ Usar os tokens ink e paper como referências de contraste, energy como destaque 
 
 ## Composição responsiva
 
-Abaixo de 60rem, a abertura de A muda a diagonal para horizontal inclinada e coloca as formas acima do texto. B e C levam a figura para depois das ações. A Academy reorganiza a ordem em uma coluna e mantém a dobradura visível. Não impor altura fixa ao texto nem hifenização automática. Reduzir primeiro o detalhe decorativo. O desenho não deve capturar cliques.
+Abaixo de 60rem, a abertura de A muda a diagonal para horizontal inclinada e coloca as formas acima do texto. B e C permanecem como referências documentais. A Academy reorganiza a ordem em uma coluna e mantém a dobradura visível. Não impor altura fixa ao texto nem hifenização automática. Reduzir primeiro o detalhe decorativo. O desenho não deve capturar cliques.
 
 ## Movimento e mídia
 
