@@ -486,3 +486,8 @@ body.lf-page--education { background-color: var(--lf-paper, #fff); font-family: 
 .lf-course .lf-quiz legend { float: none; font-weight: 600; }
 .lf-course .lf-resource-list li:has(.ratio), .lf-course .lf-resource-list li:has(video), .lf-course .lf-resource-list li:has(.lf-quiz), .lf-course .lf-resource-list li:has(.lf-lesson-text) { grid-column: 1 / -1; }
 .lf-course .lf-resource-list .ratio, .lf-course .lf-resource-list video { max-width: 860px; background: var(--lf-ink); }
+
+/* Cor de erro do Design System 2.0 sobre o painel claro de contato. */
+.lf-page[data-page="/contato"] .lf-contact-form-panel :is(.invalid-feedback, #erro-mensagem) {
+  color: #9e2424 !important;
+}

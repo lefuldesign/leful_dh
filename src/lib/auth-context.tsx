@@ -1,7 +1,15 @@
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
 import type { User } from "@supabase/supabase-js";
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 
 import { supabase } from "@/integrations/supabase/client";
 
@@ -21,19 +29,32 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let active = true;
+    let receivedEvent = false;
+    let identity: string | undefined;
 
-    void supabase.auth.getUser().then(({ data }) => {
-      if (!active) return;
-      setUser(data.user);
-      setLoading(false);
-    }).catch(() => {
-      if (active) setLoading(false);
-    });
+    void supabase.auth
+      .getUser()
+      .then(({ data }) => {
+        if (!active || receivedEvent) return;
+        identity = data.user?.id;
+        setUser(data.user);
+        setLoading(false);
+      })
+      .catch(() => {
+        if (active && !receivedEvent) setLoading(false);
+      });
 
     const { data } = supabase.auth.onAuthStateChange((event, session) => {
       if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
       if (!active) return;
-      setUser(session?.user ?? null);
+      receivedEvent = true;
+      const nextUser = session?.user ?? null;
+      // Invalidating alone leaves data readable under shared query keys.
+      if (event === "SIGNED_OUT" || identity !== nextUser?.id) {
+        queryClient.clear();
+      }
+      identity = nextUser?.id;
+      setUser(nextUser);
       setLoading(false);
       void router.invalidate();
       if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
