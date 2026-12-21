@@ -1,8 +1,18 @@
+import { editorialFields, fieldLimit, type EditorialField } from "./editorial";
+import { categories } from "./editorial-support";
 import { z } from "zod";
 import { contentConfig, type ContentPage } from "./content-config";
 import { MEDIA_PREFIX, RESTRICTED_PREFIX } from "./media";
 
-export const pageSchema = z.enum(["servicos", "projetos", "academy", "home", "sobre", "manifesto", "contato"]);
+export const pageSchema = z.enum([
+  "servicos",
+  "projetos",
+  "academy",
+  "home",
+  "sobre",
+  "manifesto",
+  "contato",
+]);
 export const iconNames = [
   "FaShieldAlt",
   "FaChalkboardTeacher",
@@ -16,10 +26,14 @@ export const iconNames = [
 export const styleNames = ["bg-primary", "bg-secondary", "bg-dark", "bg-alert"];
 export function isSafeLink(value: string, httpsOnly = false): boolean {
   if (!value) return true;
-  if (/[\s\\\u0000-\u001f]/.test(value)) return false;
+  if (/[\s\\]/.test(value) || Array.from(value).some((c) => c.charCodeAt(0) < 32)) return false;
   if (!httpsOnly && /^#[a-zA-Z][a-zA-Z0-9_-]*$/.test(value)) return true;
   if (!httpsOnly && value.startsWith("/") && !value.startsWith("//")) return true;
-  if ((value.startsWith(MEDIA_PREFIX) || value.startsWith(RESTRICTED_PREFIX)) && !value.includes("..")) return true;
+  if (
+    (value.startsWith(MEDIA_PREFIX) || value.startsWith(RESTRICTED_PREFIX)) &&
+    !value.includes("..")
+  )
+    return true;
   try {
     const url = new URL(value);
     return url.protocol === "https:" && !url.username && !url.password;
@@ -98,6 +112,21 @@ export function validateContent(
     !output["linkInterno"]
   )
     throw new Error("Informe o destino interno ou o link externo do projeto.");
+  if (section === "areasAtuacaoData") {
+    if (output["category"] && !categories.includes(String(output["category"])))
+      throw new Error("Escolha uma necessidade da lista.");
+    if (output["cover"] && !output["alternative"]) throw new Error("Descreva a imagem do serviço.");
+  }
+  if (section === "pageCopy" && (page === "home" || page === "academy")) {
+    for (const field of editorialFields[page]) {
+      const raw = input[field.key];
+      if (raw === undefined) continue;
+      const value = z.string().parse(raw).trim();
+      const error = editorialError(field, value);
+      if (error) throw new Error(error);
+      output[field.key] = value;
+    }
+  }
   return output;
 }
 export const saveContentSchema = z
@@ -113,9 +142,19 @@ export const saveContentSchema = z
   .transform((data) => ({
     ...data,
     content: (() => {
+      if (data.restricted && (data.page === "servicos" || data.section === "pageCopy"))
+        throw new Error("Este bloco é público e não admite conteúdo reservado.");
+      if (data.section === "pageCopy" && !data.published)
+        throw new Error("Textos de página exigem publicação explícita.");
       const content = validateContent(data.page, data.section, data.content);
-      if (data.restricted && JSON.stringify(content).includes(MEDIA_PREFIX)) throw new Error("Este conteúdo usa arquivos públicos. Reenvie os arquivos com Reservado marcado antes de salvar.");
-      if (!data.restricted && JSON.stringify(content).includes(RESTRICTED_PREFIX)) throw new Error("Este conteúdo tem arquivos privados. Remova-os ou mantenha o conteúdo reservado.");
+      if (data.restricted && JSON.stringify(content).includes(MEDIA_PREFIX))
+        throw new Error(
+          "Este conteúdo usa arquivos públicos. Reenvie os arquivos com Reservado marcado antes de salvar.",
+        );
+      if (!data.restricted && JSON.stringify(content).includes(RESTRICTED_PREFIX))
+        throw new Error(
+          "Este conteúdo tem arquivos privados. Remova-os ou mantenha o conteúdo reservado.",
+        );
       return content;
     })(),
   }));
@@ -129,4 +168,21 @@ export function contentTitle(
   const key = contentConfig[page].sections[section]?.titleKey ?? "titulo";
   const value = readField(content, key);
   return typeof value === "string" ? value : "Sem título";
+}
+
+export function editorialError(field: EditorialField, raw: string) {
+  const value = raw.trim();
+  if (!value && field.required) return "Preencha o campo " + field.label + ".";
+  if (value.length > fieldLimit(field) || /[<>]/.test(value))
+    return field.label + " exige texto simples com até " + fieldLimit(field) + " caracteres.";
+  if (
+    field.kind === "link" &&
+    (!/^(?:https:\/\/|\/(?!\/))/.test(value) ||
+      !isSafeLink(value) ||
+      value.startsWith(RESTRICTED_PREFIX))
+  )
+    return "Revise o destino de " + field.label + ". Use / ou HTTPS.";
+  if (field.kind === "visibility" && !["sim", "não"].includes(value))
+    return "Escolha Exibir ou Ocultar.";
+  return "";
 }

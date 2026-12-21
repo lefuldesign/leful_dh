@@ -1,11 +1,6 @@
+import { categories } from "@/lib/editorial-support";
 export type Item = Record<string, unknown>;
-export const needs = [
-  "Avaliar e priorizar",
-  "Criar e evoluir",
-  "Organizar conhecimento",
-  "Preparar novas interações",
-  "Preparar a equipe",
-];
+export const needs = categories;
 // Short, non-promissory summaries for existing public topics only. Never seed missing rows.
 const topics = [
   {
@@ -38,4 +33,9 @@ export function topic(item: Item) {
 }
 export function summary(item: Item) {
   return topic(item)?.output ?? String(item["descricao"] ?? "");
+}
+
+export function groupsFor(item: Item) {
+  const id = needs.indexOf(String(item["category"] ?? ""));
+  return id >= 0 ? [id] : (topic(item)?.groups ?? [needs.length]);
 }

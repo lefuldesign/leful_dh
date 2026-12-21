@@ -416,6 +416,31 @@ export const contentConfig: Record<ContentPage, ContentDefinition> = {
         titleKey: "titulo",
         fields: [
           {
+            key: "category",
+            label: "Necessidade do contratante",
+            kind: "category",
+            required: false,
+          },
+          {
+            key: "scope",
+            label: "Escopo aprovado para a página de detalhe",
+            kind: "textarea",
+            required: false,
+          },
+          {
+            key: "outputs",
+            label: "Entregáveis aprovados para a página de detalhe",
+            kind: "lines",
+            required: false,
+          },
+          { key: "cover", label: "Imagem autorizada do serviço", kind: "https", required: false },
+          {
+            key: "alternative",
+            label: "Texto alternativo da imagem",
+            kind: "text",
+            required: false,
+          },
+          {
             key: "titulo",
             label: "Título",
             kind: "text",

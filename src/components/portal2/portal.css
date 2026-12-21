@@ -553,3 +553,4 @@
     width: 6rem;
   }
 }
+.p-home,.ac-hero { overflow-wrap: anywhere; }

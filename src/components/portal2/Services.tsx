@@ -8,7 +8,8 @@ import {
   serviceDestination,
 } from "@/lib/catalog-navigation";
 import { Contact, Row, Trail } from "./Elements";
-import { needs, topic, summary, type Item } from "./topics";
+import { BrandImage } from "@/legacy/components/BrandImage";
+import { groupsFor, needs, topic, summary, type Item } from "./topics";
 
 export default function Services({
   content,
@@ -45,9 +46,7 @@ export default function Services({
         <section aria-label="Serviços por necessidade">
           {areas.length === 0 && <p role="status">Nenhum serviço publicado no momento.</p>}
           {[...needs, "Outras soluções"].map((group, n) => {
-            const matches = areas.filter((item) =>
-              (topic(item)?.groups ?? [needs.length]).includes(n),
-            );
+            const matches = areas.filter((item) => groupsFor(item).includes(n));
             if (!matches.length) return null;
             return (
               <section className="p-service" key={group}>
@@ -180,7 +179,7 @@ export function ServiceDetail({ item, items }: { item: Item; items: Item[] }) {
         <div className="p-wrap">
           <Trail title={title} />
           <header className="p-commercial">
-            <p className="p-tag">{needs[topic(item)?.groups[0] ?? -1] ?? "Serviço"}</p>
+            <p className="p-tag">{needs[groupsFor(item)[0] ?? -1] ?? "Serviço"}</p>
             <h1>{title}</h1>
             <div className="p-pair">
               <div>
@@ -194,6 +193,32 @@ export function ServiceDetail({ item, items }: { item: Item; items: Item[] }) {
           </header>
         </div>
       </div>
+      {typeof item["cover"] === "string" && item["cover"] && (
+        <div className="p-wrap">
+          <BrandImage
+            key={item["cover"]}
+            src={item["cover"]}
+            alt={String(item["alternative"] ?? "")}
+            className="img-fluid"
+          />
+        </div>
+      )}
+      {typeof item["scope"] === "string" && item["scope"] && (
+        <section className="p-wrap p-section">
+          <h2>Escopo</h2>
+          <p>{item["scope"]}</p>
+        </section>
+      )}
+      {Array.isArray(item["outputs"]) && item["outputs"].some(Boolean) && (
+        <section className="p-wrap p-section">
+          <h2>Entregáveis</h2>
+          <ul>
+            {item["outputs"].filter(Boolean).map((v, i) => (
+              <li key={i}>{String(v)}</li>
+            ))}
+          </ul>
+        </section>
+      )}
       {preview && <AuditPreview />}
       <section className="p-tint">
         <div className="p-section p-wrap p-pair">
