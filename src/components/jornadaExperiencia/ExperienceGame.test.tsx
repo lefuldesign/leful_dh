@@ -228,3 +228,44 @@ it("restaura o portal institucional e permite continuar a partida", async () => 
   expect(button(focusMode)).toHaveAttribute("aria-pressed", "false");
   expect(button("Lançar dado")).toBeEnabled();
 });
+
+it("faz a rodada guiada sem gravar, preserva a partida salva e devolve o foco", async () => {
+  const saved = reduce(start(setup), { type: "roll" });
+  vi.mocked(loadGame).mockResolvedValue(saved);
+  render(<ExperienceGame />);
+  await screen.findByRole("button", { name: "Continuar partida" });
+  click("Experimentar uma rodada");
+  expect(screen.getByRole("heading", { name: "Qual prazo Marina deve seguir?" })).toHaveFocus();
+  expect(screen.getByText(/Página inicial e edital informam datas diferentes/)).toBeVisible();
+  click(/Confirmar o prazo oficial/);
+  expect(screen.getByRole("heading", { name: "O que mudou para Marina?" })).toHaveFocus();
+  expect(screen.getByText(/Marina encontra uma única data/)).toBeVisible();
+  expect(screen.getByText(/Consequência simulada/)).toBeVisible();
+  const details = screen.getByText("Ver detalhes da avaliação").closest("details");
+  expect(details).not.toHaveAttribute("open");
+  fireEvent.click(screen.getByText("Ver detalhes da avaliação"));
+  expect(details).toHaveAttribute("open");
+  click("Experimentar outra decisão");
+  expect(screen.getByRole("heading", { name: "Qual prazo Marina deve seguir?" })).toHaveFocus();
+  expect(screen.queryByText(/Marina encontra uma única data/)).not.toBeInTheDocument();
+  click(/Reescrever as instruções/);
+  expect(screen.getByText(/os dois prazos ainda se contradizem/)).toBeVisible();
+  click("Voltar ao portal do jogo");
+  expect(button("Experimentar uma rodada")).toHaveFocus();
+  expect(button("Continuar partida")).toBeEnabled();
+  expect(saveGame).not.toHaveBeenCalled();
+  click("Continuar partida");
+  expect(screen.getByText(/Face [1-6]/)).toBeVisible();
+});
+
+it("vai da rodada guiada à configuração original sem começar ou salvar uma partida", async () => {
+  render(<ExperienceGame />);
+  click("Experimentar uma rodada");
+  click(/Mostrar as etapas e o prazo/);
+  expect(screen.getByText(/Marina consegue planejar as próximas etapas/)).toBeVisible();
+  click("Ir para a jornada completa");
+  expect(screen.getByRole("heading", { name: "Central de missões" })).toHaveFocus();
+  click("Configurar missão");
+  expect(screen.getByRole("heading", { name: "Configure sua jornada" })).toBeVisible();
+  expect(saveGame).not.toHaveBeenCalled();
+});

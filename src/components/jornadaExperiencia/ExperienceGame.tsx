@@ -32,6 +32,7 @@ import {
   type Action,
 } from "@/lib/jornadaExperiencia";
 import { GameArena } from "./GameArena";
+import { GuidedRound } from "./GuidedRound";
 import { Board } from "./art";
 import { Tutorial, Manual, Library, Modal, Goal, Next } from "./Resources";
 import { Report } from "./Report";
@@ -55,6 +56,15 @@ export function ExperienceGame() {
   const root = useRef<HTMLElement>(null);
   const playing = page === 4 && game;
   const [focused, setFocused] = useState(false);
+  const [guided, setGuided] = useState(false);
+  const guidedEntry = useRef<HTMLButtonElement>(null);
+  const restoreGuidedFocus = useRef(false);
+  useEffect(() => {
+    if (!guided && page === 0 && restoreGuidedFocus.current) {
+      restoreGuidedFocus.current = false;
+      guidedEntry.current?.focus();
+    }
+  }, [guided, page]);
   const toggle = useRef<HTMLButtonElement>(null);
   const wasImmersive = useRef(false);
   const immersive = Boolean(playing && focused);
@@ -284,7 +294,19 @@ export function ExperienceGame() {
           {playing && message}
         </div>
         {error && <p role="alert">{error}</p>}
-        {page === 0 && (
+        {guided && (
+          <GuidedRound
+            onExit={() => {
+              restoreGuidedFocus.current = true;
+              setGuided(false);
+            }}
+            onContinue={() => {
+              setGuided(false);
+              go(1);
+            }}
+          />
+        )}
+        {page === 0 && !guided && (
           <>
             <div className="je-hero">
               <div>
@@ -301,6 +323,14 @@ export function ExperienceGame() {
                   territórios da experiência de uso.
                 </p>
                 <div className="je-row">
+                  <button
+                    type="button"
+                    ref={guidedEntry}
+                    className={game ? "" : "je-primary"}
+                    onClick={() => setGuided(true)}
+                  >
+                    Experimentar uma rodada
+                  </button>
                   {game && (
                     <button
                       className="je-primary"
@@ -313,11 +343,7 @@ export function ExperienceGame() {
                       {game.phase === "FINISHED" ? "Ver relatório" : "Continuar partida"}
                     </button>
                   )}
-                  <button
-                    disabled={loading}
-                    className={!game ? "je-primary" : ""}
-                    onClick={() => go(1)}
-                  >
+                  <button disabled={loading} onClick={() => go(1)}>
                     Iniciar jornada <Play size={19} fill="currentColor" />
                   </button>
                 </div>

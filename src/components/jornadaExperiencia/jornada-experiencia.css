@@ -1364,3 +1364,22 @@ div:has(> #conteudo[data-page="/jornada-da-experiencia"] .je-game[data-immersive
     outline-offset: 1px;
   }
 }
+
+.je-game .je-guided {
+  max-width: 56rem;
+  margin-inline: auto;
+
+  & > .je-label,
+  & > .je-panel + h2,
+  & .je-panel + .je-row {
+    margin-top: 1.25rem;
+  }
+
+  & details.je-panel {
+    margin-block: 1rem;
+  }
+
+  & .je-row {
+    flex-wrap: wrap;
+  }
+}
