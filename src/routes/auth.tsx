@@ -3,7 +3,7 @@ import { useState, type FormEvent } from "react";
 import { createFileRoute, Link, redirect, useNavigate } from "@tanstack/react-router";
 
 import { supabase } from "@/integrations/supabase/client";
-import identityAsset from "@/assets/leful-official-identity.png.asset.json";
+const identityAsset = "/brand/leful-official-identity.png";
 import { getSafeRedirect } from "@/lib/auth";
 
 type AuthSearch = { redirect?: string };
@@ -95,7 +95,7 @@ function AuthPage() {
                   onError={(e) => {
                     e.currentTarget.hidden = true;
                   }}
-                  src={identityAsset.url}
+                  src={identityAsset}
                   alt="LeFul"
                   width="1227"
                   height="1227"

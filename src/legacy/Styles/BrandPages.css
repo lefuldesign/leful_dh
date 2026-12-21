@@ -240,8 +240,8 @@ body, body * { hyphens: none !important; word-break: normal; }
 .lf-page:is(.lf-page--services,.lf-page--portfolio,.lf-page--education,.lf-page--institutional) main section.bg-light::before { content: ''; position: absolute; top: 0; right: 6%; width: 64px; height: 56px; background: var(--lf-card-orange); clip-path: polygon(0 0,100% 0,50% 100%); opacity: .9; pointer-events: none; }
 .lf-page:is(.lf-page--services,.lf-page--portfolio,.lf-page--institutional) main section.bg-white::after { content: ''; position: absolute; left: 4%; bottom: 2rem; width: 18px; height: 18px; border-radius: 50%; background: var(--brand-blue); pointer-events: none; }
 /* Aberturas escuras ganham a fotografia de marca e um acento laranja */
-.lf-page--portfolio .projetos-hero { background: linear-gradient(110deg,rgba(30,34,41,.92) 40%,rgba(222,85,34,.55)), url('/__l5e/assets-v1/fcfc9ac8-035b-43ef-9bc2-9d6e6a4eebdd/leful-circuit-wall.jpg') center/cover !important; }
-.lf-page--institutional .sobre-hero-section { background: linear-gradient(110deg,rgba(30,34,41,.93) 45%,rgba(11,111,164,.6)), url('/__l5e/assets-v1/684f757e-eb5e-4090-b7bc-2379ccdef5cb/leful-dark-wall.jpg') center/cover !important; }
+.lf-page--portfolio .projetos-hero { background: linear-gradient(110deg,rgba(30,34,41,.92) 40%,rgba(222,85,34,.55)), url('/brand/leful-circuit-wall.jpg') center/cover !important; }
+.lf-page--institutional .sobre-hero-section { background: linear-gradient(110deg,rgba(30,34,41,.93) 45%,rgba(11,111,164,.6)), url('/brand/leful-dark-wall.jpg') center/cover !important; }
 .lf-page--services .depoimentos-section, .lf-page--portfolio main section[style*="2B2E34"] { background: linear-gradient(120deg,#1e2229 55%,#0b6fa4) !important; }
 .lf-page--services .cta-section, .lf-page--institutional .sobre-cta-section { background: var(--lf-card-orange) !important; color: #fff; }
 .lf-page--services .cta-section :is(h2,p,.text-muted), .lf-page--institutional .sobre-cta-section :is(h2,p,.text-muted) { color: #fff !important; }
@@ -254,7 +254,7 @@ body, body * { hyphens: none !important; word-break: normal; }
 .lf-featured-course { background: linear-gradient(110deg,#1e2229 50%,#0b6fa4); color: #fff; }
 .lf-featured-course h2 { color: #fff; font-size: clamp(1.8rem,3vw,2.6rem); }
 .lf-featured-course .lf-kicker { color: #ffb08f; }
-.lf-course-hero { background: linear-gradient(115deg,rgba(30,34,41,.94) 50%,rgba(222,85,34,.7)), url('/__l5e/assets-v1/09f1ae37-a91d-4f82-82db-eb89842a2d85/leful-technological-geometry.png') center/cover !important; color: #fff; }
+.lf-course-hero { background: linear-gradient(115deg,rgba(30,34,41,.94) 50%,rgba(222,85,34,.7)), url('/brand/leful-technological-geometry.png') center/cover !important; color: #fff; }
 .lf-course-hero .lf-kicker { color: #ffb08f; }
 .lf-course .lf-course-hero h1.lf-course-title { color: #fff; font-family: 'Oswald','Arial Narrow',sans-serif; font-size: clamp(2.4rem,5vw,4rem); text-transform: uppercase; letter-spacing: .02em; }
 .lf-course .lf-course-hero h1::after { margin-left: 0 !important; background: var(--lf-card-orange) !important; }
@@ -292,7 +292,7 @@ body, body * { hyphens: none !important; word-break: normal; }
   .lf-course-stats { gap: 1.5rem; }
 }
 /* Serviços: energia laranja sobre a base técnica */
-.lf-page--services .hero-section { background: linear-gradient(115deg,rgba(2,32,51,.95) 45%,rgba(222,85,34,.75)), url('/__l5e/assets-v1/09f1ae37-a91d-4f82-82db-eb89842a2d85/leful-technological-geometry.png') center/cover !important; }
+.lf-page--services .hero-section { background: linear-gradient(115deg,rgba(2,32,51,.95) 45%,rgba(222,85,34,.75)), url('/brand/leful-technological-geometry.png') center/cover !important; }
 .lf-page--services .hero-section :is(.hero-slide,.slide,[class*="slide"]) { background-color: transparent !important; }
 .lf-page--services .hero-section .badge.bg-primary { background: var(--lf-card-orange) !important; }
 .lf-page[data-page="/servicos"] [class*="col"]:nth-child(odd) .lf-index { color: var(--lf-card-orange); }

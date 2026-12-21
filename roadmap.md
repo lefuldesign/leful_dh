@@ -77,3 +77,6 @@
 ## Módulo institucional unificado
 - [x] Disponibilizar Início, Sobre, Manifesto e Contato em uma única área administrativa, preservando o visual e a redação atual.
 - [x] Conectar os textos às páginas públicas, com salvamento restrito a administradores e testes de persistência; 57 testes passaram, painel e páginas públicas conferidos no navegador, gravação dos textos originais de Contato exercitada com conta temporária.
+
+## Imagens estáticas da marca
+- [x] Eliminar importações de asset.json; servir originais em public/brand e atualizar fundos sem mudar o visual. Manual e login conferidos no navegador; 170 testes passaram.

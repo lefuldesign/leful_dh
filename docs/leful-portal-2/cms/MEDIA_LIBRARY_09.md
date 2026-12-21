@@ -8,4 +8,6 @@ Materiais educacionais públicos podem referenciar site-media. Conteúdo editori
 
 ## Identidade oficial
 
-A referência src/assets/leful-official-identity.png.asset.json aponta para o objeto de 69.684 bytes identificado no [relatório 07](../homologation/BRAND_ASSET_REPORT_07.md). A falha 404 histórica continua aberta. A inspeção do repositório não comprova recuperação remota. Pedir ao responsável pelo armazenamento Lovable/R2 a verificação da chave original e do mapeamento /__l5e. A direção deve confirmar arquivo e direitos antes da restauração. Conferir hash com o original aprovado, MIME, proporção, resposta 200 e renderização. Nenhuma substituição nesta branch.
+A integração 09B.2 incorporou a solução da main ef88dce. O PNG oficial está em public/brand/leful-official-identity.png. A aplicação usa /brand/leful-official-identity.png diretamente. O antigo erro de /__l5e descrito no [relatório 07](../homologation/BRAND_ASSET_REPORT_07.md) deixou de bloquear a assinatura no build local. A referência histórica permanece no acervo. Este arquivo é estático, independente da biblioteca site-media.
+
+O arquivo do Git e a cópia compilada coincidem. O SHA-256 corresponde ao informado no relatório Lovable 09B.1. A comparação não incluiu acesso independente ao mestre da direção. Ver [ensaio de integração](TEST_REPORT_09.md). Conferir a URL no domínio definitivo quando houver publicação.
