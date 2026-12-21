@@ -1,0 +1,341 @@
+.je-game .je-micro {
+  max-width: 63rem;
+  margin-inline: auto;
+  --micro-mint: #a9f4cf;
+  --micro-lilac: #cab7ff;
+  --micro-amber: #ffc089;
+  --micro-border: #6475a1;
+  color: #f2f2ff;
+}
+.je-game .je-micro .je-micro-top,
+.je-game .je-micro .je-micro-heading,
+.je-game .je-micro .je-micro-feedback {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.1rem;
+}
+.je-game .je-micro .je-micro-top {
+  margin-bottom: 1.25rem;
+}
+.je-game .je-micro .je-micro-top > span,
+.je-game .je-micro .je-micro-eyebrow {
+  color: var(--micro-lilac);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+.je-game .je-micro .je-micro-exit {
+  border-color: transparent;
+  background: transparent;
+  padding-inline: 0.25rem;
+}
+.je-game .je-micro .je-micro-heading {
+  align-items: end;
+  padding-bottom: 1rem;
+}
+.je-game .je-micro h1 {
+  font-size: clamp(2.1rem, 6.2vw, 4.7rem);
+  margin: 0;
+  letter-spacing: -0.055em;
+}
+.je-game .je-micro h1 span {
+  color: var(--micro-amber);
+}
+.je-game .je-micro .je-micro-heading p {
+  margin: 0.4rem 0 0;
+}
+.je-game .je-micro .je-micro-budget {
+  border: 1px solid var(--micro-border);
+  border-radius: 12px;
+  background: #232c4b;
+  padding: 0.6rem 0.8rem;
+  min-width: 7.2rem;
+}
+.je-game .je-micro .je-micro-budget > span {
+  display: flex;
+  justify-content: space-between;
+  color: #e2d9ff;
+  font-size: 0.7rem;
+  font-weight: 750;
+  letter-spacing: 0.1em;
+}
+.je-game .je-micro .je-micro-budget > div {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.35rem;
+}
+.je-game .je-micro .je-micro-budget i {
+  width: 1.1rem;
+  height: 0.68rem;
+  display: block;
+  border: 1px solid #b3a1f4;
+  border-radius: 0.18rem;
+  background: #b79aff;
+  transform: skewX(-12deg);
+}
+.je-game .je-micro .je-micro-budget i[data-spent="true"] {
+  background: transparent;
+}
+.je-game .je-micro .je-scene {
+  position: relative;
+  isolation: isolate;
+  min-height: clamp(20rem, 45vw, 27rem);
+  border: 1px solid var(--micro-border);
+  border-radius: 1.25rem;
+  box-shadow: 0 18px 40px #05091955;
+  overflow: hidden;
+  background: #101936;
+}
+.je-game .je-micro .je-scene-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.je-game .je-micro .je-route-line {
+  stroke: #4a5a89;
+  transition: stroke 0.4s ease;
+}
+.je-game .je-micro .je-gate-light {
+  fill: #a89be5;
+}
+.je-game .je-micro .je-lock-scenery,
+.je-game .je-micro .je-sparks {
+  transition: opacity 0.25s ease;
+}
+.je-game .je-micro .je-sparks {
+  opacity: 0;
+}
+.je-game .je-micro .je-scene[data-open="true"] .je-route-line {
+  stroke: #4f997d;
+}
+.je-game .je-micro .je-scene[data-open="true"] .je-gate-light {
+  fill: #a7f3ce;
+}
+.je-game .je-micro .je-scene[data-open="true"] .je-lock-scenery {
+  opacity: 0;
+}
+.je-game .je-micro .je-scene[data-open="true"] .je-sparks {
+  opacity: 1;
+}
+.je-game .je-micro .je-token {
+  transform: translate(171px, 319px);
+  transition: transform 0.6s cubic-bezier(0.2, 0.72, 0.32, 1);
+}
+.je-game .je-micro .je-token[data-state="ready"] {
+  transform: translate(350px, 282px);
+}
+.je-game .je-micro .je-token[data-state="open"] {
+  transform: translate(721px, 207px);
+}
+.je-game .je-micro .je-map-caption,
+.je-game .je-micro .je-gate-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  position: absolute;
+  border: 1px solid #7286b1;
+  border-radius: 100px;
+  padding: 0.36rem 0.62rem;
+  color: #f0edff;
+  background: #172340;
+  font:
+    750 0.62rem/1.3 Inter,
+    Arial,
+    sans-serif;
+  letter-spacing: 0.05em;
+}
+.je-game .je-micro .je-map-start {
+  left: 5%;
+  bottom: 10%;
+}
+.je-game .je-micro .je-map-end {
+  right: 5%;
+  bottom: 10%;
+}
+.je-game .je-micro .je-gate-status {
+  left: 50%;
+  bottom: 2%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  border-color: #e19468;
+  color: #ffd6b7;
+  background: #382541;
+}
+.je-game .je-micro .je-gate-status[data-open="true"] {
+  border-color: #92d8b3;
+  color: #c0ffda;
+  background: #193950;
+}
+.je-game .je-micro .je-micro-sources {
+  width: min(71%, 34rem);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.55rem, 2.4vw, 1.35rem);
+  position: absolute;
+  top: 5%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.je-game .je-micro button.je-source {
+  display: grid;
+  justify-items: start;
+  justify-content: stretch;
+  text-align: left;
+  position: relative;
+  gap: 0.15rem;
+  padding: 0.65rem 0.85rem;
+  color: #f3efff;
+  border: 1px solid #7989b5;
+  border-top: 3px solid #ffa979;
+  border-radius: 0.9rem;
+  background: #2b284c;
+  box-shadow: 0 8px 15px #090e2c66;
+}
+.je-game .je-micro button.je-source[data-target="notice"] {
+  border-top-color: #b5a1ff;
+  background: #282b54;
+}
+.je-game .je-micro button.je-source:disabled {
+  opacity: 1;
+  cursor: default;
+}
+.je-game .je-micro button.je-source[data-highlight="true"] {
+  background: #4a3651;
+  border-color: #ffcf86;
+  box-shadow: 0 0 0 2px #ffcf86;
+}
+.je-game .je-micro .je-scene[data-open="true"] button.je-source {
+  border-top-color: #92f0be;
+}
+.je-game .je-micro .je-scene[data-pick="true"] button.je-source:not(:disabled) {
+  outline: 2px dashed #bca5ff;
+  outline-offset: 3px;
+}
+.je-game .je-micro .je-scene[data-pick="true"] button.je-source:not(:disabled):focus-visible {
+  outline: 3px solid #ffd1a3;
+  outline-offset: 4px;
+}
+.je-game .je-micro .je-source-label,
+.je-game .je-micro .je-source-stamp {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  min-width: 0;
+}
+.je-game .je-micro .je-source-label {
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+.je-game .je-micro .je-source-date {
+  display: flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  font-size: clamp(1.35rem, 5vw, 2.2rem);
+  line-height: 1;
+}
+.je-game .je-micro .je-source-date small,
+.je-game .je-micro .je-source-stamp {
+  color: #e1d8fe;
+  font-size: 0.68rem;
+  font-weight: 780;
+}
+.je-game .je-micro .je-source-stamp {
+  margin-top: 0.2rem;
+}
+.je-game .je-micro .je-micro-controls {
+  padding-top: 0.9rem;
+}
+.je-game .je-micro .je-micro-toolbelt {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.je-game .je-micro .je-micro-toolbelt button {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.55rem;
+  justify-content: flex-start;
+  color: #f6f1ff;
+  min-height: 3.6rem;
+  padding: 0.58rem 0.68rem;
+  border-color: #7584ad;
+  border-radius: 0.8rem;
+  background: #292d50;
+}
+.je-game .je-micro .je-micro-toolbelt button svg {
+  color: #d3bbff;
+  flex: none;
+}
+.je-game .je-micro .je-micro-toolbelt button span {
+  margin-left: auto;
+  color: #c3b6e6;
+  font:
+    750 0.64rem/1.2 Inter,
+    Arial,
+    sans-serif;
+}
+.je-game .je-micro .je-micro-toolbelt button[aria-pressed="true"] {
+  color: #171431;
+  background: #d5c4ff;
+  border-color: #f0e7ff;
+}
+.je-game .je-micro .je-micro-toolbelt button[aria-pressed="true"] :is(svg, span) {
+  color: #382759;
+}
+.je-game .je-micro .je-micro-feedback {
+  margin: 0.8rem 0 0.55rem;
+}
+.je-game .je-micro .je-micro-feedback p {
+  margin: 0;
+  flex: 1 1 15rem;
+  color: #f0ebff;
+}
+.je-game .je-micro .je-micro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+.je-game .je-micro details {
+  color: #c9baff;
+  font-size: 0.84rem;
+}
+.je-game .je-micro details p {
+  margin-top: 0.5rem;
+}
+@media (max-width: 530px) {
+  .je-game .je-micro .je-scene {
+    min-height: 19rem;
+  }
+  .je-game .je-micro .je-micro-sources {
+    width: 87%;
+    top: 6%;
+  }
+  .je-game .je-micro .je-map-caption {
+    letter-spacing: 0;
+    font-size: 0.54rem;
+  }
+  .je-game .je-micro .je-micro-toolbelt {
+    gap: 0.35rem;
+  }
+  .je-game .je-micro .je-micro-toolbelt button {
+    flex-direction: column;
+    justify-content: center;
+    padding: 0.42rem 0.14rem;
+    font-size: 0.78rem;
+  }
+  .je-game .je-micro .je-micro-toolbelt button span {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .je-game .je-micro .je-scene *,
+  .je-game.je-reduced .je-micro .je-scene * {
+    transition: none !important;
+  }
+}
+.je-game.je-reduced .je-micro .je-scene * {
+  transition: none !important;
+}

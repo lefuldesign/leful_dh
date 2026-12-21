@@ -229,27 +229,26 @@ it("restaura o portal institucional e permite continuar a partida", async () => 
   expect(button("Lançar dado")).toBeEnabled();
 });
 
-it("faz a rodada guiada sem gravar, preserva a partida salva e devolve o foco", async () => {
+it("libera o caminho ao confirmar o edital e alinhar o portal, sem gravar a partida", async () => {
   const saved = reduce(start(setup), { type: "roll" });
   vi.mocked(loadGame).mockResolvedValue(saved);
   render(<ExperienceGame />);
   await screen.findByRole("button", { name: "Continuar partida" });
   click("Experimentar uma rodada");
-  expect(screen.getByRole("heading", { name: "Qual prazo Marina deve seguir?" })).toHaveFocus();
-  expect(screen.getByText(/Página inicial e edital informam datas diferentes/)).toBeVisible();
-  click(/Confirmar o prazo oficial/);
-  expect(screen.getByRole("heading", { name: "O que mudou para Marina?" })).toHaveFocus();
-  expect(screen.getByText(/Marina encontra uma única data/)).toBeVisible();
-  expect(screen.getByText(/Consequência simulada/)).toBeVisible();
-  const details = screen.getByText("Ver detalhes da avaliação").closest("details");
-  expect(details).not.toHaveAttribute("open");
-  fireEvent.click(screen.getByText("Ver detalhes da avaliação"));
-  expect(details).toHaveAttribute("open");
-  click("Experimentar outra decisão");
-  expect(screen.getByRole("heading", { name: "Qual prazo Marina deve seguir?" })).toHaveFocus();
-  expect(screen.queryByText(/Marina encontra uma única data/)).not.toBeInTheDocument();
-  click(/Reescrever as instruções/);
-  expect(screen.getByText(/os dois prazos ainda se contradizem/)).toBeVisible();
+  expect(screen.getByRole("heading", { name: "O prazo perdido" })).toHaveFocus();
+  expect(button(/^Edital/)).toBeDisabled();
+  click("Alinhar");
+  click(/^Portal/);
+  expect(screen.getByLabelText("3 de 3 ações restantes")).toBeVisible();
+  expect(screen.getByText("Travessia bloqueada")).toBeVisible();
+  click("Investigar");
+  click(/^Edital/);
+  expect(button(/Edital, 21 de agosto, Verificado/)).toBeEnabled();
+  click("Alinhar");
+  click(/^Portal/);
+  expect(button(/Portal, 21 de agosto, Sincronizado/)).toBeDisabled();
+  expect(screen.getByText("Caminho liberado")).toBeVisible();
+  expect(screen.getByText("Marina atravessou.")).toBeVisible();
   click("Voltar ao portal do jogo");
   expect(button("Experimentar uma rodada")).toHaveFocus();
   expect(button("Continuar partida")).toBeEnabled();
@@ -258,14 +257,25 @@ it("faz a rodada guiada sem gravar, preserva a partida salva e devolve o foco", 
   expect(screen.getByText(/Face [1-6]/)).toBeVisible();
 });
 
-it("vai da rodada guiada à configuração original sem começar ou salvar uma partida", async () => {
+it("distingue destaque de alinhamento e permite recomeçar após consumir o orçamento", async () => {
   render(<ExperienceGame />);
   click("Experimentar uma rodada");
-  click(/Mostrar as etapas e o prazo/);
-  expect(screen.getByText(/Marina consegue planejar as próximas etapas/)).toBeVisible();
+  click("Destacar");
+  click(/^Portal/);
+  expect(screen.getByText("Ficou mais fácil ler. As datas ainda divergem.")).toBeVisible();
+  expect(screen.getByText("Travessia bloqueada")).toBeVisible();
+  click(/^Edital/);
+  click("Investigar");
+  click(/^Portal/);
+  expect(screen.getByText("Ações esgotadas.")).toBeVisible();
+  expect(screen.queryByText("Caminho liberado")).not.toBeInTheDocument();
+  click("Recomeçar");
+  expect(screen.getByLabelText("3 de 3 ações restantes")).toBeVisible();
+  click("Investigar");
+  click(/^Edital/);
+  click("Alinhar");
+  click(/^Portal/);
   click("Ir para a jornada completa");
   expect(screen.getByRole("heading", { name: "Central de missões" })).toHaveFocus();
-  click("Configurar missão");
-  expect(screen.getByRole("heading", { name: "Configure sua jornada" })).toBeVisible();
   expect(saveGame).not.toHaveBeenCalled();
 });
