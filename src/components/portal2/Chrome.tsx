@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Menu, X, CircleUserRound, ArrowUpRight } from "lucide-react";
 import { Link, useLocation } from "@/lib/legacy-router";
 import { useAuth } from "@/lib/auth-context";
-import identity from "@/assets/leful-official-identity.png.asset.json";
+const identity = "/brand/leful-official-identity.png";
 
 const links: [string, string][] = [
   ["/", "Início"],
@@ -16,8 +16,8 @@ function Signature() {
   const [src, setSrc] = useState("/favicon.png");
   useEffect(() => {
     const img = new Image();
-    img.onload = () => setSrc(identity.url);
-    img.src = identity.url;
+    img.onload = () => setSrc(identity);
+    img.src = identity;
     return () => {
       img.onload = null;
     };

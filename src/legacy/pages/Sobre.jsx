@@ -13,7 +13,7 @@ import {
 } from '@/legacy/components/FlatIcons';
 import { Link } from '@/lib/legacy-router';
 import '../Styles/Sobre.css';
-import architectureAsset from '@/assets/leful-architecture.jpg.asset.json';
+const architectureAsset = "/brand/leful-architecture.jpg";
 
 export default function Sobre({ pageText = {} }) {
   // Tríade Estratégica do Fundador e Liderança Técnica
@@ -261,7 +261,7 @@ export default function Sobre({ pageText = {} }) {
           <div className="col-12 col-lg-5">
             <figure className="mb-0">
               <BrandImage
-                src={architectureAsset.url}
+                src={architectureAsset}
                 alt="Símbolo da LeFul Design House aplicado em parede de concreto com grafismos de circuito"
                 className="img-fluid rounded shadow"
                 style={{ aspectRatio: '4 / 5', objectFit: 'cover', width: '100%' }}

@@ -1,7 +1,7 @@
 import { Link } from '@/lib/legacy-router';
 import type { MouseEvent } from 'react';
 import '../Styles/global.css';
-import identityAsset from '@/assets/leful-official-identity.png.asset.json';
+const identityAsset = "/brand/leful-official-identity.png";
 
 function HeroCard() {
   return (
@@ -301,7 +301,7 @@ function Home({ pageText = {} }: { pageText?: Record<string, string> }) {
               minWidth: '250px'
             }}>
               <img
-                src={identityAsset.url}
+                src={identityAsset}
                 width="1227"
                 height="1227"
                 alt="Identidade Visual da LeFul Design House"

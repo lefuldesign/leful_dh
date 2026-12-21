@@ -1,14 +1,14 @@
 import { useState, type ReactNode } from 'react';
 import { Link } from '@tanstack/react-router';
 import { ArrowRight, BookOpen, Check, Copy, Layers, Triangle, Users, Video } from 'lucide-react';
-import identity from '@/assets/leful-official-identity.png.asset.json';
-import stationery from '@/assets/leful-papelaria.png.asset.json';
-import signage from '@/assets/leful-sinalizacao.png.asset.json';
-import studio from '@/assets/leful-estudio-referencia.png.asset.json';
-import concept from '@/assets/leful-peca-conceito-codigo.jpg.asset.json';
-import architecture from '@/assets/leful-peca-arquitetura.jpg.asset.json';
-import system from '@/assets/leful-peca-sistema.jpg.asset.json';
-import bespoke from '@/assets/leful-peca-sob-medida.jpg.asset.json';
+const identity = "/brand/leful-official-identity.png";
+const stationery = "/brand/leful-papelaria.png";
+const signage = "/brand/leful-sinalizacao.png";
+const studio = "/brand/leful-estudio-referencia.png";
+const concept = "/brand/leful-peca-conceito-codigo.jpg";
+const architecture = "/brand/leful-peca-arquitetura.jpg";
+const system = "/brand/leful-peca-sistema.jpg";
+const bespoke = "/brand/leful-peca-sob-medida.jpg";
 import { BrandImage } from '@/legacy/components/BrandImage';
 
 const palette = [
@@ -95,10 +95,10 @@ export default function BrandFoundations({ kind = 'identity', publicView = false
       <Chapter id="aplicacoes" number="05" title="A mesma marca, em diferentes escalas.">
         <div className="lf-brand-applications">{[[stationery,'Papelaria','Diagonal azul, respiro e estrutura grafite.'],[signage,'Sinalização','Planos direcionais e leitura à distância.'],[studio,'Ambiente conceitual','Apoio quente, materialidade e presença da marca.']].map(([a,t,d]) => {
           const asset = a as typeof stationery;
-          return <figure key={String(t)}><BrandImage src={asset.url} alt={String(t)} width={1920} height={1080} loading="lazy" /><figcaption><h3>{String(t)}</h3><p>{String(d)}</p></figcaption></figure>;
+          return <figure key={String(t)}><BrandImage src={asset} alt={String(t)} width={1920} height={1080} loading="lazy" /><figcaption><h3>{String(t)}</h3><p>{String(d)}</p></figcaption></figure>;
         })}</div>
         <p className="lf-brand-small">Imagens enviadas pelo proprietário, usadas como referências conceituais; não comprovam sede, evento realizado ou material produzido.</p>
-        <details className="lf-brand-reference-details"><summary>Ver as quatro peças digitais de referência</summary><div className="lf-brand-reference-grid">{[[concept,'Do conceito ao código'],[architecture,'Arquitetura e acessibilidade'],[system,'Diagrama de sistema'],[bespoke,'Projetos sob medida']].map(([a,t])=><figure key={String(t)}><BrandImage src={(a as typeof concept).url} alt={String(t)} width={895} height={1120} loading="lazy" /><figcaption>{String(t)}</figcaption></figure>)}</div><p className="lf-brand-small">Textos, domínios e selos destas peças não são adotados automaticamente. Menções a “100% compliant”, AAA ou normas exigem auditoria própria antes de qualquer afirmação pública.</p></details>
+        <details className="lf-brand-reference-details"><summary>Ver as quatro peças digitais de referência</summary><div className="lf-brand-reference-grid">{[[concept,'Do conceito ao código'],[architecture,'Arquitetura e acessibilidade'],[system,'Diagrama de sistema'],[bespoke,'Projetos sob medida']].map(([a,t])=><figure key={String(t)}><BrandImage src={(a as typeof concept)} alt={String(t)} width={895} height={1120} loading="lazy" /><figcaption>{String(t)}</figcaption></figure>)}</div><p className="lf-brand-small">Textos, domínios e selos destas peças não são adotados automaticamente. Menções a “100% compliant”, AAA ou normas exigem auditoria própria antes de qualquer afirmação pública.</p></details>
       </Chapter>
       {isSystem ? <Chapter id="componentes" number="06" title="Interfaces com assinatura, sem excesso.">
         <p>Mesma linguagem para ações, fichas abertas e informação editorial. Uma caixa só se justifica quando reúne controles ou diferencia um estado — não para cercar todo conteúdo.</p>
@@ -108,7 +108,7 @@ export default function BrandFoundations({ kind = 'identity', publicView = false
         <div className="lf-brand-code-header"><h3>Variáveis reutilizáveis</h3><button className="lf-brand-button lf-brand-button-outline" type="button" onClick={copyTokens}>{copied ? <Check size={16} aria-hidden="true" /> : <Copy size={16} aria-hidden="true" />}{copied ? 'Variáveis copiadas' : 'Copiar variáveis'}</button></div><pre className="lf-brand-code"><code>{tokenCode}</code></pre><p role="status">{copyError ? 'Não foi possível copiar automaticamente. Selecione o código acima.' : copied ? 'Variáveis copiadas para a área de transferência.' : ''}</p>
         <pre className="lf-brand-code"><code>{'<section className="lf-brand-blueprint lf-brand-dark">…</section>\n<div className="lf-brand-dots" aria-hidden="true" />\n<div className="lf-brand-grain" aria-hidden="true" />\n<span className="lf-brand-underline">Ideia principal</span>'}</code></pre>
       </Chapter> : <Chapter id="marca" number="06" title="A marca é um original, não uma aproximação.">
-        <div className="lf-brand-logo-grid"><div className="lf-brand-logo-space"><BrandImage src={identity.url} alt="Identidade visual oficial LeFul" width={240} height={240} loading="lazy" /></div><div><h3>Preservar a assinatura oficial.</h3><p>Usar o arquivo oficial, sem redesenhar a casa, alterar proporções, girar o símbolo ou recolorir os planos. Grafismos derivados não substituem a marca.</p><a href={identity.url} target="_blank" rel="noreferrer" className="lf-brand-button lf-brand-button-outline">Abrir arquivo oficial <ArrowRight size={18} aria-hidden="true" /></a></div></div>
+        <div className="lf-brand-logo-grid"><div className="lf-brand-logo-space"><BrandImage src={identity} alt="Identidade visual oficial LeFul" width={240} height={240} loading="lazy" /></div><div><h3>Preservar a assinatura oficial.</h3><p>Usar o arquivo oficial, sem redesenhar a casa, alterar proporções, girar o símbolo ou recolorir os planos. Grafismos derivados não substituem a marca.</p><a href={identity} target="_blank" rel="noreferrer" className="lf-brand-button lf-brand-button-outline">Abrir arquivo oficial <ArrowRight size={18} aria-hidden="true" /></a></div></div>
         <p className="lf-brand-callout"><strong>Recomendações provisórias:</strong> respiro mínimo de metade da altura do símbolo; símbolo com ao menos 32 px no digital e 10 mm no impresso. Validar com o arquivo original e prova de impressão; estas medidas não foram extraídas de um manual técnico oficial.</p><p>Não inventar versão negativa. Sobre fundo escuro, usar a versão oficial apropriada ou uma área clara de proteção. Nunca aplicar brilho, efeitos tridimensionais ou distorção.</p>
       </Chapter>}
       <Chapter id="estrategia" number="07" title="Uniformizar a linguagem, não as páginas.">
