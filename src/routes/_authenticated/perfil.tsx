@@ -4,6 +4,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 
 import { useAuth } from "@/lib/auth-context";
+import { supabase } from "@/integrations/supabase/client";
 import { profileQueryOptions, updateMyProfile } from "@/lib/profile.functions";
 import { validateProfileInput } from "@/lib/profile-validation";
 
@@ -12,9 +13,9 @@ export const Route = createFileRoute("/_authenticated/perfil")({
   head: () => ({
     meta: [
       { title: "Meu perfil | LeFul" },
-      { name: "description", content: "Gerencie seu nome e foto de perfil na sua conta LeFul." },
+      { name: "description", content: "Gerencie seu nome, foto e senha na sua conta LeFul." },
       { property: "og:title", content: "Meu perfil | LeFul" },
-      { property: "og:description", content: "Gerencie seu nome e foto de perfil na sua conta LeFul." },
+      { property: "og:description", content: "Gerencie seu nome, foto e senha na sua conta LeFul." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex, nofollow" },
@@ -22,6 +23,13 @@ export const Route = createFileRoute("/_authenticated/perfil")({
   }),
   component: ProfilePage,
 });
+
+function validateNewPassword(password: string, confirmation: string) {
+  if (password.length < 8) return "A nova senha deve ter pelo menos 8 caracteres.";
+  if (!/\d/.test(password)) return "A nova senha deve conter pelo menos um número.";
+  if (password !== confirmation) return "As senhas não coincidem.";
+  return "";
+}
 
 function ProfilePage() {
   const { user } = useAuth();
@@ -33,6 +41,12 @@ function ProfilePage() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+
+  const [password, setPassword] = useState("");
+  const [confirmation, setConfirmation] = useState("");
+  const [savingPassword, setSavingPassword] = useState(false);
+  const [passwordError, setPasswordError] = useState("");
+  const [passwordSuccess, setPasswordSuccess] = useState(false);
 
   const initials = fullName.trim().split(/\s+/).slice(0, 2).map((part) => part[0]).join("").toUpperCase() || "LF";
 
@@ -58,6 +72,31 @@ function ProfilePage() {
     } finally {
       setSaving(false);
     }
+  }
+
+  async function handlePasswordSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setPasswordError("");
+    setPasswordSuccess(false);
+
+    const validationError = validateNewPassword(password, confirmation);
+    if (validationError) {
+      setPasswordError(validationError);
+      return;
+    }
+
+    setSavingPassword(true);
+    const { error: updateError } = await supabase.auth.updateUser({ password });
+    setSavingPassword(false);
+
+    if (updateError) {
+      setPasswordError("Não foi possível alterar a senha. Recarregue a página e tente novamente.");
+      return;
+    }
+
+    setPassword("");
+    setConfirmation("");
+    setPasswordSuccess(true);
   }
 
   return (
@@ -99,6 +138,52 @@ function ProfilePage() {
                   {success && <div className="alert alert-success" role="status"><strong>Sucesso:</strong> seu perfil foi atualizado.</div>}
 
                   <button type="submit" className="btn btn-primary btn-lg" disabled={saving}>{saving ? "Salvando..." : "Salvar alterações"}</button>
+                </form>
+              </div>
+            </section>
+
+            <section className="card border-0 shadow-lg lf-auth-card mt-4" aria-labelledby="password-title">
+              <div className="card-body p-4 p-md-5">
+                <span className="lf-badge lf-badge-blue mb-3">Segurança</span>
+                <h2 id="password-title" className="h3 fw-bold mt-3">Alterar senha</h2>
+                <p className="text-muted">Defina uma nova senha para entrar na área restrita. Use pelo menos 8 caracteres e um número.</p>
+
+                <form onSubmit={handlePasswordSubmit} noValidate>
+                  <div className="mb-3">
+                    <label htmlFor="new-password" className="form-label fw-semibold">Nova senha</label>
+                    <input
+                      id="new-password"
+                      type="password"
+                      className="form-control form-control-lg"
+                      value={password}
+                      onChange={(event) => setPassword(event.target.value)}
+                      autoComplete="new-password"
+                      required
+                      minLength={8}
+                      aria-describedby="new-password-help"
+                    />
+                    <div id="new-password-help" className="form-text">Mínimo de 8 caracteres, com pelo menos um número.</div>
+                  </div>
+                  <div className="mb-4">
+                    <label htmlFor="confirm-password" className="form-label fw-semibold">Repita a nova senha</label>
+                    <input
+                      id="confirm-password"
+                      type="password"
+                      className="form-control form-control-lg"
+                      value={confirmation}
+                      onChange={(event) => setConfirmation(event.target.value)}
+                      autoComplete="new-password"
+                      required
+                      minLength={8}
+                    />
+                  </div>
+
+                  {passwordError && <div className="alert alert-danger" role="alert"><strong>Erro:</strong> {passwordError}</div>}
+                  {passwordSuccess && <div className="alert alert-success" role="status"><strong>Senha atualizada:</strong> sua nova senha já está valendo.</div>}
+
+                  <button type="submit" className="btn btn-primary btn-lg" disabled={savingPassword || !password || !confirmation}>
+                    {savingPassword ? "Salvando..." : "Salvar nova senha"}
+                  </button>
                 </form>
               </div>
             </section>
