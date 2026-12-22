@@ -80,3 +80,7 @@
 
 ## Imagens estáticas da marca
 - [x] Eliminar importações de asset.json; servir originais em public/brand e atualizar fundos sem mudar o visual. Manual e login conferidos no navegador; 170 testes passaram.
+
+## Apresentação institucional completa
+- [x] Preparar e salvar 18 slides editáveis com posicionamento, três frentes, método, projetos, Academy, liderança, identidade e contato, sem métricas ou certificações inventadas.
+- [x] Conferir abertura, navegação, imagens e leitura dos 18 slides no painel administrativo; retorno ao editor e persistência após recarregar verificados.
