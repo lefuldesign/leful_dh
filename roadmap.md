@@ -84,3 +84,8 @@
 ## Apresentação institucional completa
 - [x] Preparar e salvar 18 slides editáveis com posicionamento, três frentes, método, projetos, Academy, liderança, identidade e contato, sem métricas ou certificações inventadas.
 - [x] Conferir abertura, navegação, imagens e leitura dos 18 slides no painel administrativo; retorno ao editor e persistência após recarregar verificados.
+
+## Curso Design Inclusivo e Experiência do Usuário
+- [ ] Produzir o programa de 56 horas, aulas textuais, atividades práticas e questionários baseados no livro e no manifesto UX.
+- [ ] Salvar no gerenciador de cursos e disponibilizar apresentação e páginas de unidades pela Academy.
+- [ ] Verificar conteúdos, questionários, navegação entre unidades e permanência após recarregar.
