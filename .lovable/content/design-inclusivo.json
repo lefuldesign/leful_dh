@@ -1,0 +1,835 @@
+{
+  "course": {
+    "id": "38d81ea2-0f5b-461c-8071-2f3c6e773131",
+    "slug": "design-inclusivo-e-experiencia-do-usuario",
+    "title": "Design Inclusivo e Experiência do Usuário",
+    "subtitle": "Da acessibilidade como porta de entrada à decisão de projeto",
+    "description": "Um percurso de 56 horas em sete unidades para designers, profissionais de tecnologia, educadores e estudantes. Baseado no manuscrito Educação e inclusão digital: ecossistema para experiência de uso, de Renan de Paula Binda, e no volume Towards a UX Manifesto (2007), com referências complementares oficiais do W3C, CAST e Microsoft Inclusive Design. Estude fundamentos, UX, as cinco dimensões, instrumentos, normas, escuta situada e mediação inteligente. Primeira edição textual para consulta e estudo: 21 aulas de leitura, sete questionários formativos e 14 enunciados de prática, incluindo projeto integrador. Distribuição pedagógica proposta: oito horas por unidade (duas de leitura, duas de exercícios orientados, três de prática/projeto e uma de revisão e autoavaliação). As horas representam dedicação planejada, não duração de vídeos. Não há nesta edição vídeos, tutoria, entrega automática de atividades ou promessa de certificação. Exemplos criados para o curso são identificados como didáticos. O livro mantém sua condição de manuscrito em preparação editorial; os arquivos originais não são disponibilizados para download.",
+    "cover_url": "/brand/leful-technological-geometry.png",
+    "hours": 56,
+    "authors": "Renan de Paula Binda · livro-base e autoria de referência",
+    "institution": "LeFul Academy",
+    "accessibility": [
+      "Aulas em HTML com títulos, listas e referências textuais",
+      "Leitura sem dependência de imagens, vídeos ou áudios",
+      "Questionários formativos com alternativas textuais"
+    ],
+    "published": true,
+    "position": 20
+  },
+  "units": [
+    {
+      "id": "e50ee537-9309-4ae0-9b42-4401840e09c2",
+      "course_id": "38d81ea2-0f5b-461c-8071-2f3c6e773131",
+      "slug": "fundamentos-do-design-inclusivo",
+      "title": "Fundamentos do Design Inclusivo",
+      "subtitle": "Quem usa, o que pretende e em que condições",
+      "description": "Comece pela pergunta que organiza o livro: consigo terminar o que vim fazer aqui? Examine a relação entre pessoa, recurso e ambiente antes de escolher uma solução. Planejamento: 8 horas de dedicação, incluindo leituras, exercícios, prática e revisão. As atividades são enunciados para registro pessoal e discussão; não há envio ou correção automática.",
+      "duration": "8 horas",
+      "lesson_count": 4,
+      "topics": [
+        "Design, tecnologia e educação",
+        "Concepção relacional de deficiência",
+        "Cinco níveis de inclusão digital",
+        "Mídias e formatos alternativos",
+        "Desenho Universal para a Aprendizagem"
+      ],
+      "objectives": [
+        "Formular as três perguntas de projeto: quem, que tarefa e em que condições",
+        "Distinguir acesso tecnológico, acessibilidade, possibilidade de uso, participação e experiência",
+        "Relacionar mídias e alternativas de acesso sem presumir necessidades de um grupo"
+      ],
+      "activities": [
+        {
+          "title": "Mapa de acesso e participação",
+          "description": "Escolha um recurso digital e uma tarefa. Descreva a pessoa, seus meios de interação, o objetivo e o contexto. Identifique em qual nível de inclusão a primeira dificuldade aparece. Separe observações de suposições.",
+          "type": "Prática de estudo · registro pessoal",
+          "points": 0,
+          "deadline": "Sem prazo fixo"
+        },
+        {
+          "title": "Revisão de um recurso educacional",
+          "description": "Inventarie textos, imagens, áudios, vídeos e interações de uma aula. Para cada mídia, registre o significado a comunicar, o canal exigido e uma alternativa equivalente. Justifique a alternativa em função do conteúdo, não apenas do formato.",
+          "type": "Prática de estudo · registro pessoal",
+          "points": 0,
+          "deadline": "Sem prazo fixo"
+        }
+      ],
+      "position": 10
+    },
+    {
+      "id": "49d1851a-8ae0-4f16-9c70-683033763b81",
+      "course_id": "38d81ea2-0f5b-461c-8071-2f3c6e773131",
+      "slug": "ux-e-o-manifesto",
+      "title": "UX e o manifesto de 2007",
+      "subtitle": "Significado, objetivos e experiência ao longo do tempo",
+      "description": "Leia a experiência como um fenômeno situado. O volume Towards a UX Manifesto reúne perspectivas, divergências e propostas para a pesquisa; não é uma norma nem um consenso final. Planejamento: 8 horas de dedicação, incluindo leituras, exercícios, prática e revisão. As atividades são enunciados para registro pessoal e discussão; não há envio ou correção automática.",
+      "duration": "8 horas",
+      "lesson_count": 4,
+      "topics": [
+        "Princípios, políticas e planos",
+        "Modelo hedônico-pragmático",
+        "Qualidades instrumentais e não instrumentais",
+        "Fios da experiência",
+        "Experiência esperada, vivida e lembrada",
+        "Acessibilidade no debate de UX"
+      ],
+      "objectives": [
+        "Distinguir objetivos de fazer e de ser no modelo hedônico-pragmático",
+        "Reconhecer as dimensões instrumentais, emocionais e de significado",
+        "Explicar os três eixos do workshop e a lacuna de acessibilidade apontada pelo livro"
+      ],
+      "activities": [
+        {
+          "title": "Diário de experiência",
+          "description": "Escolha uma experiência digital e descreva expectativa, interação e lembrança. Identifique um objetivo de fazer e um de ser. Registre o que observou e o que precisaria perguntar à pessoa.",
+          "type": "Prática de estudo · registro pessoal",
+          "points": 0,
+          "deadline": "Sem prazo fixo"
+        },
+        {
+          "title": "Comparação de modelos",
+          "description": "Releia um mesmo incidente com Hassenzahl, Roto e os fios de Wright e colegas. Indique o que cada perspectiva revela e o que deixa de explicar. Não converta as categorias em uma nota única.",
+          "type": "Prática de estudo · registro pessoal",
+          "points": 0,
+          "deadline": "Sem prazo fixo"
+        }
+      ],
+      "position": 20
+    },
+    {
+      "id": "208e0096-396b-4622-987d-f25e0cfa798b",
+      "course_id": "38d81ea2-0f5b-461c-8071-2f3c6e773131",
+      "slug": "modelo-para-experiencia-inclusiva",
+      "title": "Modelo para Experiência Inclusiva",
+      "subtitle": "Cinco dimensões, uma experiência situada",
+      "description": "Conheça a origem do modelo na tese de 2023, suas reformulações no livro e os limites das evidências. Use as dimensões para organizar perguntas, não para produzir uma pontuação artificial. Planejamento: 8 horas de dedicação, incluindo leituras, exercícios, prática e revisão. As atividades são enunciados para registro pessoal e discussão; não há envio ou correção automática.",
+      "duration": "8 horas",
+      "lesson_count": 4,
+      "topics": [
+        "Origem e escopo do modelo",
+        "Acessibilidade como condição de entrada",
+        "Equivalência de realização",
+        "Emoção, valor e dignidade",
+        "Espiral e não compensação",
+        "Limites de validação"
+      ],
+      "objectives": [
+        "Distinguir Acessibilidade, Usabilidade, Funcionalidade, Emoção e Valor",
+        "Explicar condição de entrada, interdependência e não compensação",
+        "Separar avaliação por especialistas de efeitos educacionais ainda não medidos"
+      ],
+      "activities": [
+        {
+          "title": "Cinco perguntas a um recurso",
+          "description": "Examine o recurso escolhido e escreva uma pergunta por dimensão. Registre barreiras observáveis e perguntas que dependem de escuta. Uma barreira pode afetar mais de uma dimensão.",
+          "type": "Prática de estudo · registro pessoal",
+          "points": 0,
+          "deadline": "Sem prazo fixo"
+        },
+        {
+          "title": "Mapa de proveniência",
+          "description": "Separe afirmações em: elementos da tese, releituras do livro e hipóteses para pesquisa. Explique por que a avaliação de especialistas não autoriza afirmar eficácia educacional.",
+          "type": "Prática de estudo · registro pessoal",
+          "points": 0,
+          "deadline": "Sem prazo fixo"
+        }
+      ],
+      "position": 30
+    },
+    {
+      "id": "0282f90e-f3ba-47a3-a73b-91e4835dc3f8",
+      "course_id": "38d81ea2-0f5b-461c-8071-2f3c6e773131",
+      "slug": "instrumentos-e-cadeia-analitica",
+      "title": "Instrumentos e cadeia analítica",
+      "subtitle": "Da barreira à intervenção justificada",
+      "description": "Organize critérios, pessoas, tarefas e decisões com cartas, personas e situações-problema. Registre a procedência das evidências e mantenha a participação direta de quem vive a interação. Planejamento: 8 horas de dedicação, incluindo leituras, exercícios, prática e revisão. As atividades são enunciados para registro pessoal e discussão; não há envio ou correção automática.",
+      "duration": "8 horas",
+      "lesson_count": 4,
+      "topics": [
+        "Cartas de identificação e de orientação",
+        "Personas e procedência",
+        "Situações-problema",
+        "Cadeia analítica",
+        "Board e memória de decisões",
+        "Reteste"
+      ],
+      "objectives": [
+        "Redigir uma situação-problema sem antecipar a solução",
+        "Aplicar barreira, tarefa, experiência e decisão de projeto",
+        "Distinguir observação, relato e hipótese em um registro reproduzível"
+      ],
+      "activities": [
+        {
+          "title": "Situação-problema e persona",
+          "description": "Escreva quem age, o objetivo, o ambiente, o obstáculo e a consequência. Se criar uma persona hipotética, rotule-a explicitamente e liste quais dados faltam para fundamentá-la.",
+          "type": "Prática de estudo · registro pessoal",
+          "points": 0,
+          "deadline": "Sem prazo fixo"
+        },
+        {
+          "title": "Registro de decisão e reteste",
+          "description": "Complete: barreira observada; tarefa; evidência; consequência relatada ou a investigar; dimensão; intervenção proposta; critério de aceitação; responsável; data prevista de reteste. Não invente uma entrevista.",
+          "type": "Prática de estudo · registro pessoal",
+          "points": 0,
+          "deadline": "Sem prazo fixo"
+        }
+      ],
+      "position": 40
+    },
+    {
+      "id": "4d311318-594b-40e0-91f3-eb3b8727fb01",
+      "course_id": "38d81ea2-0f5b-461c-8071-2f3c6e773131",
+      "slug": "normas-testes-e-diagnostico",
+      "title": "Normas, testes e diagnóstico",
+      "subtitle": "LBI, NBR 17225 e WCAG 2.2 no projeto",
+      "description": "Separe direitos, requisitos técnicos e interpretação da experiência. Aprenda a classificar achados e planejar verificações sem confundir uma lista preenchida com conformidade integral. Planejamento: 8 horas de dedicação, incluindo leituras, exercícios, prática e revisão. As atividades são enunciados para registro pessoal e discussão; não há envio ou correção automática.",
+      "duration": "8 horas",
+      "lesson_count": 4,
+      "topics": [
+        "Lei Brasileira de Inclusão",
+        "ABNT NBR 17225:2025",
+        "WCAG 2.2 e níveis A, AA e AAA",
+        "Critérios 2.5.7 e 3.3.7",
+        "Categorias de diagnóstico",
+        "Indicadores e priorização"
+      ],
+      "objectives": [
+        "Diferenciar lei, norma técnica e recomendação internacional",
+        "Relacionar critérios a tarefas e procedimentos de teste",
+        "Classificar achados e priorizar sem compensar barreiras por percentuais"
+      ],
+      "activities": [
+        {
+          "title": "Plano de verificação",
+          "description": "Escolha um processo completo. Registre escopo, dispositivo, navegador, modos de interação, critérios pertinentes e resultado esperado. Inclua inspeção manual e verifique as condições e exceções no texto integral.",
+          "type": "Prática de estudo · registro pessoal",
+          "points": 0,
+          "deadline": "Sem prazo fixo"
+        },
+        {
+          "title": "Relatório de três achados",
+          "description": "Documente três achados com evidência e classificação. Justifique prioridade por bloqueio de tarefa, frequência e alcance, esforço e responsabilidade. Proponha reteste. Uma classificação pode mudar com novas evidências.",
+          "type": "Prática de estudo · registro pessoal",
+          "points": 0,
+          "deadline": "Sem prazo fixo"
+        }
+      ],
+      "position": 50
+    },
+    {
+      "id": "4cbd07fc-7d4d-4edc-998a-5e81e88912d6",
+      "course_id": "38d81ea2-0f5b-461c-8071-2f3c6e773131",
+      "slug": "formacao-e-escuta-situada",
+      "title": "Formação e escuta situada",
+      "subtitle": "Aprender a decidir com responsabilidade",
+      "description": "Passe da identificação de critérios à justificativa das escolhas. A prática formativa deve preservar a autoria de quem vive a interação e distinguir análise técnica de simulação de deficiência. Planejamento: 8 horas de dedicação, incluindo leituras, exercícios, prática e revisão. As atividades são enunciados para registro pessoal e discussão; não há envio ou correção automática.",
+      "duration": "8 horas",
+      "lesson_count": 4,
+      "topics": [
+        "Preferida por quem?",
+        "Informar e projetar",
+        "Conhecimento tácito e explícito",
+        "Jogos sérios e missão de auditoria",
+        "Limites de simulação",
+        "Participação e coautoria"
+      ],
+      "objectives": [
+        "Distinguir informar de projetar",
+        "Formular decisões como hipóteses de intervenção retestáveis",
+        "Explicar limites da simulação e planejar participação sem estereótipos"
+      ],
+      "activities": [
+        {
+          "title": "Roteiro de escuta",
+          "description": "Planeje uma conversa sobre uma tarefa: objetivo, meios de interação, dificuldades, estratégias e mudanças desejadas. Explique a finalidade e respeite a decisão de não compartilhar. Planejamento não equivale a entrevista realizada.",
+          "type": "Prática de estudo · registro pessoal",
+          "points": 0,
+          "deadline": "Sem prazo fixo"
+        },
+        {
+          "title": "Oficina de decisão",
+          "description": "Use um cenário hipotético explicitamente rotulado. Compare duas intervenções, justifique a escolhida, indique riscos e critérios de reteste. Distingua aquilo que o exercício ensina daquilo que só uma participação real poderá mostrar.",
+          "type": "Prática de estudo · registro pessoal",
+          "points": 0,
+          "deadline": "Sem prazo fixo"
+        }
+      ],
+      "position": 60
+    },
+    {
+      "id": "d69cda61-7f3b-4e65-b6fe-4b190eb768ac",
+      "course_id": "38d81ea2-0f5b-461c-8071-2f3c6e773131",
+      "slug": "mediacao-inteligente-e-projeto-integrador",
+      "title": "Mediação inteligente e projeto integrador",
+      "subtitle": "Novos intermediários, responsabilidade humana",
+      "description": "Discuta tecnologia assistiva, sistemas inteligentes e web agêntica como possibilidades e hipóteses. Finalize com um registro de projeto que torne fontes, evidências, decisões e limites auditáveis. Planejamento: 8 horas de dedicação, incluindo leituras, exercícios, prática e revisão. As atividades são enunciados para registro pessoal e discussão; não há envio ou correção automática.",
+      "duration": "8 horas",
+      "lesson_count": 4,
+      "topics": [
+        "Tecnologia assistiva e IA",
+        "Sistemas Inteligentes de Mediação",
+        "CoIn como protótipo descrito no livro",
+        "Duplo ciclo de exclusão",
+        "Governança e supervisão",
+        "Projeto integrador"
+      ],
+      "objectives": [
+        "Distinguir assistência, automação, mediação e agência",
+        "Reconhecer a hipótese do duplo ciclo de exclusão e seus limites",
+        "Apresentar uma intervenção com evidências, governança e plano de reteste"
+      ],
+      "activities": [
+        {
+          "title": "Análise crítica de uma recomendação",
+          "description": "Escolha uma recomendação de ferramenta ou formule uma recomendação hipotética. Verifique fonte, contexto, limitações e critério. Indique o que requer confirmação humana. Não envie dados pessoais ou material confidencial a serviços externos.",
+          "type": "Prática de estudo · registro pessoal",
+          "points": 0,
+          "deadline": "Sem prazo fixo"
+        },
+        {
+          "title": "Projeto integrador: da barreira ao reteste",
+          "description": "Reúna situação-problema, persona e procedência, cinco dimensões, diagnóstico, prioridade, duas alternativas, decisão, critério de aceitação, responsável e plano de reteste. Acrescente limites e questões de pesquisa. Produza relatório e roteiro de apresentação. Não declare certificação nem testes não realizados.",
+          "type": "Prática de estudo · registro pessoal",
+          "points": 0,
+          "deadline": "Sem prazo fixo"
+        }
+      ],
+      "position": 70
+    }
+  ],
+  "lessons": [
+    {
+      "id": "1020764a-e991-4edd-805d-1175203f43aa",
+      "unit_id": "e50ee537-9309-4ae0-9b42-4401840e09c2",
+      "kind": "text",
+      "title": "A pergunta de quem usa",
+      "description": "Um recurso pode funcionar na tela e ainda impedir alguém de concluir uma tarefa. O ponto de partida não é o componente, mas a situação de uso.",
+      "duration": "Leitura e reflexão",
+      "media_url": "",
+      "body": "<h4>A pergunta de quem usa</h4><p>Um recurso pode funcionar na tela e ainda impedir alguém de concluir uma tarefa. O ponto de partida não é o componente, mas a situação de uso.</p><h4>Conceitos para orientar o projeto</h4><ul><li>Quem está tentando aprender ou ensinar? A categoria de público não substitui conhecer estratégias e preferências.</li><li>Que tarefa a pessoa pretende cumprir? Ler um enunciado não é o mesmo que concluir uma avaliação.</li><li>Em que condições ela tenta? Dispositivo, língua, tempo, ambiente e apoios integram a análise.</li><li>Design, tecnologia e educação tomam decisões distintas sobre o mesmo recurso. A articulação precisa acontecer antes dos testes finais.</li></ul><h4>Diálogo com o livro-base</h4><p><strong>Leitura do manuscrito · seção 1.1</strong></p><blockquote><p>Em 2024, lecionei Design da Informação no Instituto Federal de Santa Catarina, Campus Palhoça Bilíngue, para turmas com estudantes surdos e neurodivergentes. Eu pesquisava acessibilidade havia anos e, ainda assim, cometi erros pequenos nas primeiras semanas. Os slides que eu preparava não atendiam plenamente às necessidades de estudantes ouvintes, surdos e neurodivergentes, e o ritmo da minha fala dificultava o trabalho da interpretação em Libras, que acompanhava a exposição. Numa turma de estudantes surdos, ao ensinar ergonomia, encontrei termos técnicos sem sinal estabelecido, e conceitos que eu julgava simples exigiram uma sequência de exemplos até que fizessem sentido. A turma concluiu a disciplina com bom desempenho.</p><p>Esses episódios não decorreram de defeitos técnicos no sentido estrito. Os slides abriam, a aula acontecia, a interpretação estava presente. As barreiras estavam em decisões pedagógicas e comunicacionais: o formato do material, o ritmo da exposição, a escolha de ensinar um vocabulário técnico sem lhe dar contexto. Eu havia preparado a aula como de costume, supondo que o conteúdo chegaria a quem o procurasse. O relato é uma experiência de ensino e ilustra o problema conceitual deste livro, sem constituir evidência de eficácia de qualquer método.</p></blockquote><p><strong>Leitura do manuscrito · seção 1.5</strong></p><blockquote><p>A incompatibilidade entre o recurso e as necessidades da pessoa raramente decorre de uma única decisão. Ela nasce de decisões tomadas em momentos diferentes e por pessoas diferentes: quem define como a informação se organiza e por qual canal chega, quem constrói a estrutura que a mantém e quem decide o que dizer, em que ritmo e com que vocabulário. Este livro trata essas decisões como obra de três campos que atuam sobre o mesmo problema.</p><p>O design, na formulação clássica de Simon (1996), consiste em conceber cursos de ação que transformem situações existentes em situações preferidas, e a definição traz consigo uma pergunta: preferidas por quem? No projeto, definem-se a hierarquia da informação, o modo de comunicar um erro, o tempo de resposta e o canal de cada conceito, e cada escolha afeta as possibilidades de participação. A tecnologia constrói o que o design decide e fornece a infraestrutura da experiência, como marcação semântica, leitores de tela e plataformas de ensino, e amplia o alcance da análise ao inspecionar muitas páginas em pouco tempo. A educação forma as pessoas que decidem e dá sentido ao que se projeta. Ela é também o contexto em que os RDA são usados, com suas turmas, prazos e avaliações.</p></blockquote><h4>Aplicação e reflexão</h4><p>Retome a cena composta que abre o livro: a estudante usa leitor de tela, encontra um botão anunciado apenas como “botão” e não sabe se enviou a prova. Escreva a tarefa e o resultado esperado sem propor uma correção ainda. O cenário é ilustrativo, não resultado de pesquisa.</p><h4>Referências e procedência</h4><p>BINDA, Renan de Paula. Educação e inclusão digital: ecossistema para experiência de uso. Manuscrito fornecido pelo autor, 2026. Referência editorial provisória; trechos citados preservam a voz do autor.</p>",
+      "quiz": [],
+      "position": 10
+    },
+    {
+      "id": "8a95e5fa-3daf-49f7-ad26-6edc4d52954d",
+      "unit_id": "e50ee537-9309-4ae0-9b42-4401840e09c2",
+      "kind": "text",
+      "title": "A deficiência como relação e a diversidade como recurso",
+      "description": "A pergunta muda de “o que esse grupo não consegue fazer?” para “o que esta interface exige e quais caminhos ela oferece?”.",
+      "duration": "Leitura e reflexão",
+      "media_url": "",
+      "body": "<h4>A deficiência como relação e a diversidade como recurso</h4><p>A pergunta muda de “o que esse grupo não consegue fazer?” para “o que esta interface exige e quais caminhos ela oferece?”.</p><h4>Conceitos para orientar o projeto</h4><ul><li>A LBI descreve a deficiência em interação com barreiras, e não como explicação isolada para a exclusão.</li><li>A CIF considera fatores ambientais e pessoais na funcionalidade e na incapacidade. Projetar altera o ambiente.</li><li>A Microsoft organiza o design inclusivo em reconhecer exclusão, aprender com a diversidade e resolver para uma pessoa para estender a muitas. Essa extensão deve ser examinada, não presumida.</li><li>A categoria “pessoa com deficiência” é ampla: línguas, tecnologias assistivas e estratégias variam. Legenda em português não equivale a Libras para todas as pessoas surdas.</li></ul><h4>Diálogo com o livro-base</h4><p><strong>Leitura do manuscrito · seção 1.3</strong></p><blockquote><p>O ordenamento jurídico brasileiro adotou, a partir da Convenção sobre os Direitos das Pessoas com Deficiência, da ONU, aprovada pelo rito do art. 5º, § 3º, da Constituição e promulgada pelo Decreto nº 6.949/2009 (Brasil, 2009), uma definição relacional. A Lei Brasileira de Inclusão (Lei nº 13.146/2015) descreve a pessoa com deficiência como aquela que tem impedimento de longo prazo de natureza física, mental, intelectual ou sensorial, o qual, em interação com uma ou mais barreiras, pode obstruir sua participação plena e efetiva na sociedade em igualdade de condições (Brasil, 2015, art. 2º). O artigo 3º lista os tipos de barreira, entre eles as comunicacionais e as tecnológicas, o que situa as barreiras digitais no mesmo campo de discussão das barreiras arquitetônicas.</p><p>A Classificação Internacional de Funcionalidade, Incapacidade e Saúde (CIF), da Organização Mundial da Saúde, parte do mesmo princípio. Funcionalidade e incapacidade resultam da interação entre uma condição de saúde e fatores contextuais, ambientais e pessoais (Organização Mundial da Saúde, 2003). Quem projeta um RDA altera um desses fatores, o ambiente. Quando decide publicar um gráfico apenas como imagem, sem alternativa acessível, a decisão pode restringir a participação e a autonomia de quem depende de outros meios para interpretar o gráfico.</p></blockquote><h4>Aplicação e reflexão</h4><p>Escolha uma exigência do recurso: enxergar uma cor, ouvir um aviso ou usar um mouse. Descreva qual informação ou ação depende dela. Proponha outro caminho e registre com quem seria necessário verificar sua adequação.</p><h4>Referências e procedência</h4><p>BINDA, Renan de Paula. Educação e inclusão digital: ecossistema para experiência de uso. Manuscrito fornecido pelo autor, 2026. Referência editorial provisória; trechos citados preservam a voz do autor. Complemento: Microsoft Inclusive Design e LBI, art. 2º.</p><p><a href=\"https://inclusive.microsoft.design/\">Microsoft Inclusive Design</a></p><p><a href=\"https://planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm\">Lei Brasileira de Inclusão · texto oficial</a></p>",
+      "quiz": [],
+      "position": 20
+    },
+    {
+      "id": "dd958f7e-7b64-47db-b4cb-9993de35604b",
+      "unit_id": "e50ee537-9309-4ae0-9b42-4401840e09c2",
+      "kind": "text",
+      "title": "Do acesso à experiência educacional",
+      "description": "A conexão é condição importante, mas não garante percepção, realização da tarefa, participação ou uma experiência educacional com sentido.",
+      "duration": "Leitura e reflexão",
+      "media_url": "",
+      "body": "<h4>Do acesso à experiência educacional</h4><p>A conexão é condição importante, mas não garante percepção, realização da tarefa, participação ou uma experiência educacional com sentido.</p><h4>Conceitos para orientar o projeto</h4><ul><li>O livro propõe cinco níveis: acesso tecnológico, acessibilidade, possibilidade de uso, participação e experiência educacional. Não os apresenta como classificação universal.</li><li>O DUA oferece múltiplos meios de engajamento, representação e ação e expressão. A edição 3.0 do CAST reforça a atenção a práticas de exclusão.</li><li>Texto pede estrutura; imagem pede alternativa pertinente; áudio pede transcrição; vídeo pode requerer legenda, audiodescrição e Libras conforme o conteúdo e o público.</li><li>Uma interação deve oferecer caminhos de operação que não confundam o conhecimento avaliado com uma habilidade motora dispensável à tarefa.</li></ul><h4>Diálogo com o livro-base</h4><p><strong>Leitura do manuscrito · seção 1.2</strong></p><blockquote><p>Durante muitos anos, falar em inclusão digital era falar em computador e conexão. A medida do sucesso era a quantidade de laboratórios instalados, de escolas conectadas, de pessoas que &quot;tinham acesso&quot;. Esses indicadores continuam relevantes para identificar desigualdades no país (Comitê Gestor da Internet no Brasil, 2026). Equipamento e conexão, contudo, constituem apenas a primeira condição de acesso a um curso on-line.</p><p>É útil distinguir cinco níveis, frequentemente reunidos sob o rótulo único de inclusão digital. O acesso tecnológico é a disponibilidade de equipamento, conexão e conta de uso. A acessibilidade do recurso é a possibilidade de perceber e operar o que está na tela ou no áudio com os meios que a pessoa usa. A possibilidade de uso é a de realizar as tarefas com esforço e tempo compatíveis com o estudo, o que depende da previsibilidade das telas, do ritmo e do apoio quando algo falha. A participação é a de perguntar, contribuir, entregar em formato próprio e ser avaliada em condições equivalentes. A experiência educacional é o conjunto do que a pessoa vive e aprende ao longo do percurso, com seu sentido e sua dignidade. Um recurso pode cumprir os primeiros níveis e falhar nos seguintes. A estudante que lê o enunciado, mas gasta um tempo desproporcional para encontrar o campo de resposta, consegue acessar o enunciado, mas encontra dificuldades de uso. A distinção é proposta de organização deste livro, em diálogo com estudos sobre desigualdade digital, sem constituir uma classificação consagrada na literatura (Dijk, 2005; Hargittai, 2002).</p></blockquote><p><strong>Leitura do manuscrito · seção 1.4</strong></p><blockquote><p>Quadro 1.1. Mídias, canais e formatos alternativos em recursos digitais de aprendizagem. Elaboração própria, a partir de Binda (2023).</p><p>A audiodescrição, por exemplo, não se limita a narrar o que aparece. Em uma aula de química, descrever a cor da solução pode ser irrelevante, e descrever que a cor mudou de incolor para azul no décimo segundo é o conteúdo da aula. Já a legenda, para cumprir seu papel, requer revisão, sincronia e identificação de quem fala. E a transcrição de uma videoaula que depende de gestos precisa registrar os movimentos que carregam sentido. Em todos esses casos, a identificação do que é relevante depende do conhecimento da disciplina e das necessidades de quem aprende, o que torna o docente parte do projeto de acessibilidade e não apenas destinatário dele.</p></blockquote><h4>Aplicação e reflexão</h4><p>Compare ler o enunciado, encontrar o campo de resposta e enviar o trabalho. Identifique o nível em que cada dificuldade ocorre. Para uma imagem da aula, escreva o que a pessoa precisa aprender antes de redigir a descrição.</p><h4>Referências e procedência</h4><p>BINDA, Renan de Paula. Educação e inclusão digital: ecossistema para experiência de uso. Manuscrito fornecido pelo autor, 2026. Referência editorial provisória; trechos citados preservam a voz do autor. Complemento: CAST, UDL Guidelines 3.0.</p><p><a href=\"https://udlguidelines.cast.org/\">CAST · Diretrizes do Desenho Universal para a Aprendizagem</a></p>",
+      "quiz": [],
+      "position": 30
+    },
+    {
+      "id": "97281581-c17f-4349-9633-38eb4d0bef86",
+      "unit_id": "e50ee537-9309-4ae0-9b42-4401840e09c2",
+      "kind": "quiz",
+      "title": "Autoavaliação · Fundamentos do Design Inclusivo",
+      "description": "Três questões para retomar os conceitos. O resultado orienta a revisão e não representa certificação. Consulte as aulas para compreender as respostas.",
+      "duration": "Revisão formativa",
+      "media_url": "",
+      "body": "",
+      "quiz": [
+        {
+          "question": "Quais são as três perguntas que orientam o projeto no livro?",
+          "options": [
+            "Quem usa, que tarefa pretende e em que condições tenta",
+            "Qual cor, qual fonte e qual ferramenta",
+            "Qual preço, qual prazo e qual tecnologia"
+          ],
+          "answer": 0
+        },
+        {
+          "question": "Na concepção relacional, a restrição à participação resulta:",
+          "options": [
+            "Somente do impedimento individual",
+            "Da interação entre a pessoa e as barreiras",
+            "Apenas da falta de conexão"
+          ],
+          "answer": 1
+        },
+        {
+          "question": "Uma pessoa lê o enunciado, mas leva tempo desproporcional para achar a resposta. Qual nível evidencia essa dificuldade?",
+          "options": [
+            "Acesso tecnológico",
+            "Possibilidade de uso",
+            "Nenhum, pois ela lê"
+          ],
+          "answer": 1
+        }
+      ],
+      "position": 40
+    },
+    {
+      "id": "03f250d7-3104-4523-af92-05bf9929ce37",
+      "unit_id": "49d1851a-8ae0-4f16-9c70-683033763b81",
+      "kind": "text",
+      "title": "Fazer, ser e criar significado",
+      "description": "Uma tarefa tem um resultado prático, mas também pode afetar competência, pertencimento e identidade. UX não se reduz ao êxito de um clique.",
+      "duration": "Leitura e reflexão",
+      "media_url": "",
+      "body": "<h4>Fazer, ser e criar significado</h4><p>Uma tarefa tem um resultado prático, mas também pode afetar competência, pertencimento e identidade. UX não se reduz ao êxito de um clique.</p><h4>Conceitos para orientar o projeto</h4><ul><li>Shedroff descreve atração, engajamento e conclusão. A atração também depende da primeira informação ouvida, não apenas de uma capa visual.</li><li>Hassenzahl distingue objetivos de fazer (enviar um trabalho) e de ser (sentir-se competente). A dimensão pragmática e a hedônica não são degraus fixos.</li><li>Um botão inalcançável impede o objetivo de fazer. A repetição dessa experiência pode ameaçar o objetivo de ser autônomo; essa consequência deve ser investigada.</li><li>Jääskö e colegas articulam mundos humano, físico, das atividades e dos significados. Tecnologias assistivas e trajetórias anteriores pertencem a essa leitura.</li></ul><h4>Diálogo com o livro-base</h4><p><strong>Leitura do manuscrito · seção 2.1</strong></p><blockquote><p>Shedroff (2001) trata a experiência como a percepção de quem interage com um produto, serviço ou evento, uma percepção que mobiliza todos os sentidos, se desenrola no tempo e opera em níveis físicos e cognitivos. Escrevendo a partir do design de informação, o autor entende a experiência como processo de criação de significado: dados brutos ganham contexto, tornam-se informação e, refinados, tornam-se conhecimento. Essa passagem aproxima a definição de Shedroff dos objetivos de um recurso educacional. Ele descreve seis dimensões da experiência, que são amplitude, intensidade, duração, causas, interação e significância, e três momentos pelos quais ela passa, a atração, o engajamento e a conclusão.</p><p>Lido a partir da inclusão, o momento da atração chama atenção. Shedroff admite que a atração pode ser visual, auditiva ou cognitiva, mas nos recursos digitais ela costuma ser visual: a capa vistosa, a miniatura do vídeo, o título em destaque. Quem acessa a plataforma por leitor de tela encontra, em lugar da capa, uma sequência de links anunciados um a um. Para essa pessoa, a atração depende da primeira frase que ouve, e cursos mal estruturados podem desperdiçá-la com &quot;link, link, imagem&quot;. A conclusão, terceiro momento, segue a mesma lógica. Oferecer algum tipo de resolução à atividade é, para o autor, condição de satisfação. A estudante que não recebeu confirmação de envio não teve conclusão, e a cena que abre a Apresentação mostra o custo disso.</p></blockquote><p><strong>Leitura do manuscrito · seção 2.2</strong></p><blockquote><p>Em texto apresentado no workshop de Lancaster, Hassenzahl (2007) resume um modelo de grande utilidade para quem trabalha com educação. Segundo ele, as pessoas percebem produtos interativos em duas dimensões. A pragmática diz respeito à capacidade do produto de apoiar do-goals, objetivos de fazer, como localizar um livro, preencher um cadastro ou enviar um trabalho. A hedônica diz respeito à capacidade de apoiar be-goals, objetivos de ser, como sentir-se competente, pertencer a um grupo ou ser reconhecido como alguém especial. O autor associa a primeira ao foco no produto e a segunda ao foco no próprio sujeito.</p><p>Uma estudante com deficiência tem os dois tipos de objetivo, e a barreira os atinge em sequência. O campo de resposta inalcançável por teclado impede o do-goal de enviar o trabalho. Repetido semana após semana, esse impedimento ameaça o be-goal de ser uma estudante competente e autônoma, e pode contribuir para o abandono do curso. A distinção de Hassenzahl dá nome ao fenômeno: uma falha pragmática pode comprometer objetivos hedônicos ao longo do tempo.</p></blockquote><h4>Aplicação e reflexão</h4><p>Descreva um cadastro. Separe o resultado prático esperado do significado que a experiência pode ter para a pessoa. Evite atribuir sentimentos sem escutá-la.</p><h4>Referências e procedência</h4><p>BINDA, Renan de Paula. Educação e inclusão digital: ecossistema para experiência de uso. Manuscrito fornecido pelo autor, 2026. Referência editorial provisória; trechos citados preservam a voz do autor. LAW, Effie; VERMEEREN, Arnold; HASSENZAHL, Marc; BLYTHE, Mark (org.). Towards a UX Manifesto. Workshop COST294-MAUSE, Lancaster, 3 set. 2007. A discussão desta aula é uma síntese didática, não um manifesto normativo.</p>",
+      "quiz": [],
+      "position": 10
+    },
+    {
+      "id": "b6c02a45-0f2c-431e-a2d4-30ac27992b70",
+      "unit_id": "49d1851a-8ae0-4f16-9c70-683033763b81",
+      "kind": "text",
+      "title": "Qualidades, emoção e tempo",
+      "description": "A qualidade instrumental não esgota a experiência. O percurso inclui percepção estética, significado, emoção, contexto e memória.",
+      "duration": "Leitura e reflexão",
+      "media_url": "",
+      "body": "<h4>Qualidades, emoção e tempo</h4><p>A qualidade instrumental não esgota a experiência. O percurso inclui percepção estética, significado, emoção, contexto e memória.</p><h4>Conceitos para orientar o projeto</h4><ul><li>O modelo CUE integra qualidades instrumentais, não instrumentais e reações emocionais. Não trata emoção apenas como efeito secundário.</li><li>Roto distingue expectativa anterior, interação e experiência posterior. Uma avaliação num instante não descreve todo o percurso.</li><li>Wright, McCarthy e Meekison descrevem fios composicional, sensorial, emocional e espaço-temporal, compreendidos em conjunto.</li><li>Desmet e Hekkert distinguem prazer estético, atribuição de significado e resposta emocional. A interpretação exige considerar o contexto.</li></ul><h4>Diálogo com o livro-base</h4><p><strong>Leitura do manuscrito · seção 2.3</strong></p><blockquote><p>Thüring e Mahlke (2007) integram no modelo CUE (Components of User Experience) três componentes da experiência: as percepções de qualidade instrumental, ligadas à utilidade e à facilidade de uso; as percepções de qualidade não instrumental, que abrangem aspectos estéticos e simbólicos; e as reações emocionais. As características do sistema, do usuário e do contexto de uso influenciam os três componentes, e os três, em conjunto, influenciam o juízo global sobre o produto. Diferentemente de outros modelos, o deles trata a emoção como componente da experiência e não apenas como consequência.</p><p>Os estudos que Mahlke (2007) relata usam simulações de tocadores de áudio. O primeiro, com 30 participantes, comparou aparelhos já existentes. O segundo, com 48, variou de modo independente a usabilidade e a estética visual. A usabilidade teve a maior influência sobre as reações emocionais, a estética também contribuiu, e as duas somaram seus efeitos sem interação estatística. Um terceiro estudo mostrou que a importância da estética varia entre pessoas e que a situação de uso, com tarefa dada ou exploração livre, altera as relações entre os componentes. O relato não menciona participantes com deficiência, o que limita a transposição dos resultados para esse público. O efeito dominante da usabilidade sobre a emoção, por exemplo, requer verificação para quem usa tecnologia assistiva, em que uma falha de usabilidade pode ser uma falha de acesso.</p></blockquote><p><strong>Leitura do manuscrito · seção 2.4</strong></p><blockquote><p>Wright, McCarthy e Meekison (2003) privilegiam uma compreensão integrada da experiência e descrevem a experiência como uma totalidade feita de fios que só se compreendem em relação uns com os outros. Os fios são quatro. O composicional dá à experiência uma estrutura narrativa, com começo, desenvolvimento e fim. O sensorial trata da recepção dos estímulos. O emocional define o tom afetivo. O espaço-temporal situa ações e eventos num contexto particular. A experiência, nessa perspectiva, é vivida e sentida em suas particularidades, e as abstrações universalizantes a empobrecem.</p><p>Com esse modelo, descreve-se melhor a diferença entre dois percursos pela mesma página. Para uma estudante que usa leitor de tela, o fio sensorial pode ser auditivo ou tátil, e o fio composicional depende da sequência de navegação: a página chega como uma sequência que alguém ordenou, bem ou mal. Uma ordem de leitura confusa embaralha a narrativa da tarefa. No fio espaço-temporal, um limite de tempo fixo equivale a um ritmo imposto a quem utiliza síntese de voz, cujo tempo de navegação varia com a tarefa, a estrutura da página e a experiência individual. O fio emocional responde a tudo isso. Entre os modelos discutidos, o dos fios ajuda a compreender por que uma lista de itens atendidos não conta a história de uma experiência.</p></blockquote><p><strong>Leitura do manuscrito · seção 2.5</strong></p><blockquote><p>Desmet e Hekkert (2007) dividem a experiência com um produto em três componentes: o prazer estético, que é a satisfação dos sentidos; a atribuição de significado, que envolve interpretar, reconhecer metáforas e atribuir valor pessoal ou simbólico; e a resposta emocional. Os componentes se inter-relacionam, mas possuem processos próprios. A resposta emocional decorre da avaliação do significado da relação com o produto.</p><p>Em educação, a emoção raramente é detalhe. Mensagens de erro redigidas em tom de acusação, temporizadores que expiram sem aviso acessível e exercícios que expõem a pessoa a falhas repetidas podem despertar ansiedade e vergonha e dificultar a continuidade do estudo. Com estudantes que já carregam a experiência de serem tratados como exceção, esse efeito pode se agravar. Na outra direção, uma interface que reconhece o esforço, orienta a recuperação do erro e preserva a dignidade de quem estuda pode favorecer a confiança. Desmet e Hekkert dão a esse raciocínio, com seu modelo, um vocabulário compartilhado com a pesquisa em design. A dimensão Emoção do modelo desta obra deriva desse ponto de partida, como se verá no Capítulo 3.</p></blockquote><h4>Aplicação e reflexão</h4><p>Analise a confirmação de envio de uma atividade: que narrativa a interface oferece, por quais canais, em que tempo e com que tom? Escreva duas perguntas para investigar a expectativa e a lembrança, em vez de inferir satisfação do sucesso técnico.</p><h4>Referências e procedência</h4><p>BINDA, Renan de Paula. Educação e inclusão digital: ecossistema para experiência de uso. Manuscrito fornecido pelo autor, 2026. Referência editorial provisória; trechos citados preservam a voz do autor. LAW, Effie; VERMEEREN, Arnold; HASSENZAHL, Marc; BLYTHE, Mark (org.). Towards a UX Manifesto. Workshop COST294-MAUSE, Lancaster, 3 set. 2007. A discussão desta aula é uma síntese didática, não um manifesto normativo.</p>",
+      "quiz": [],
+      "position": 20
+    },
+    {
+      "id": "550ec852-358f-4e4a-8ece-5f58bc0b8d07",
+      "unit_id": "49d1851a-8ae0-4f16-9c70-683033763b81",
+      "kind": "text",
+      "title": "Princípios, políticas, planos e a lacuna de inclusão",
+      "description": "O workshop de Lancaster, em 3 de setembro de 2007, propõe articular conceitos, posicionamento e métodos. O livro lê esse debate a partir de quem encontra barreiras.",
+      "duration": "Leitura e reflexão",
+      "media_url": "",
+      "body": "<h4>Princípios, políticas, planos e a lacuna de inclusão</h4><p>O workshop de Lancaster, em 3 de setembro de 2007, propõe articular conceitos, posicionamento e métodos. O livro lê esse debate a partir de quem encontra barreiras.</p><h4>Conceitos para orientar o projeto</h4><ul><li>Princípios perguntam o que é experiência; políticas situam UX em relação a outros campos; planos discutem projeto, avaliação e ensino.</li><li>Há tensão entre perspectivas holísticas e redutivas, métodos qualitativos e quantitativos e diferentes contextos de uso. Não é necessário eliminar uma tradição para reconhecer a outra.</li><li>Na leitura crítica do livro, acessibilidade aparece poucas vezes e frequentemente em listas de qualidade. Isso não significa ausência de pesquisa de acessibilidade fora do volume.</li><li>A experiência inclusiva exige investigar percepção e operação como condições da tarefa, sem negar que uma barreira também produz experiência.</li></ul><h4>Diálogo com o livro-base</h4><p><strong>Leitura do manuscrito · seção 2.6</strong></p><blockquote><p>Em 3 de setembro de 2007, em Lancaster, pesquisadores se reuniram para discutir o que seria um manifesto da UX, organizado em torno de princípios, políticas e planos. Os princípios tratam do que é a experiência. As políticas, de como posicionar a UX em relação à usabilidade, à engenharia de software e ao marketing. Os planos, de como projetar e avaliar experiências (Law et al., 2007). A organização tripartite continua útil, e o debate mostra um campo dividido entre dois polos. De um lado, uma tradição fenomenológica e pragmatista, que valoriza a singularidade e a situação. De outro, uma tradição de psicologia experimental, que decompõe a experiência em componentes mensuráveis. Law e colegas apontam, na apresentação do volume, que integrar as duas é o desafio da teoria futura.</p><p>Nesse debate, o Modelo para Experiência Inclusiva se posiciona de forma deliberada. As cinco dimensões decompõem a experiência, como faz a tradição experimental, para que equipes consigam analisá-la e decidir. Na tese, o modelo é organizado em espiral e considera contexto e conhecimento tácito, o que a aproxima da tradição fenomenológica. Kerkow (2007) fornece um argumento filosófico para essa escolha. Ao discutir os qualia, as qualidades subjetivas e privadas da experiência, ele reconhece que o que alguém sente pode não ser plenamente comunicável. Propõe, porém, que para fins de engenharia basta identificar poucas dimensões discerníveis, como valência e ativação nos modelos de emoção, sem negar a singularidade de cada pessoa. As cinco dimensões do modelo cumprem essa função: servem para discriminar o que deve ser examinado, e não para afirmar que esgotam o vivido.</p></blockquote><h4>Aplicação e reflexão</h4><p>Escreva três compromissos para uma equipe: um princípio sobre pessoas e experiência, uma política sobre participação e um plano de avaliação. Apresente-os como proposta local, e não como citação de um manifesto consensual.</p><h4>Referências e procedência</h4><p>BINDA, Renan de Paula. Educação e inclusão digital: ecossistema para experiência de uso. Manuscrito fornecido pelo autor, 2026. Referência editorial provisória; trechos citados preservam a voz do autor. LAW, Effie; VERMEEREN, Arnold; HASSENZAHL, Marc; BLYTHE, Mark (org.). Towards a UX Manifesto. Workshop COST294-MAUSE, Lancaster, 3 set. 2007. A discussão desta aula é uma síntese didática, não um manifesto normativo.</p>",
+      "quiz": [],
+      "position": 30
+    },
+    {
+      "id": "c1833e11-f894-4a0a-bd79-790422f93e43",
+      "unit_id": "49d1851a-8ae0-4f16-9c70-683033763b81",
+      "kind": "quiz",
+      "title": "Autoavaliação · UX e o manifesto de 2007",
+      "description": "Três questões para retomar os conceitos. O resultado orienta a revisão e não representa certificação. Consulte as aulas para compreender as respostas.",
+      "duration": "Revisão formativa",
+      "media_url": "",
+      "body": "",
+      "quiz": [
+        {
+          "question": "No modelo hedônico-pragmático, enviar um trabalho é:",
+          "options": [
+            "Objetivo de fazer",
+            "Objetivo de ser",
+            "Uma medida de emoção"
+          ],
+          "answer": 0
+        },
+        {
+          "question": "Quais eixos organizam a proposta do workshop de 2007?",
+          "options": [
+            "Acessibilidade, emoção e valor",
+            "Princípios, políticas e planos",
+            "Teoria, código e publicação"
+          ],
+          "answer": 1
+        },
+        {
+          "question": "Qual afirmação respeita a leitura temporal da experiência?",
+          "options": [
+            "O sucesso técnico prova satisfação",
+            "Uma avaliação pontual representa toda a trajetória",
+            "Expectativa, interação e lembrança precisam ser consideradas"
+          ],
+          "answer": 2
+        }
+      ],
+      "position": 40
+    },
+    {
+      "id": "0dc02429-44aa-49a5-bb73-3c683bed9930",
+      "unit_id": "208e0096-396b-4622-987d-f25e0cfa798b",
+      "kind": "text",
+      "title": "Origem, estrutura e escopo",
+      "description": "O modelo organiza a discussão entre quem projeta, desenvolve e ensina. Sua origem e suas reformulações precisam permanecer identificáveis.",
+      "duration": "Leitura e reflexão",
+      "media_url": "",
+      "body": "<h4>Origem, estrutura e escopo</h4><p>O modelo organiza a discussão entre quem projeta, desenvolve e ensina. Sua origem e suas reformulações precisam permanecer identificáveis.</p><h4>Conceitos para orientar o projeto</h4><ul><li>A tese de 2023 trata de deficiência visual e auditiva em recursos digitais de aprendizagem. Extensões exigem investigação própria.</li><li>A espiral coloca a experiência no centro e articula contexto educacional, mídias, particularidades das pessoas e orientações de acessibilidade.</li><li>O nome Modelo para Experiência Inclusiva é adotado no livro para a versão reformulada. Na tese, a denominação era Modelo de Inclusão e Acessibilidade Digital.</li><li>A avaliação com cinco especialistas ocorreu em contexto simulado. Não mediu aprendizagem nem experiência de estudantes usando recursos produzidos com o modelo.</li></ul><h4>Diálogo com o livro-base</h4><p><strong>Leitura do manuscrito · seção 3.1</strong></p><blockquote><p>Como ponto de partida, a tese realizou, entre abril e junho de 2022, uma revisão integrativa de literatura, nas bases BDTD, IEEE, Periódicos CAPES, Scopus e SciELO. As buscas somaram 896 resultados, dos quais 226 foram incluídos na primeira triagem e 14 foram considerados elegíveis para análise e extração de dados (Binda, 2023, p. 84–85). Os 14 estudos tratavam, em geral, da produção, adaptação ou avaliação de recursos educacionais acessíveis, e a acessibilidade comparecia neles como instrumento para dar a pessoas com deficiência acesso ao conteúdo. Um dado do protocolo diz muito sobre o estado da literatura. As combinações de termos que juntavam experiência do usuário e deficiência, em português e em inglês, não retornaram estudos alinhados aos objetivos da revisão. A lacuna que a tese descreve, a de iniciativas voltadas à experiência de pessoas com deficiência visual ou auditiva em recursos digitais de aprendizagem, tem portanto um registro verificável nas próprias buscas.</p><p>A discussão do Capítulo 2 permite formular também uma lacuna conceitual. As teorias de experiência de uso ali examinadas oferecem categorias valiosas, como objetivos de fazer e de ser, qualidades instrumentais e não instrumentais, fios da experiência e etapas de produção de sentido. Nos textos examinados, porém, as condições de percepção e de operação dos usuários quase não são tematizadas. Três insuficiências decorrem disso. A primeira é que nos textos examinados, não se explicita a distinção entre a condição de perceber e operar o recurso e as qualidades que a experiência tem depois de iniciada. A segunda é que a diversidade funcional, quando comparece, aparece como fator numa lista de qualidades e não como característica da relação entre a pessoa e o artefato. A terceira é que esse conhecimento não foi traduzido em orientações que equipes de educação consigam usar em recursos digitais de aprendizagem. Em paralelo, a literatura sobre acessibilidade de recursos educacionais, a que a revisão integrativa deu acesso, trata do acesso ao conteúdo e deixa pouco desenvolvida a experiência de quem o usa. Entre essas duas literaturas, o modelo se propõe a ocupar um espaço próprio, integrando as categorias da UX a uma concepção relacional de deficiência. Sua contribuição pretendida é conceitual e educacional: oferecer a quem produz recursos de aprendizagem um conjunto de dimensões que organiza perguntas e decisões, e não um instrumento de medição nem uma garantia de resultados. Essa formulação é uma releitura deste livro, não uma conclusão da revisão integrativa de 2022.</p></blockquote><p><strong>Leitura do manuscrito · seção 3.3</strong></p><blockquote><p>Na tese, a estrutura do modelo é representada como uma espiral, com a experiência da pessoa usuária no centro. Em torno dela estão quatro elementos conceituais que se influenciam: o contexto educacional, as mídias digitais, as particularidades das pessoas com deficiência e as orientações de acessibilidade digital. Os princípios de acessibilidade, perceptível, operável, compreensível e robusto, orientam o desenvolvimento dos recursos. As mídias são construídas segundo esses princípios. Os recursos, por sua vez, são projetados para as necessidades e preferências das pessoas, e o contexto educacional dá sentido ao uso (Binda, 2023, p. 117–119, figuras 14 e 15). A forma de espiral lembra a espiral do conhecimento discutida no Capítulo 1 e sugere que as práticas inclusivas evoluem a cada ciclo de uso, discussão e revisão.</p><p>Modelo para Experiência Inclusiva · experiência ao centro, quatro elementos, cinco dimensões</p></blockquote><p><strong>Leitura do manuscrito · seção 3.11</strong></p><blockquote><p>Na tese, o modelo passou por uma validação pragmática, no sentido de Worren, Moore e Elliott (2002) e de Dresch, Lacerda e Antunes Júnior (2015). Nessa validação, o artefato é descrito, inserido em seu ambiente e examinado quanto à capacidade de cumprir seu propósito, que era orientar criadores a assegurar acessibilidade em recursos digitais de aprendizagem. Participaram cinco especialistas, em sessões individuais realizadas na plataforma Miro (Binda, 2023, p. 141–143). Eram um designer instrucional com atuação em educação digital e acessibilidade, um desenvolvedor de sistemas de informação, uma pedagoga pesquisadora de UX, uma designer e professora de design e um desenvolvedor e designer que trabalha com educação a distância. A dinâmica ocorreu em contexto simulado, a partir de personas e jornadas de uso, e cada especialista examinou as dimensões, as questões, os critérios e as cartas, comparou-os com padrões existentes e aplicou o modelo a um recurso, registrando problemas e sugestões (Binda, 2023).</p><p>O Quadro 3.4 sintetiza o que eles disseram, em paráfrase, e aponta o que cada observação deixa em aberto.</p></blockquote><h4>Aplicação e reflexão</h4><p>Em seu registro, indique que tipo de afirmação você faz: descrição de um elemento, interpretação ou hipótese. Não atribua ao modelo resultados que ainda não foram medidos.</p><h4>Referências e procedência</h4><p>BINDA, Renan de Paula. Educação e inclusão digital: ecossistema para experiência de uso. Manuscrito fornecido pelo autor, 2026. Referência editorial provisória; trechos citados preservam a voz do autor.</p>",
+      "quiz": [],
+      "position": 10
+    },
+    {
+      "id": "65453b9c-12ab-45dc-a65e-7606c678a1d7",
+      "unit_id": "208e0096-396b-4622-987d-f25e0cfa798b",
+      "kind": "text",
+      "title": "As cinco dimensões na decisão de projeto",
+      "description": "Cada dimensão torna um aspecto visível. A distinção ajuda a escolher uma intervenção, mas não transforma a experiência em cinco partes independentes.",
+      "duration": "Leitura e reflexão",
+      "media_url": "",
+      "body": "<h4>As cinco dimensões na decisão de projeto</h4><p>Cada dimensão torna um aspecto visível. A distinção ajuda a escolher uma intervenção, mas não transforma a experiência em cinco partes independentes.</p><h4>Conceitos para orientar o projeto</h4><ul><li>Acessibilidade: perceber, operar e compreender o recurso com robustez para diferentes agentes de usuário.</li><li>Usabilidade: realizar a interação com clareza, eficiência, previsibilidade e esforço adequado.</li><li>Funcionalidade: realizar a tarefa por caminhos distintos com equivalência de objetivos e rigor.</li><li>Emoção: segurança, confiança, reconhecimento e dignidade, sem incentivo infantilizante.</li><li>Valor: relevância, significado, confiabilidade e o lugar do recurso no percurso da pessoa.</li></ul><h4>Diálogo com o livro-base</h4><p><strong>Leitura do manuscrito · seção 3.4</strong></p><blockquote><p>A dimensão Acessibilidade trata de garantir que o recurso possa ser percebido, operado e compreendido, com robustez suficiente para a interpretação por diferentes agentes de usuário, inclusive tecnologias assistivas. Seus critérios descendem diretamente dos princípios que as WCAG (W3C, 2023) organizam e que a norma brasileira acompanha. Incluem alternativas textuais para imagens, legendas e transcrições para áudio e vídeo, cores com contraste adequado, operação completa por teclado, ampliação de texto, compatibilidade com tecnologias assistivas e estrutura lógica e semântica. As três perguntas orientadoras da dimensão são o que garantir, quais orientações seguir e como a acessibilidade afeta a experiência da pessoa.</p><p>A terceira pergunta conecta a dimensão às demais. Segundo a tese, para pessoas com deficiência visual ou auditiva a acessibilidade digital é a base para a criação de significado. A formulação da acessibilidade como condição de entrada para a experiência inclusiva, com as consequências lógicas que este capítulo extrai dela, é reinterpretação e desenvolvimento conceitual posteriores à tese (Quadro 3.3). Retomando o vocabulário de Kort, Vermeeren e Fokker (2007), perceber é a primeira fase do processo pelo qual alguém interpreta e atribui sentido ao que o sistema entrega. Quando uma barreira impede a percepção necessária à tarefa, a construção do significado pretendido pode ficar comprometida. O processo descrito pelos autores não é linear.</p></blockquote><p><strong>Leitura do manuscrito · seção 3.6</strong></p><blockquote><p>A distinção entre usabilidade e funcionalidade se esclarece com a ideia de objetivo de fazer, de Hassenzahl (2007). A usabilidade pergunta se a pessoa consegue operar o recurso. A funcionalidade pergunta se, operando-o, ela alcança o que veio buscar: entender um conceito, praticar uma habilidade, entregar uma avaliação. Uma plataforma pode ter controles de navegação operáveis por teclado e, ainda assim, apresentar um exercício que exige que a estudante mova itens com o mouse para demonstrar um conhecimento que poderia demonstrar de outro modo. Nesse caso, a barreira envolve acessibilidade e funcionalidade, e a correção passa por oferecer um modo alternativo de realizar a mesma tarefa sem perder o rigor do que se avalia.</p><p>Uma pergunta de importância prática aparece na tese: como equilibrar funcionalidade com acessibilidade e usabilidade? A pergunta reconhece que recursos sofisticados, ricos em interação, ampliam o risco de barreiras, e que a decisão de incluir um recurso interativo deve ponderar o benefício pedagógico contra o custo de acesso. O modelo orienta a discussão da equipe sem predeterminar a solução.</p></blockquote><p><strong>Leitura do manuscrito · seção 3.7</strong></p><blockquote><p>Para a tese, a dimensão Emoção diz respeito à resposta emocional de quem usa o recurso e engloba o prazer, o envolvimento e a identificação que a pessoa experimenta ao usá-lo. Chega-se a afirmar, na tese, que, em certos casos, a emoção pesa mais do que a própria funcionalidade. Uma emoção positiva pode favorecer a memorização e o pertencimento, enquanto uma experiência negativa pode envolver frustração (Binda, 2023). As três perguntas orientadoras indagam como o recurso desperta emoções positivas, quais de seus elementos têm impacto emocional e de que modo a experiência emocional influencia a motivação para continuar usando-o.</p><p>Entre as cinco dimensões, é nos critérios desta que mais se nota o afastamento da linguagem das normas técnicas, e isso é coerente com o objeto. Constam da tese narrativas acessíveis, motivação e reconhecimento, reforço positivo, empoderamento e autonomia, relevância cultural, conexão afetiva, resposta emocional, atenção, coerência emocional e empatia. No critério de empatia, a orientação sugere incluir histórias e exemplos que representem as experiências e as identidades das pessoas com deficiência visual ou auditiva. No de resposta emocional, propõe expressões de agradecimento ou incentivo que tornem a interação mais humana. No de coerência emocional, orienta a manter o tom do recurso consistente, sem contradições que desconectem a pessoa do conteúdo.</p></blockquote><p><strong>Leitura do manuscrito · seção 3.8</strong></p><blockquote><p>A dimensão Valor trata da percepção que os estudantes têm dos recursos, da capacidade de satisfazer necessidades, de oferecer benefícios significativos e de transmitir uma mensagem ou significado simbólico, o que acrescenta um aspecto emocional à experiência (Binda, 2023). Modalidades de valor são distinguidas na tese. O valor condicional, por exemplo, depende de fatores externos como a disponibilidade da oferta e o contexto em que o recurso é usado. As perguntas orientadoras investigam quais valores e objetivos o recurso busca atender, de que modo agrega valor e como a percepção de valor afeta a adoção e o uso continuado.</p><p>Entre os critérios estão significado e relevância, qualidade e confiabilidade, durabilidade, prazer e satisfação, originalidade e inovação, o critério de acessibilidade, já mencionado, e as formas de bem social, condicional e emocional. A lista mostra uma dimensão que reúne coisas de natureza distinta, o que é próprio de uma pergunta ampla como &quot;para quê&quot;. Um recurso pode ser acessível, fácil, útil e agradável e ainda assim valer pouco para a estudante, se trata de um assunto que ela já domina, se está desatualizado ou se chega a ela como favor feito a uma minoria.</p></blockquote><h4>Aplicação e reflexão</h4><p>Considere um exercício que exige arrastar itens e não oferece alternativa. Aponte Acessibilidade e Funcionalidade. Depois diferencie um percurso cansativo, um aviso acusatório e um material irrelevante: eles pedem intervenções diferentes.</p><h4>Referências e procedência</h4><p>BINDA, Renan de Paula. Educação e inclusão digital: ecossistema para experiência de uso. Manuscrito fornecido pelo autor, 2026. Referência editorial provisória; trechos citados preservam a voz do autor.</p>",
+      "quiz": [],
+      "position": 20
+    },
+    {
+      "id": "2ff6a15a-11a3-4ec0-9e41-3f2ba09f08b1",
+      "unit_id": "208e0096-396b-4622-987d-f25e0cfa798b",
+      "kind": "text",
+      "title": "Condição de entrada e dimensões que não se compensam",
+      "description": "A metáfora da porta descreve a possibilidade de realizar a tarefa. Não afirma que não há experiência diante de uma barreira.",
+      "duration": "Leitura e reflexão",
+      "media_url": "",
+      "body": "<h4>Condição de entrada e dimensões que não se compensam</h4><p>A metáfora da porta descreve a possibilidade de realizar a tarefa. Não afirma que não há experiência diante de uma barreira.</p><h4>Conceitos para orientar o projeto</h4><ul><li>Interdependência significa que uma decisão pode afetar várias dimensões.</li><li>Não compensação significa que boa estética ou acolhimento não reparam uma barreira de acesso.</li><li>Entre Usabilidade, Funcionalidade, Emoção e Valor, o peso varia conforme a situação. Isso não dispensa a condição de acesso.</li><li>O modelo não estabelece índice ou escala. Autonomia, pertencimento e independência são categorias e hipóteses de investigação, não efeitos comprovados.</li></ul><h4>Diálogo com o livro-base</h4><p><strong>Leitura do manuscrito · seção 3.9</strong></p><blockquote><p>Uma leitura apressada do modelo imaginaria uma planilha de cinco colunas, cada uma com sua nota, somadas ao fim. Os quadros da tese apontam em outra direção. Cada critério associa um problema identificável a uma ação de melhoria e não atribui pontuação, e as dimensões se atravessam, como se viu com a acessibilidade. Sem soma, não há compensação aritmética, e o argumento que se defende aqui é que também não deve haver compensação lógica. Uma emoção acolhedora não repara a ausência de um rótulo no botão de envio. Nenhuma boa estética faz com que um vídeo sem legenda alcance quem não o ouve.</p><p>O argumento exige precisão, porque a própria tese admite que, em certos casos, a emoção supera a funcionalidade em importância. Não há contradição se a distinção for mantida. A acessibilidade é condição de entrada para a realização da tarefa pretendida; outras qualidades e reações podem existir mesmo diante de uma barreira. Entre as outras quatro, o peso relativo varia com a situação, como propõe Hassenzahl (2007), e uma equipe pode decidir, num caso, investir primeiro em orientação e feedback e, noutro, em personalização. O que a equipe não pode é registrar um ganho de valor como compensação de uma barreira de acesso.</p></blockquote><p><strong>Leitura do manuscrito · seção 3.10</strong></p><blockquote><p>Os três aspectos justificam a atenção da tese às personas e às jornadas de uso. As personas foram elaboradas a partir de expectativas, desafios e dificuldades de pessoas reais usuárias de recursos digitais de aprendizagem, e uma das jornadas foi construída a partir do uso real de pessoas com deficiência auditiva. Uma das personas é descrita como pessoa com surdez severa bilateral desde o nascimento, fluente em Libras, que tem o português como segunda língua e usa um laptop com software de reconhecimento de voz para interagir com textos. O detalhe vale como exemplo do que a persona deve conter: tecnologia usada, língua, estratégia, contexto. Esses elementos contextualizam a aplicação dos critérios técnicos e podem alterar as decisões de projeto.</p><p>A exigência de Wright e Blythe (2007), de que a UX se constitua como diálogo entre campos, encontra aqui uma extensão. O diálogo também deve incluir quem vive a interação, como coautora e não como objeto de estudo. Personas foram construídas na tese com base em pessoas reais, e o Capítulo 6 argumenta que esse passo, ainda que necessário, não substitui a participação direta dessas pessoas nas decisões de projeto.</p></blockquote><p><strong>Leitura do manuscrito · seção 3.12</strong></p><blockquote><p>A contribuição pretendida do modelo é conceitual e educacional. Para a teoria de UX, ele propõe integrar as categorias da experiência de uso a uma concepção relacional de deficiência. Torna explícito, ainda, um ponto que a literatura do Capítulo 2 deixa implícito: a diferença entre as condições de perceber e operar o recurso para realizar a tarefa e as demais qualidades da experiência. Para o design inclusivo, oferece um vocabulário que dialoga com as críticas ao enfoque no déficit, como as de Wobbrock et al. (2011) e de Mankoff, Hayes e Kasnitz (2010). O modelo localiza a barreira na relação entre a pessoa e o artefato e atribui à equipe de projeto a responsabilidade de reduzi-la. Para a produção de recursos digitais de aprendizagem, fornece cinco dimensões que organizam perguntas e decisões, e dois modos de uso, o de examinar e o de antecipar.</p><p>Os limites são os que o capítulo foi registrando. Cinco especialistas avaliaram o modelo, em contexto simulado, e não estudantes com deficiência. O escopo é a deficiência visual e a auditiva em recursos digitais de aprendizagem. As reinterpretações deste livro, em especial a acessibilidade como condição de entrada e a funcionalidade como equivalência de realização, não passaram por avaliação própria. O modelo conceitual não estabelece uma escala de mensuração nem um índice de experiência e não garante resultados educacionais.</p></blockquote><h4>Aplicação e reflexão</h4><p>Escreva qual barreira permanece mesmo quando outra qualidade melhora. Evite somar notas das dimensões para declarar “experiência inclusiva”. Planeje uma pergunta à pessoa usuária e uma verificação observável.</p><h4>Referências e procedência</h4><p>BINDA, Renan de Paula. Educação e inclusão digital: ecossistema para experiência de uso. Manuscrito fornecido pelo autor, 2026. Referência editorial provisória; trechos citados preservam a voz do autor.</p>",
+      "quiz": [],
+      "position": 30
+    },
+    {
+      "id": "9c0b2157-32c6-4b6c-b769-bff4a167e415",
+      "unit_id": "208e0096-396b-4622-987d-f25e0cfa798b",
+      "kind": "quiz",
+      "title": "Autoavaliação · Modelo para Experiência Inclusiva",
+      "description": "Três questões para retomar os conceitos. O resultado orienta a revisão e não representa certificação. Consulte as aulas para compreender as respostas.",
+      "duration": "Revisão formativa",
+      "media_url": "",
+      "body": "",
+      "quiz": [
+        {
+          "question": "Qual é o escopo original da tese?",
+          "options": [
+            "Toda deficiência em todo sistema",
+            "Deficiência visual e auditiva em recursos digitais de aprendizagem",
+            "Apenas jogos de UX"
+          ],
+          "answer": 1
+        },
+        {
+          "question": "Boa estética compensa um botão de envio sem nome acessível?",
+          "options": [
+            "Sim, se a maioria usa",
+            "Sim, com um índice alto",
+            "Não: uma qualidade não repara a barreira de acesso"
+          ],
+          "answer": 2
+        },
+        {
+          "question": "O que a avaliação por cinco especialistas não demonstrou?",
+          "options": [
+            "Percepções qualitativas de aplicabilidade",
+            "Efeitos sobre aprendizagem de estudantes",
+            "Exame do modelo em contexto simulado"
+          ],
+          "answer": 1
+        }
+      ],
+      "position": 40
+    },
+    {
+      "id": "b5a1a9e4-7ba0-43aa-955f-40d60690add3",
+      "unit_id": "0282f90e-f3ba-47a3-a73b-91e4835dc3f8",
+      "kind": "text",
+      "title": "Cartas e personas: examinar e antecipar",
+      "description": "Uma carta fornece um critério; uma persona situa quem usa. Nenhum dos instrumentos substitui o contato com pessoas e tarefas reais.",
+      "duration": "Leitura e reflexão",
+      "media_url": "",
+      "body": "<h4>Cartas e personas: examinar e antecipar</h4><p>Uma carta fornece um critério; uma persona situa quem usa. Nenhum dos instrumentos substitui o contato com pessoas e tarefas reais.</p><h4>Conceitos para orientar o projeto</h4><ul><li>Na tese, cartas de identificação examinam recursos existentes; cartas de orientação ajudam a estabelecer requisitos de novos projetos.</li><li>O conjunto atual de 72 cartas é descrito pelo livro como desenvolvimento posterior. O número não demonstra cobertura integral da norma.</li><li>Uma persona fundamentada reúne objetivos, meios de interação, estratégias e barreiras apoiados em pesquisa. Uma hipótese inicial deve ser rotulada.</li><li>Evite reduzir uma pessoa a carência ou superação. Registre a procedência das informações e inclua participação direta.</li></ul><h4>Diálogo com o livro-base</h4><p><strong>Leitura do manuscrito · seção 4.1</strong></p><blockquote><p>A passagem do modelo à prática envolve três necessidades: examinar recursos existentes, antecipar barreiras em novos projetos e aprender a tomar decisões mediante prática e discussão. Na tese, o diagrama, as cartas e o protocolo de projeto já respondiam a parte dessas necessidades (Binda, 2023, p. 134–136). A experiência relatada pelo LaMiD em projetos, disciplinas e oficinas motivou a articulação de diferentes instrumentos. Examinar um recurso existente demanda evidências de uso; antecipar barreiras requer critérios para orientar requisitos. A formação aproxima essas duas atividades ao criar oportunidades de discussão sobre as escolhas realizadas.</p><p>O CADUX amplia essa proposta ao integrar artefatos que relacionam critérios, pessoas, tarefas e decisões. A integração constitui um desenvolvimento posterior à tese, não um resultado de sua avaliação original. Na formação, o CADUX Jornada (Jornada da Acessibilidade) aborda acessibilidade digital; a Jornada da Experiência é um jogo independente de UX geral, vinculado ao curso de Design para UX da LeFul. Uma carta isolada descreve uma propriedade desejável, enquanto uma persona situa necessidades e estratégias de interação. O registro de decisão relaciona esses conhecimentos à intervenção proposta. A arquitetura busca conservar esse vínculo ao longo do projeto.</p></blockquote><p><strong>Leitura do manuscrito · seção 4.2</strong></p><blockquote><p>O conjunto atual reúne 72 cartas nas cinco dimensões. O número resulta da integração com a ABNT NBR 17225:2025 e de uma restrição de produção gráfica, segundo o relato do autor. Não corresponde a uma divisão teórica da experiência inclusiva; o repertório permanece aberto à revisão. A configuração gráfica de 72 cartas foi escolhida para reduzir custos e facilitar a distribuição em escolas e laboratórios. A vinculação normativa orienta a organização do repertório, mas não constitui demonstração de cobertura integral da norma.</p><p>As cartas sintetizam orientações, indicam a dimensão, a natureza da orientação e suas referências. A classificação editorial da carta não substitui a distinção normativa entre requisitos e recomendações. A conformidade deve ser examinada no texto integral da norma.</p></blockquote><p><strong>Leitura do manuscrito · seção 4.3</strong></p><blockquote><p>As personas sintetizam objetivos, modos de interação, tecnologias assistivas, estratégias e barreiras. Pruitt e Grudin (2003) fundamentam seu uso em dados e comunicação com a equipe. No CADUX, distinguem-se hipóteses iniciais, úteis para organizar suposições no início da investigação, de personas fundamentadas em pesquisa. Em acessibilidade, há um risco adicional que identifico neste livro: reduzir a pessoa com deficiência a um símbolo de carência ou de superação. A procedência de cada persona deve ser registrada. Personas não substituem a participação direta de pessoas com deficiência.</p><p>O registro distingue observações, relatos e hipóteses da equipe, preservando a procedência da evidência.</p></blockquote><h4>Aplicação e reflexão</h4><p>Para cada informação da sua persona, escreva a fonte ou a palavra “hipótese”. Liste perguntas de investigação. Se usar uma carta, explique qual decisão ela orienta e o que ela deixa de ver.</p><h4>Referências e procedência</h4><p>BINDA, Renan de Paula. Educação e inclusão digital: ecossistema para experiência de uso. Manuscrito fornecido pelo autor, 2026. Referência editorial provisória; trechos citados preservam a voz do autor.</p>",
+      "quiz": [],
+      "position": 10
+    },
+    {
+      "id": "c871a585-3fc2-4e90-a336-921ba740fdcf",
+      "unit_id": "0282f90e-f3ba-47a3-a73b-91e4835dc3f8",
+      "kind": "text",
+      "title": "Situação-problema e cadeia analítica",
+      "description": "Uma formulação concreta permite discutir alternativas sem substituir o problema por uma solução escolhida de antemão.",
+      "duration": "Leitura e reflexão",
+      "media_url": "",
+      "body": "<h4>Situação-problema e cadeia analítica</h4><p>Uma formulação concreta permite discutir alternativas sem substituir o problema por uma solução escolhida de antemão.</p><h4>Conceitos para orientar o projeto</h4><ul><li>A situação-problema reúne pessoa, objetivo, ambiente, obstáculo e consequência.</li><li>A cadeia analítica articula barreira, tarefa, experiência e decisão de projeto, com critérios de aceitação e retorno pelo reteste.</li><li>A tarefa dá contexto à gravidade: uma falha num controle opcional não tem o mesmo impacto de uma falha no envio de uma prova.</li><li>Consequências emocionais devem ser investigadas. Não atribua ansiedade a alguém apenas porque encontrou um erro técnico.</li></ul><h4>Diálogo com o livro-base</h4><p><strong>Leitura do manuscrito · seção 4.4</strong></p><blockquote><p>A cadeia analítica organiza quatro elos: barreira, entendida na relação entre recurso e condições de interação; tarefa, a ação pretendida; experiência, as consequências percebidas ou relatadas; e decisão de projeto, a intervenção proposta com critérios de aceitação. Trata-se de uma organização posterior à tese. Entre as tarefas educacionais estão localizar um material, interpretar um gráfico e submeter uma avaliação. As consequências podem envolver esforço cognitivo, autonomia, segurança e sentido da atividade. Cada consequência deve ser associada à evidência que a fundamenta.</p><p>Figura 4.2. A cadeia analítica: barreira, tarefa, experiência e decisão de projeto. Elaboração própria.</p></blockquote><h4>Aplicação e reflexão</h4><p>Exemplo didático criado para este curso: uma pessoa usa teclado para enviar uma atividade e não alcança o controle final. Descreva a barreira e a tarefa; marque o sentimento como informação a investigar. Proponha um critério de aceitação que outra pessoa consiga retestar.</p><h4>Referências e procedência</h4><p>BINDA, Renan de Paula. Educação e inclusão digital: ecossistema para experiência de uso. Manuscrito fornecido pelo autor, 2026. Referência editorial provisória; trechos citados preservam a voz do autor.</p>",
+      "quiz": [],
+      "position": 20
+    },
+    {
+      "id": "cdc38330-056d-456b-a831-dcfcd2d5fe8b",
+      "unit_id": "0282f90e-f3ba-47a3-a73b-91e4835dc3f8",
+      "kind": "text",
+      "title": "Auditoria assistida e conhecimento compartilhado",
+      "description": "O registro evita que decisões fiquem apenas na memória da equipe. A combinação de ferramentas e inspeção precisa permitir reprodução e contestação.",
+      "duration": "Leitura e reflexão",
+      "media_url": "",
+      "body": "<h4>Auditoria assistida e conhecimento compartilhado</h4><p>O registro evita que decisões fiquem apenas na memória da equipe. A combinação de ferramentas e inspeção precisa permitir reprodução e contestação.</p><h4>Conceitos para orientar o projeto</h4><ul><li>Verificação automatizada tem cobertura parcial; inspeção manual e escuta situada complementam o diagnóstico.</li><li>Observação é o que foi visto; relato é o que alguém informou; hipótese é o que a equipe supõe. Não misture essas origens.</li><li>O Board/Canvas é descrito como arquitetura para organizar evidências, hipóteses, responsabilidades e retestes; a disponibilidade de funcionalidades depende da versão de cada plataforma.</li><li>A espiral de Nonaka e Takeuchi oferece uma leitura de socialização, externalização, combinação e internalização. Essa correspondência teórica não prova efeitos formativos.</li></ul><h4>Diálogo com o livro-base</h4><p><strong>Leitura do manuscrito · seção 4.5</strong></p><blockquote><p>A auditoria assistida combina verificações automatizadas de cobertura parcial, inspeção manual e organização de evidências. A ordem do foco, os anúncios por leitores de tela e a pertinência pedagógica de alternativas textuais requerem avaliação contextual. A lista normativa e as cartas apoiam o julgamento humano, sem substituí-lo. A inspeção manual complementa os resultados automatizados, sobretudo quando o julgamento depende da tarefa e do contexto educacional. A organização das evidências deve permitir que outra pessoa reproduza o procedimento e examine os resultados.</p><p>O Board/Canvas organiza a situação e acompanha hipóteses de intervenção, evidências, critérios de aceitação e responsabilidades até o reteste. Essa descrição corresponde à arquitetura proposta; a disponibilidade de cada campo e fluxo na plataforma deve ser conferida na versão documentada.</p></blockquote><p><strong>Leitura do manuscrito · seção 4.6</strong></p><blockquote><p>A espiral de Nonaka e Takeuchi (1995) oferece uma interpretação da integração dos artefatos. A conversa e a prática compartilhada relacionam-se à socialização; situações-problema e registros, à externalização; o cruzamento de cartas, normas e relatórios, à combinação; e a prática reflexiva, à internalização. Essa correspondência é uma leitura teórica do ecossistema, não evidência de que a conversão do conhecimento tenha ocorrido. A circulação entre os modos depende das condições de participação e da qualidade dos registros. Sem escuta das pessoas usuárias, os critérios podem permanecer dissociados de situações concretas; sem documentação, as decisões ficam restritas à memória dos participantes.</p></blockquote><p><strong>Leitura do manuscrito · seção 4.7</strong></p><blockquote><p>O ecossistema não certifica produtos nem esgota os critérios de experiência inclusiva. A conformidade requer avaliação segundo o escopo e as condições da norma vigente.</p><p>Personas e situações-problema organizam hipóteses; a participação de pessoas com deficiência permanece necessária na investigação, no projeto e na avaliação.</p></blockquote><h4>Aplicação e reflexão</h4><p>Faça outra pessoa ler seu registro. Ela consegue reconstruir a tarefa, o ambiente, o esperado e o encontrado? Se não, complemente o procedimento. Registre também limites e pontos que continuam sem evidência.</p><h4>Referências e procedência</h4><p>BINDA, Renan de Paula. Educação e inclusão digital: ecossistema para experiência de uso. Manuscrito fornecido pelo autor, 2026. Referência editorial provisória; trechos citados preservam a voz do autor.</p>",
+      "quiz": [],
+      "position": 30
+    },
+    {
+      "id": "94e759b4-bcc6-4a62-b43d-3f167de30989",
+      "unit_id": "0282f90e-f3ba-47a3-a73b-91e4835dc3f8",
+      "kind": "quiz",
+      "title": "Autoavaliação · Instrumentos e cadeia analítica",
+      "description": "Três questões para retomar os conceitos. O resultado orienta a revisão e não representa certificação. Consulte as aulas para compreender as respostas.",
+      "duration": "Revisão formativa",
+      "media_url": "",
+      "body": "",
+      "quiz": [
+        {
+          "question": "Qual formulação antecipa uma solução em vez de descrever o problema?",
+          "options": [
+            "A pessoa não encontra o controle para enviar",
+            "Inserir um botão de alto contraste",
+            "O leitor não anuncia o estado da seleção"
+          ],
+          "answer": 1
+        },
+        {
+          "question": "O que contextualiza a gravidade da barreira na cadeia?",
+          "options": [
+            "A cor da interface",
+            "A quantidade de cartas usadas",
+            "A tarefa pretendida"
+          ],
+          "answer": 2
+        },
+        {
+          "question": "Personas substituem a participação direta de pessoas com deficiência?",
+          "options": [
+            "Não",
+            "Sim, se forem detalhadas",
+            "Sim, quando há pouco prazo"
+          ],
+          "answer": 0
+        }
+      ],
+      "position": 40
+    },
+    {
+      "id": "04da9b5a-0c01-41b3-8457-f8a9ef908c86",
+      "unit_id": "4d311318-594b-40e0-91f3-eb3b8727fb01",
+      "kind": "text",
+      "title": "Lei, norma e diretriz não são a mesma coisa",
+      "description": "A obrigação legal, o requisito técnico e a adequação ao conteúdo têm papéis diferentes. Um referencial não elimina a necessidade de conhecer os outros.",
+      "duration": "Leitura e reflexão",
+      "media_url": "",
+      "body": "<h4>Lei, norma e diretriz não são a mesma coisa</h4><p>A obrigação legal, o requisito técnico e a adequação ao conteúdo têm papéis diferentes. Um referencial não elimina a necessidade de conhecer os outros.</p><h4>Conceitos para orientar o projeto</h4><ul><li>A LBI, art. 27, assegura educação inclusiva. O art. 63 trata da acessibilidade de sítios mantidos por empresas e órgãos governamentais no escopo indicado pela lei.</li><li>O livro descreve a NBR 17225:2025 com conformidade regular e plena e uma lista informativa no Anexo C. Consulte o texto integral antes de declarar atendimento.</li><li>As WCAG 2.2 organizam critérios em quatro princípios e níveis A, AA e AAA. Nível AA envolve critérios A e AA e as demais condições de conformidade.</li><li>Referência, versão, escopo, métodos e condições devem estar explícitos em uma declaração. Um checklist isolado não é uma certificação.</li></ul><h4>Diálogo com o livro-base</h4><p><strong>Leitura do manuscrito · seção 5.1</strong></p><blockquote><p>A Lei nº 13.146/2015 tem como base a Convenção sobre os Direitos das Pessoas com Deficiência e adota a definição relacional de deficiência discutida no Capítulo 1. O artigo 27 assegura a educação inclusiva em todos os níveis e ao longo da vida (Brasil, 2015). Barreiras em recursos digitais de aprendizagem podem comprometer o exercício desse direito em ambientes presenciais ou virtuais.</p><p>Para a web, o dispositivo central é o artigo 63. Ele torna obrigatória a acessibilidade nos sítios da internet mantidos por empresas com sede ou representação comercial no País ou por órgãos de governo, para uso da pessoa com deficiência, garantindo-lhe acesso às informações disponíveis, conforme as melhores práticas e diretrizes de acessibilidade adotadas internacionalmente. O primeiro parágrafo exige que os sítios exibam o símbolo de acessibilidade em destaque, e o artigo 64 liga a observância dessa acessibilidade à obtenção de financiamento público de que trata o artigo 54 (Brasil, 2015).</p></blockquote><p><strong>Leitura do manuscrito · seção 5.2</strong></p><blockquote><p>A primeira edição da ABNT NBR 17225:2025, Acessibilidade em conteúdo e aplicações web — Requisitos, foi publicada em 11 de março de 2025, no âmbito do ABNT/CB-040. Fui voluntário nesse comitê entre março de 2023 e março de 2025. A seção 1 estabelece o escopo para websites e identifica as WCAG 2.2 como referência internacional. A seção 4 distingue conformidade regular, com atendimento de todos os requisitos, alinhada ao nível AA das WCAG 2.2, e conformidade plena, que inclui recomendações e requer justificativa razoável para as não atendidas. O Anexo A, informativo, aborda itens problemáticos, e o Anexo C, também informativo, apresenta a lista de verificação (ABNT, 2025).</p><p>A lista de verificação organiza itens da norma para apoiar a avaliação. Ajuda a evitar esquecimentos, estabelece uma linguagem comum entre contratantes e fornecedores e permite acompanhar versões de um recurso quando o escopo e os métodos são comparáveis. Seu preenchimento, isoladamente, não demonstra conformidade.</p></blockquote><p><strong>Leitura do manuscrito · seção 5.3</strong></p><blockquote><p>As WCAG, publicadas pelo W3C, são a referência internacional expressamente adotada pela NBR 17225:2025. A versão 2.2 tornou-se Recomendação em 5 de outubro de 2023. Organiza critérios de sucesso em quatro princípios (perceptível, operável, compreensível e robusto) e três níveis de conformidade (A, AA e AAA). Acrescentou nove critérios à versão 2.1 e removeu o critério 4.1.1 (W3C, 2023).</p><p>Dois critérios novos interessam diretamente aos recursos de aprendizagem. O 2.5.7 (AA) prevê alternativa de ponteiro único sem arrastar, salvo quando o arraste é essencial ou determinado pelo agente de usuário sem modificação pelo autor. Um exercício de ordenar itens pode oferecer botões de movimentação; a operação por teclado também deve ser examinada pelo critério 2.1.1. O 3.3.7 (A) prevê preenchimento automático ou seleção de informações já fornecidas no mesmo processo, ressalvadas as exceções de essencialidade, segurança ou perda de validade da informação.</p></blockquote><h4>Aplicação e reflexão</h4><p>Identifique em um relatório uma obrigação legal, um critério técnico e uma decisão pedagógica. Se só houver uma porcentagem, escreva quais informações faltam para interpretá-la.</p><h4>Referências e procedência</h4><p>BINDA, Renan de Paula. Educação e inclusão digital: ecossistema para experiência de uso. Manuscrito fornecido pelo autor, 2026. Referência editorial provisória; trechos citados preservam a voz do autor. Complemento: LBI oficial e referência rápida W3C.</p><p><a href=\"https://planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm\">Lei Brasileira de Inclusão · texto oficial</a></p><p><a href=\"https://www.w3.org/WAI/WCAG22/quickref/\">W3C · Referência rápida WCAG 2.2</a></p>",
+      "quiz": [],
+      "position": 10
+    },
+    {
+      "id": "378ab6af-d431-44e0-a116-4104728cf45e",
+      "unit_id": "4d311318-594b-40e0-91f3-eb3b8727fb01",
+      "kind": "text",
+      "title": "Do requisito à alternativa equivalente",
+      "description": "A norma pode exigir uma alternativa; sua pertinência depende da informação e da tarefa. A conformidade não decide sozinha o significado a comunicar.",
+      "duration": "Leitura e reflexão",
+      "media_url": "",
+      "body": "<h4>Do requisito à alternativa equivalente</h4><p>A norma pode exigir uma alternativa; sua pertinência depende da informação e da tarefa. A conformidade não decide sozinha o significado a comunicar.</p><h4>Conceitos para orientar o projeto</h4><ul><li>Uma descrição de gráfico deve preservar a relação relevante ao conteúdo, não apenas enumerar cores e eixos.</li><li>O critério 2.5.7 (AA) exige alternativa de ponteiro único sem arrastar, com exceções. Oferecer teclado não é, por si só, cumprir essa exigência de ponteiro.</li><li>A operação por teclado também precisa ser avaliada, segundo os critérios aplicáveis. Diferencie modos de operação.</li><li>O critério 3.3.7 (A) trata de informação já fornecida no mesmo processo, com seleção ou preenchimento automático e exceções; não significa dispensar toda confirmação.</li></ul><h4>Diálogo com o livro-base</h4><p><strong>Leitura do manuscrito · seção 5.4</strong></p><blockquote><p>Entre o enunciado de um critério técnico e sua concretização numa interface educacional há um intervalo ocupado por decisões de design, de arquitetura da informação, de linguagem e de pedagogia. O requisito de alternativa textual para imagens indica que a alternativa deve existir e cumprir sua função. O que ela diz depende da disciplina. Num gráfico de uma aula de estatística, a descrição útil traz a tendência e os valores que embasam a conclusão. Numa fotografia de uma aula de história, a descrição útil traz a cena que o professor quer discutir. A mesma norma comporta as duas descrições, e só quem conhece a aula sabe qual escrever.</p><p>Legenda, transcrição e tradução em Libras atendem a necessidades distintas. As preferências variam conforme a trajetória linguística e as condições de uso de cada pessoa. Em minha experiência docente, esse intervalo apareceu ao ensinar ergonomia a uma turma de estudantes surdos. Muitos termos técnicos não tinham sinal estabelecido no contexto da turma. A solução veio de uma decisão de ensino: construir exemplos e contextos até que os conceitos pudessem ser compreendidos e, com eles, os sinais usados pela turma.</p></blockquote><h4>Aplicação e reflexão</h4><p>Exemplo didático: numa ordenação de itens, proponha botões de subir e descer operáveis por clique e teclado. Verifique o resultado e os anúncios de estado. Consulte as condições de cada critério antes de afirmar conformidade.</p><h4>Referências e procedência</h4><p>BINDA, Renan de Paula. Educação e inclusão digital: ecossistema para experiência de uso. Manuscrito fornecido pelo autor, 2026. Referência editorial provisória; trechos citados preservam a voz do autor. Complemento: W3C, SC 2.5.7.</p><p><a href=\"https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements\">W3C · Entendendo movimentos de arrastar</a></p><p><a href=\"https://www.w3.org/WAI/WCAG22/quickref/\">W3C · Referência rápida WCAG 2.2</a></p>",
+      "quiz": [],
+      "position": 20
+    },
+    {
+      "id": "48b7431a-4ad3-427a-94ec-3e321d6813aa",
+      "unit_id": "4d311318-594b-40e0-91f3-eb3b8727fb01",
+      "kind": "text",
+      "title": "Achados, indicadores e prioridades",
+      "description": "Uma classificação serve para orientar a ação. Não deve permitir que um requisito seja tratado como sugestão nem que uma dificuldade real seja descartada.",
+      "duration": "Leitura e reflexão",
+      "media_url": "",
+      "body": "<h4>Achados, indicadores e prioridades</h4><p>Uma classificação serve para orientar a ação. Não deve permitir que um requisito seja tratado como sugestão nem que uma dificuldade real seja descartada.</p><h4>Conceitos para orientar o projeto</h4><ul><li>Não conformidade normativa: descumprimento demonstrável de requisito ou critério aplicável.</li><li>Problema de experiência: obstáculo observado ou relatado em uso situado. Pode também revelar não conformidade.</li><li>Oportunidade de melhoria: proposta cuja necessidade e classificação dependem de contexto e verificação; não presuma que informação sem alternativa é apenas oportunidade.</li><li>Conformidade não é compensatória. Um percentual alto não elimina uma falha que bloqueia uma tarefa. O número depende de escopo e método.</li></ul><h4>Diálogo com o livro-base</h4><p><strong>Leitura do manuscrito · seção 5.6</strong></p><blockquote><p>Indicadores podem sintetizar resultados de avaliações. O levantamento do Tribunal de Contas da União, objeto do Acórdão nº 2.099/2025 — Plenário, de 10 de setembro de 2025, examinou a acessibilidade digital no setor público federal. Segundo a divulgação oficial, 88% das organizações respondentes tiveram avaliação inferior a cinco pontos em uma escala de zero a dez (Brasil, 2025). Trata-se de indicador do levantamento, não de percentual de conformidade com a NBR ou as WCAG. Índices também podem apoiar o acompanhamento de versões de um recurso.</p><p>A leitura desses números requer três cuidados. Primeiro, a conformidade não é compensatória: atender a 99% dos critérios testados não elimina uma falha aplicável que bloqueia uma inscrição por teclado. Segundo, o percentual depende do universo examinado e dos métodos usados; testes automáticos abrangem apenas parte dos critérios. Terceiro, a discussão de Law e Hornbæk (2007) sobre medidas de usabilidade oferece uma analogia metodológica: indicadores distintos não devem ser tratados como equivalentes sem examinar o que medem.</p></blockquote><h4>Aplicação e reflexão</h4><p>Priorize com quatro perguntas: bloqueia tarefa essencial? Qual frequência e alcance? Qual esforço e responsável? Que evidência sustenta a prioridade? Documente incertezas e datas de reteste. Os exemplos deste curso não são auditorias atuais de produtos de terceiros.</p><h4>Referências e procedência</h4><p>BINDA, Renan de Paula. Educação e inclusão digital: ecossistema para experiência de uso. Manuscrito fornecido pelo autor, 2026. Referência editorial provisória; trechos citados preservam a voz do autor.</p>",
+      "quiz": [],
+      "position": 30
+    },
+    {
+      "id": "7df144d3-58de-4455-b26b-c0e3b4a314c8",
+      "unit_id": "4d311318-594b-40e0-91f3-eb3b8727fb01",
+      "kind": "quiz",
+      "title": "Autoavaliação · Normas, testes e diagnóstico",
+      "description": "Três questões para retomar os conceitos. O resultado orienta a revisão e não representa certificação. Consulte as aulas para compreender as respostas.",
+      "duration": "Revisão formativa",
+      "media_url": "",
+      "body": "",
+      "quiz": [
+        {
+          "question": "Preencher a lista de verificação demonstra, isoladamente, conformidade integral?",
+          "options": [
+            "Sim",
+            "Não",
+            "Sim, com mais de 90%"
+          ],
+          "answer": 1
+        },
+        {
+          "question": "O critério 2.5.7 trata principalmente de:",
+          "options": [
+            "Alternativa de ponteiro único sem arrastar, nas condições do critério",
+            "Apenas operação por teclado",
+            "Eliminar todos os gestos"
+          ],
+          "answer": 0
+        },
+        {
+          "question": "Um indicador alto elimina uma falha que bloqueia uma inscrição?",
+          "options": [
+            "Sim",
+            "Depende da aparência",
+            "Não: conformidade não é compensatória"
+          ],
+          "answer": 2
+        }
+      ],
+      "position": 40
+    },
+    {
+      "id": "820dd53d-bf7c-4a0e-8af7-35629ba2fc6a",
+      "unit_id": "4cbd07fc-7d4d-4edc-998a-5e81e88912d6",
+      "kind": "text",
+      "title": "Informar não é projetar",
+      "description": "Simon descreve transformar situações existentes em preferidas. A pergunta “preferida por quem?” torna explícitos os valores da escolha.",
+      "duration": "Leitura e reflexão",
+      "media_url": "",
+      "body": "<h4>Informar não é projetar</h4><p>Simon descreve transformar situações existentes em preferidas. A pergunta “preferida por quem?” torna explícitos os valores da escolha.</p><h4>Conceitos para orientar o projeto</h4><ul><li>Informar é localizar padrões, correlacionar critérios e listar alternativas.</li><li>Projetar é escolher uma intervenção, preservar significado, ponderar contexto e assumir responsabilidade.</li><li>Conhecimento explícito pode ser formalizado em normas e registros; conhecimento tácito inclui estratégias adquiridas na prática e no convívio.</li><li>Uma decisão é hipótese de intervenção: pede critério de verificação, responsável e previsão de reteste. O resultado pode exigir revisão.</li></ul><h4>Diálogo com o livro-base</h4><p><strong>Leitura do manuscrito · seção 1.6</strong></p><blockquote><p>Existe uma diferença entre saber que um vídeo precisa de legenda e saber o que fazer quando a legenda atrapalha o aprendizado. A primeira informação pode ser escrita numa norma. A segunda se aprende fazendo, errando e ouvindo alguém que usa a legenda todos os dias. Polanyi (1966) destacou a dimensão tácita do conhecimento, que não se esgota naquilo que conseguimos enunciar. Nonaka e Takeuchi (1995) retomaram essa distinção entre o saber incorporado à prática e o conhecimento que pode ser formalizado em palavras, números e especificações.</p><p>No campo da acessibilidade, o conhecimento explícito tem papel central. Normas, diretrizes, listas de verificação e guias de boas práticas condensam décadas de experiência coletiva em critérios que uma equipe pode aplicar, comparar e auditar. Esses instrumentos permitem aproveitar conhecimentos acumulados em projetos anteriores. O conhecimento tácito, por sua vez, está distribuído entre as pessoas que convivem com as barreiras. Um usuário experiente de leitor de tela navega por títulos e pula blocos (Borodin et al., 2010) e pode compreender a fala sintética em velocidades superiores às habituais entre ouvintes videntes, embora essa capacidade varie entre indivíduos (Bragg; Reinecke; Ladner, 2021). Uma pessoa surda que lê lábios, sinaliza e acompanha legendas combina esses recursos de modo que nenhum guia descreve por inteiro. Esse repertório orienta decisões de projeto que o texto normativo não alcança, e pode ser compartilhado com quem projeta por meio de convívio, observação e conversa.</p></blockquote><p><strong>Leitura do manuscrito · seção 6.1</strong></p><blockquote><p>Simon (1996) definiu as ciências do artificial como o estudo dos artefatos que a ação humana concebe para transformar situações existentes em situações preferidas. A definição fundamenta a Design Science Research, que orienta a construção e a avaliação dos artefatos do ecossistema (Hevner et al., 2004), e fundamenta também uma ideia sobre o ensino: ensinar design é ensinar a conduzir essa transformação. A tradição instrumental deixa, porém, uma pergunta por fazer. Preferida por quem? Uma interface otimizada para a velocidade de usuários típicos, ou para a conveniência técnica da equipe, é uma situação preferida por alguém e pode consolidar a exclusão de outros.</p><p>Love (2000, 2002) discute fundamentos metateóricos do design. A distinção entre informar e projetar, adotada neste livro, constitui uma interpretação dessa discussão. A noção de aparelho em Flusser inspira uma analogia: quando utilizadas sem crítica, as 72 cartas e as cinco dimensões podem restringir a atenção ao que está previsto no repertório. A discussão sobre os fins do design também dialoga com Beccari (2015) e Beccari e Oliveira (2011). Essa analogia ajuda a compreender por que um repertório de cartas deve apoiar a deliberação, sem determinar antecipadamente tudo o que a equipe poderá reconhecer como barreira.</p></blockquote><p><strong>Leitura do manuscrito · seção 6.2</strong></p><blockquote><p>A distinção que Love inspira se aplica ao cotidiano das equipes. Informar é localizar padrões no código, correlacionar critérios, listar alternativas. Projetar é decidir qual intervenção preserva o sentido pedagógico de um recurso, como equilibrar clareza e densidade técnica, como priorizar correções diante de prazo e orçamento. A primeira atividade se automatiza cada vez melhor, como mostra o Capítulo 7. A segunda envolve valores, e valores exigem alguém que responda por eles.</p><p>Listas de verificação e ferramentas de auditoria apoiam a identificação de problemas, com limites próprios. O ecossistema propõe tratar cada decisão de projeto como hipótese de intervenção, acompanhada de critérios de verificação, previsão de reteste e identificação de quem responde por ela. O reteste ou o relato de uma estudante pode indicar a necessidade de rever a decisão. Incorporar essa revisão ao trabalho constitui um objetivo pedagógico.</p></blockquote><h4>Aplicação e reflexão</h4><p>Compare duas correções possíveis. Escreva quem se beneficia, quem pode continuar excluído e o que precisará ser retestado. Não trate uma sugestão de ferramenta como decisão assumida pela equipe.</p><h4>Referências e procedência</h4><p>BINDA, Renan de Paula. Educação e inclusão digital: ecossistema para experiência de uso. Manuscrito fornecido pelo autor, 2026. Referência editorial provisória; trechos citados preservam a voz do autor.</p>",
+      "quiz": [],
+      "position": 10
+    },
+    {
+      "id": "72610b5b-a258-425f-8822-30b626a07ce7",
+      "unit_id": "4cbd07fc-7d4d-4edc-998a-5e81e88912d6",
+      "kind": "text",
+      "title": "Jogos sérios como prática reflexiva",
+      "description": "Uma dinâmica pode organizar discussão e negociação sem demonstrar, por si só, aprendizagem ou compreensão da experiência de outra pessoa.",
+      "duration": "Leitura e reflexão",
+      "media_url": "",
+      "body": "<h4>Jogos sérios como prática reflexiva</h4><p>Uma dinâmica pode organizar discussão e negociação sem demonstrar, por si só, aprendizagem ou compreensão da experiência de outra pessoa.</p><h4>Conceitos para orientar o projeto</h4><ul><li>Jogos sérios têm finalidades além do entretenimento; gamificação emprega elementos de jogos em outros contextos.</li><li>O CADUX Jornada, Jornada da Acessibilidade, é descrito no livro como jogo de acessibilidade digital. A Jornada da Experiência é outro jogo, de UX geral. Não os confunda.</li><li>A missão de auditoria pode partir de um incidente hipotético ou documentado: selecionar evidências, discutir critérios e propor intervenção e reteste.</li><li>Envolvimento observado numa oficina é relato de prática; não é prova de eficácia educacional nem autorização para generalizar resultados.</li></ul><h4>Diálogo com o livro-base</h4><p><strong>Leitura do manuscrito · seção 6.3</strong></p><blockquote><p>Jogos sérios podem criar situações de prática reflexiva. Abt (1970) discute jogos com finalidades que ultrapassam o entretenimento. Deterding et al. (2011) definem gamificação pelo emprego de elementos de design de jogos em contextos que não são jogos. No CADUX, regras, desafios e negociação coletiva organizam uma situação de aprendizagem voltada a dilemas de projeto.</p><p>O CADUX Jornada (Jornada da Acessibilidade) é um jogo voltado à acessibilidade digital, no qual equipes percorrem etapas de uso e discutem situações-problema. Na versão descrita, o dado indica uma dimensão do modelo para orientar a análise. A escolha de cartas e a discussão das intervenções integram a atividade formativa; suas consequências para a aprendizagem ainda requerem avaliação específica. As regras e os materiais são aprofundados no livro CADUX. A Jornada da Experiência é outro jogo, destinado à experiência de uso em sentido amplo, vinculado ao curso de Design para UX da LeFul; não substitui o CADUX Jornada.</p></blockquote><h4>Aplicação e reflexão</h4><p>Em uma oficina sem jogo digital, distribua papéis de análise, projeto e revisão de evidências. Trabalhe um cenário rotulado como fictício. No fechamento, peça uma justificativa escrita e indique o que precisa de pesquisa. Esta aula não pressupõe que o jogo esteja integrado ao curso.</p><h4>Referências e procedência</h4><p>BINDA, Renan de Paula. Educação e inclusão digital: ecossistema para experiência de uso. Manuscrito fornecido pelo autor, 2026. Referência editorial provisória; trechos citados preservam a voz do autor.</p>",
+      "quiz": [],
+      "position": 20
+    },
+    {
+      "id": "1ae7625a-f374-4c40-bf57-e06f90d1fd08",
+      "unit_id": "4cbd07fc-7d4d-4edc-998a-5e81e88912d6",
+      "kind": "text",
+      "title": "Escuta situada e limites da simulação de deficiência",
+      "description": "Usar um leitor de tela para examinar uma interface tem finalidade técnica. Não equivale a viver a experiência de uma pessoa cega.",
+      "duration": "Leitura e reflexão",
+      "media_url": "",
+      "body": "<h4>Escuta situada e limites da simulação de deficiência</h4><p>Usar um leitor de tela para examinar uma interface tem finalidade técnica. Não equivale a viver a experiência de uma pessoa cega.</p><h4>Conceitos para orientar o projeto</h4><ul><li>Vendar olhos por alguns minutos não reproduz o repertório construído ao longo da vida.</li><li>O livro discute resultados de Nario-Redmond e colegas (2017): maior preocupação empática não significou melhora nas atitudes de interação nos estudos descritos.</li><li>Personas ajudam a preparar perguntas; participação direta como coautoria, consultoria e avaliação não se substitui por uma simulação.</li><li>Respeite autoria, preferência e decisão sobre o que compartilhar. Evite produzir piedade ou tomar uma pessoa como representante de todo um grupo.</li></ul><h4>Diálogo com o livro-base</h4><p><strong>Leitura do manuscrito · seção 6.6</strong></p><blockquote><p>Existe uma prática antiga em cursos de design e de educação: vendar os olhos de estudantes, tampar seus ouvidos ou prender suas mãos para que sintam o que sente uma pessoa com deficiência. O manifesto de UX que o Capítulo 2 examinou menciona uma técnica desse tipo como forma de empatia, e o mesmo volume traz um argumento que a coloca em dúvida. Kerkow (2007) recorda a objeção de que, por mais que se descreva uma experiência visual, quem nunca viu não saberá como é ver. A lógica vale no sentido contrário. Quem enxerga e fecha os olhos por dez minutos não descobre o que é ser cego, porque lhe falta o repertório que a pessoa cega construiu ao longo da vida.</p><p>Nario-Redmond, Gospodinov e Cobb (2017) realizaram dois experimentos com estudantes de graduação (60 e 50 participantes). Após as simulações, observaram maior preocupação empática, sem melhora nas atitudes de interação com pessoas com deficiência. Também registraram desconforto e sentimentos de impotência; no segundo estudo, houve maior piedade e não aumentou a disposição para entrevistar estudantes com deficiência em um projeto de acessibilidade. Esses resultados delimitam o alcance pedagógico das simulações breves e não autorizam generalizações sobre toda atividade formativa.</p></blockquote><p><strong>Leitura do manuscrito · seção 6.7</strong></p><blockquote><p>As implicações que seguem são proposições, e não conclusões de estudos de eficácia. Para os currículos de design, computação, pedagogia e comunicação, sugerem que a acessibilidade deixe de ocupar um tópico isolado e apareça como critério de decisão em disciplinas de projeto, de modo que cada trabalho exija justificar uma escolha diante de uma barreira. Para a formação docente, sugerem incluir a produção e a revisão de materiais com a participação de estudantes e profissionais com deficiência, em relação de coautoria, e a prática de registrar decisões e retestá-las. Para as equipes de produção, sugerem papéis explícitos de auditoria e de projeto, com responsável nomeado e revisão periódica.</p><p>Para a pesquisa, abrem questões que exigem delineamento próprio. Dinâmicas como as do PPGEGC e do CINTEDI alteram a capacidade de decidir de quem participa? A participação de pessoas com deficiência como coautoras muda a qualidade das decisões de projeto? Como formar projetistas com deficiência, tema que a pergunta dos estudantes surdos do IFSC sobre autoria já anuncia? Esses estudos deverão medir o que o livro apenas descreveu.</p></blockquote><h4>Aplicação e reflexão</h4><p>Reescreva uma atividade que pede “sentir o que o outro sente”. Transforme-a em inspeção da barreira do artefato, com finalidade explícita. Acrescente um plano de participação real, sem inventar falas ou resultados.</p><h4>Referências e procedência</h4><p>BINDA, Renan de Paula. Educação e inclusão digital: ecossistema para experiência de uso. Manuscrito fornecido pelo autor, 2026. Referência editorial provisória; trechos citados preservam a voz do autor.</p>",
+      "quiz": [],
+      "position": 30
+    },
+    {
+      "id": "2c258750-524d-41d3-9b28-9bed5add7141",
+      "unit_id": "4cbd07fc-7d4d-4edc-998a-5e81e88912d6",
+      "kind": "quiz",
+      "title": "Autoavaliação · Formação e escuta situada",
+      "description": "Três questões para retomar os conceitos. O resultado orienta a revisão e não representa certificação. Consulte as aulas para compreender as respostas.",
+      "duration": "Revisão formativa",
+      "media_url": "",
+      "body": "",
+      "quiz": [
+        {
+          "question": "Qual atividade caracteriza projetar?",
+          "options": [
+            "Listar padrões no código",
+            "Decidir e justificar uma intervenção em contexto",
+            "Copiar um checklist"
+          ],
+          "answer": 1
+        },
+        {
+          "question": "Inspecionar uma página com leitor de tela equivale a viver uma deficiência?",
+          "options": [
+            "Não: é uma inspeção técnica",
+            "Sim, em sessão longa",
+            "Sim, se houver uma persona"
+          ],
+          "answer": 0
+        },
+        {
+          "question": "Envolvimento numa oficina comprova eficácia educacional?",
+          "options": [
+            "Sempre",
+            "Quando há um jogo",
+            "Não, exige avaliação própria"
+          ],
+          "answer": 2
+        }
+      ],
+      "position": 40
+    },
+    {
+      "id": "ab189cb2-041d-4a47-9e7a-21ff84913505",
+      "unit_id": "d69cda61-7f3b-4e65-b6fe-4b190eb768ac",
+      "kind": "text",
+      "title": "Tecnologia assistiva e sistemas de mediação",
+      "description": "Uma tecnologia deve ser avaliada pela finalidade e pela situação de uso. Sua disponibilidade não afasta a responsabilidade de tornar o recurso acessível.",
+      "duration": "Leitura e reflexão",
+      "media_url": "",
+      "body": "<h4>Tecnologia assistiva e sistemas de mediação</h4><p>Uma tecnologia deve ser avaliada pela finalidade e pela situação de uso. Sua disponibilidade não afasta a responsabilidade de tornar o recurso acessível.</p><h4>Conceitos para orientar o projeto</h4><ul><li>Leitores de tela, ampliadores e teclados alternativos apoiam participação e autonomia.</li><li>IA pode auxiliar descrição, transcrição e organização, mas pode omitir a informação relevante ou trocar termos técnicos. A adequação requer revisão.</li><li>SIM articula sensação, associação e síntese: identifica barreiras, relaciona contexto a referências e organiza orientações. Decidir continua sendo responsabilidade humana.</li><li>O CoIn é apresentado pelo livro como protótipo operacional. Os ensaios relatados não demonstram precisão generalizável, conformidade integral ou eficácia educacional.</li></ul><h4>Diálogo com o livro-base</h4><p><strong>Leitura do manuscrito · seção 7.1</strong></p><blockquote><p>Sistemas inteligentes ampliam esse repertório com descrição de imagens, reconhecimento de fala, resumos, tradução e assistência conversacional. A inteligência artificial (IA) designa aqui técnicas computacionais que permitem executar funções como reconhecimento, geração de conteúdo e planejamento. Seu emprego como tecnologia assistiva depende da finalidade e do contexto de uso. A adequação de cada recurso deve ser avaliada com as pessoas e nas tarefas a que se destina.</p><p>Dois limites dizem respeito à responsabilidade de projeto. Uma descrição automática de um gráfico pode listar eixos e cores sem identificar a tendência relevante para a aula. Uma legenda automática pode trocar um termo técnico por outro de som parecido, como no Capítulo 1. A escolha do conteúdo da descrição continua dependente do contexto pedagógico (seção 5.4). Quando a equipe deixa de descrever uma imagem por presumir que o assistente do estudante o fará, transfere à pessoa o trabalho de adaptação. Essa questão dialoga com a abordagem de design baseado em habilidades de Wobbrock et al. (2011) e com a discussão de Mankoff, Hayes e Kasnitz (2010) sobre estudos da deficiência.</p></blockquote><p><strong>Leitura do manuscrito · seção 7.2</strong></p><blockquote><p>Na tradição de Mídia e Conhecimento do PPGEGC, a tese de 2023 caracteriza a mídia como suporte, veículo e canal de comunicação e propõe um sistema mediador com autonomia processual para orientar a produção de recursos digitais de aprendizagem inclusivos (Binda, 2023, p. 32–33). Binda e Ulbricht (2026, p. 172–174) retomam essa perspectiva na discussão dos sistemas inteligentes, remetendo a Souza (2019). A autonomia computacional não equivale à atribuição humana de significado ético, cultural, emocional e social.</p><p>Binda e Ulbricht (2026, p. 173–174) descrevem os Sistemas Inteligentes de Mediação (SIM) como estruturas que articulam a intenção humana, os recursos digitais e os referenciais de conhecimento. Distinguem três operações: sensação, que identifica barreiras; associação, que relaciona o contexto aos critérios disponíveis; e síntese, que organiza informações e orientações para a intervenção. A decisão de projeto permanece sob responsabilidade humana.</p></blockquote><p><strong>Leitura do manuscrito · seção 7.3</strong></p><blockquote><p>O CoIn é apresentado por Binda e Ulbricht (2026, p. 172–178) como protótipo operacional de um SIM para auditoria e orientação de acessibilidade web. A arquitetura descrita articula percepção estrutural, planejamento, execução e reflexão-síntese. Combina verificações automatizadas e avaliação heurística contextual, apoiadas por uma base normativa estruturada. A recuperação de informações e a comparação de respostas são estratégias propostas para reduzir inconsistências da IA generativa; não garantem a correção das recomendações. O relatório associa achados a critérios e orientações, mas a justificativa apresentada não torna necessariamente transparente o processamento interno do modelo.</p><p>A publicação relata ensaios simulados de fluxo em ambientes educacionais e exemplifica a auditoria da página de contato do MEC RED (Binda; Ulbricht, 2026, p. 172, 175–176). Trata-se de evidência descritiva do funcionamento relatado, não de avaliação de aprendizagem, precisão generalizável ou conformidade integral. A pontuação interna do protótipo não equivale às categorias normativas discutidas no Capítulo 5. As recomendações devem ser examinadas pela equipe, com inspeção manual e avaliação situada. A descrição técnica detalhada será aprofundada no livro CADUX.</p></blockquote><h4>Aplicação e reflexão</h4><p>Avalie uma descrição de imagem em função do objetivo da aula, não apenas de sua fluência. Pergunte o que ela preserva, o que omite e quem deve validá-la. Não pressuponha que o assistente do estudante corrigirá a ausência de uma alternativa.</p><h4>Referências e procedência</h4><p>BINDA, Renan de Paula. Educação e inclusão digital: ecossistema para experiência de uso. Manuscrito fornecido pelo autor, 2026. Referência editorial provisória; trechos citados preservam a voz do autor.</p>",
+      "quiz": [],
+      "position": 10
+    },
+    {
+      "id": "b25df3f1-b363-49a5-9869-2c5a73cd9df1",
+      "unit_id": "d69cda61-7f3b-4e65-b6fe-4b190eb768ac",
+      "kind": "text",
+      "title": "Web agêntica e governança",
+      "description": "Agentes podem perseguir objetivos delegados. Seu sucesso não prova que uma pessoa consiga usar o mesmo recurso.",
+      "duration": "Leitura e reflexão",
+      "media_url": "",
+      "body": "<h4>Web agêntica e governança</h4><p>Agentes podem perseguir objetivos delegados. Seu sucesso não prova que uma pessoa consiga usar o mesmo recurso.</p><h4>Conceitos para orientar o projeto</h4><ul><li>Automação executa procedimentos; assistência apoia a pessoa; mediação organiza relações; agência envolve seleção e execução de ações orientadas a objetivos.</li><li>Se um agente depende da semântica da página, rótulos e estados ausentes podem afetar tanto ele quanto pessoas com leitores de tela. O duplo ciclo de exclusão é uma hipótese, não um efeito já medido.</li><li>Dados externos não são instruções autorizadas. Conteúdos podem interferir em aplicações com modelos de linguagem.</li><li>As diretrizes do livro pedem confirmação humana em ações críticas, fontes e incertezas explícitas e responsabilidade de pessoas e organizações. São propostas de governança, não garantias de segurança.</li></ul><h4>Diálogo com o livro-base</h4><p><strong>Leitura do manuscrito · seção 7.4</strong></p><blockquote><p>Neste capítulo, web agêntica designa o ambiente em que sistemas de IA podem perseguir objetivos delegados, planejar ações e recorrer a ferramentas com supervisão humana variável (Shavit et al., 2023; Binda; Ulbricht, 2026, p. 166–169). A automação executa procedimentos definidos; a assistência apoia a pessoa; a mediação organiza a relação entre pessoa, conteúdo e recurso; e a agência computacional envolve a seleção e execução de ações orientadas a objetivos. Essas funções podem coexistir. Agentes diferem quanto às formas de perceber e operar interfaces.</p><p>Quando um agente depende da semântica programática de uma página, parte das barreiras encontradas por pessoas que usam leitores de tela também pode prejudicar sua atuação. Rótulos ausentes, estados não comunicados e hierarquias inadequadas podem dificultar ambas as interações. Denomino duplo ciclo de exclusão essa hipótese, em continuidade à discussão conjunta de Binda e Ulbricht (2026, p. 166–167). Sua verificação requer comparar agentes de diferentes arquiteturas e experiências humanas em tarefas equivalentes.</p></blockquote><p><strong>Leitura do manuscrito · seção 7.5</strong></p><blockquote><p>A participação de sistemas inteligentes em atividades educacionais e auditorias introduz questões de segurança e responsabilização. Greshake et al. (2023) demonstram que conteúdos externos podem interferir no comportamento de aplicações integradas a modelos de linguagem por meio da injeção indireta de instruções. Shavit et al. (2023), em documento propositivo de governança, discutem práticas de supervisão e atribuição de responsabilidades. Essas fontes fundamentam a discussão, mas não comprovam a segurança do CoIn.</p><p>Proponho quatro diretrizes de governança para o ecossistema CADUX. A primeira distingue dados externos de instruções autorizadas. A segunda reserva à confirmação humana ações críticas, sensíveis ou irreversíveis. A terceira prevê o registro de fontes, critérios, limites e incertezas em linguagem compreensível, permitindo contestação. A quarta mantém a responsabilidade pelas decisões de projeto com pessoas e organizações competentes. São orientações de projeto, não controles cuja eficácia tenha sido demonstrada. Dialogam com a LBI e com os princípios de finalidade, necessidade, transparência, segurança e responsabilização da LGPD (art. 6º). O artigo 20 da LGPD prevê revisão de decisões exclusivamente automatizadas que afetem interesses do titular, nas condições legais; não estabelece uma obrigação geral de confirmação humana para toda ação. A aplicação jurídica concreta requer análise específica.</p></blockquote><p><strong>Leitura do manuscrito · seção 7.6</strong></p><blockquote><p>Para o design, a consequência é reafirmar a acessibilidade na origem. Documentar a semântica dos recursos, contextualizar descrições e avaliar separadamente a interação de pessoas e agentes são práticas propostas para investigar as duas formas de mediação. Para a educação, a avaliação crítica de sistemas inteligentes pode integrar a formação de docentes e projetistas.</p><p>A agenda de pesquisa inclui comparar o desempenho de diferentes agentes em recursos acessíveis e inacessíveis e investigar, com pessoas com deficiência, os benefícios e riscos de assistentes em situações de estudo. Os ensaios descritos do CoIn podem ser complementados por avaliações de precisão, cobertura, utilidade e segurança. A aplicação do Modelo para Experiência Inclusiva a cenários mediados por sistemas inteligentes requer delineamento próprio, capaz de confirmar, refutar ou reformular a hipótese.</p></blockquote><h4>Aplicação e reflexão</h4><p>Imagine um assistente enviando uma atividade em nome de alguém. Liste o que pode observar, o que precisa confirmar e como a pessoa poderá contestar a ação. Separe sucesso do agente, acesso humano e aprendizagem.</p><h4>Referências e procedência</h4><p>BINDA, Renan de Paula. Educação e inclusão digital: ecossistema para experiência de uso. Manuscrito fornecido pelo autor, 2026. Referência editorial provisória; trechos citados preservam a voz do autor.</p>",
+      "quiz": [],
+      "position": 20
+    },
+    {
+      "id": "45bdcd22-550a-4eeb-94b0-1115bf512101",
+      "unit_id": "d69cda61-7f3b-4e65-b6fe-4b190eb768ac",
+      "kind": "text",
+      "title": "Projeto integrador: uma decisão que pode ser revista",
+      "description": "O produto final é um registro fundamentado, não uma promessa de eliminar todas as barreiras. Torne as decisões compreensíveis para outra equipe e para quem usa.",
+      "duration": "Leitura e reflexão",
+      "media_url": "",
+      "body": "<h4>Projeto integrador: uma decisão que pode ser revista</h4><p>O produto final é um registro fundamentado, não uma promessa de eliminar todas as barreiras. Torne as decisões compreensíveis para outra equipe e para quem usa.</p><h4>Conceitos para orientar o projeto</h4><ul><li>Apresente a pessoa, a tarefa, o ambiente e a evidência. Rotule situações hipotéticas e preserve dados pessoais.</li><li>Relacione o achado às dimensões e aos critérios aplicáveis sem usar índices como compensação.</li><li>Compare alternativas, justifique a escolha e defina resultado esperado, responsável e reteste. Não apresente teste planejado como realizado.</li><li>Declare limites: o modelo orienta perguntas e decisões; seus efeitos educacionais e suas extensões ainda exigem pesquisa.</li></ul><h4>Diálogo com o livro-base</h4><p><strong>Leitura do manuscrito · seção 3.12</strong></p><blockquote><p>A contribuição pretendida do modelo é conceitual e educacional. Para a teoria de UX, ele propõe integrar as categorias da experiência de uso a uma concepção relacional de deficiência. Torna explícito, ainda, um ponto que a literatura do Capítulo 2 deixa implícito: a diferença entre as condições de perceber e operar o recurso para realizar a tarefa e as demais qualidades da experiência. Para o design inclusivo, oferece um vocabulário que dialoga com as críticas ao enfoque no déficit, como as de Wobbrock et al. (2011) e de Mankoff, Hayes e Kasnitz (2010). O modelo localiza a barreira na relação entre a pessoa e o artefato e atribui à equipe de projeto a responsabilidade de reduzi-la. Para a produção de recursos digitais de aprendizagem, fornece cinco dimensões que organizam perguntas e decisões, e dois modos de uso, o de examinar e o de antecipar.</p><p>Os limites são os que o capítulo foi registrando. Cinco especialistas avaliaram o modelo, em contexto simulado, e não estudantes com deficiência. O escopo é a deficiência visual e a auditiva em recursos digitais de aprendizagem. As reinterpretações deste livro, em especial a acessibilidade como condição de entrada e a funcionalidade como equivalência de realização, não passaram por avaliação própria. O modelo conceitual não estabelece uma escala de mensuração nem um índice de experiência e não garante resultados educacionais.</p></blockquote><p><strong>Leitura do manuscrito · seção 7.6</strong></p><blockquote><p>Para o design, a consequência é reafirmar a acessibilidade na origem. Documentar a semântica dos recursos, contextualizar descrições e avaliar separadamente a interação de pessoas e agentes são práticas propostas para investigar as duas formas de mediação. Para a educação, a avaliação crítica de sistemas inteligentes pode integrar a formação de docentes e projetistas.</p><p>A agenda de pesquisa inclui comparar o desempenho de diferentes agentes em recursos acessíveis e inacessíveis e investigar, com pessoas com deficiência, os benefícios e riscos de assistentes em situações de estudo. Os ensaios descritos do CoIn podem ser complementados por avaliações de precisão, cobertura, utilidade e segurança. A aplicação do Modelo para Experiência Inclusiva a cenários mediados por sistemas inteligentes requer delineamento próprio, capaz de confirmar, refutar ou reformular a hipótese.</p></blockquote><h4>Aplicação e reflexão</h4><p>Prepare um relatório com: contexto; procedência; tarefa; achados; critérios; consequências observadas ou a investigar; alternativas; decisão; aceitação; reteste; limites e referências. Apresente a colegas e registre perguntas que mudariam a decisão. Nesta primeira edição, as atividades são enunciados de estudo; não há promessa de correção automática ou certificado.</p><h4>Referências e procedência</h4><p>BINDA, Renan de Paula. Educação e inclusão digital: ecossistema para experiência de uso. Manuscrito fornecido pelo autor, 2026. Referência editorial provisória; trechos citados preservam a voz do autor.</p>",
+      "quiz": [],
+      "position": 30
+    },
+    {
+      "id": "eba1361c-18d9-4703-9437-d72370a83ae2",
+      "unit_id": "d69cda61-7f3b-4e65-b6fe-4b190eb768ac",
+      "kind": "quiz",
+      "title": "Autoavaliação · Mediação inteligente e projeto integrador",
+      "description": "Três questões para retomar os conceitos. O resultado orienta a revisão e não representa certificação. Consulte as aulas para compreender as respostas.",
+      "duration": "Revisão formativa",
+      "media_url": "",
+      "body": "",
+      "quiz": [
+        {
+          "question": "Um agente conclui uma tarefa. Isso comprova acessibilidade humana?",
+          "options": [
+            "Sim",
+            "Não, é necessário avaliar a interação humana separadamente",
+            "Sim, se usa semântica"
+          ],
+          "answer": 1
+        },
+        {
+          "question": "Qual afirmação sobre o duplo ciclo de exclusão é correta?",
+          "options": [
+            "É hipótese que requer investigação",
+            "É uma certificação do CoIn",
+            "É um resultado educacional comprovado"
+          ],
+          "answer": 0
+        },
+        {
+          "question": "Qual registro é epistemicamente correto?",
+          "options": [
+            "Teste planejado apresentado como concluído",
+            "Hipótese apresentada como observação",
+            "Evidência, hipótese e teste planejado identificados separadamente"
+          ],
+          "answer": 2
+        }
+      ],
+      "position": 40
+    }
+  ]
+}
