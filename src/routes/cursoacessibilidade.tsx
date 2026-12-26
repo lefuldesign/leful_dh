@@ -1,20 +1,11 @@
-import { createFileRoute } from "@tanstack/react-router";
-import Page from "@/legacy/pages/Academy/CursoAcessibilidade.jsx";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/cursoacessibilidade")({
-  head: () => ({
-    meta: [
-      { title: "Curso de Acessibilidade | LeFul" },
-      { name: "description", content: "Curso de Acessibilidade — LeFul: Design, Tecnologia e Educação, com acessibilidade como princípio." },
-      { property: "og:title", content: "Curso de Acessibilidade | LeFul" },
-      { property: "og:description", content: "Curso de Acessibilidade — LeFul: Design, Tecnologia e Educação, com acessibilidade como princípio." },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
-  component: CursoA11yPage,
+  beforeLoad: () => {
+    throw redirect({
+      to: "/academy/cursos/$curso",
+      params: { curso: "design-inclusivo-e-experiencia-do-usuario" },
+      statusCode: 301,
+    });
+  },
 });
-
-function CursoA11yPage() {
-  return <Page />;
-}

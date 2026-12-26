@@ -86,6 +86,6 @@
 - [x] Conferir abertura, navegação, imagens e leitura dos 18 slides no painel administrativo; retorno ao editor e persistência após recarregar verificados.
 
 ## Curso Design Inclusivo e Experiência do Usuário
-- [ ] Produzir o programa de 56 horas, aulas textuais, atividades práticas e questionários baseados no livro e no manifesto UX.
-- [ ] Salvar no gerenciador de cursos e disponibilizar apresentação e páginas de unidades pela Academy.
-- [ ] Verificar conteúdos, questionários, navegação entre unidades e permanência após recarregar.
+- [x] Produzir o programa de 56 horas: sete unidades de oito horas, 21 leituras, sete autoavaliações e 14 atividades; distinguir fontes, hipóteses e limites de evidência.
+- [x] Salvar o curso no gerenciador editorial e disponibilizar apresentação e sete páginas de unidades na Academy; eliminar ficha duplicada e redirecionar /cursoacessibilidade à edição nova.
+- [x] Conferir as sete unidades e gabaritos no navegador, navegação, leitura móvel e persistência; editor conferido com conta temporária, sem sobrescrever conteúdo. Todos os 194 testes passaram.

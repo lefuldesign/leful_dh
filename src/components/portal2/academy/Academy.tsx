@@ -148,13 +148,12 @@ export default function Academy({
             </p>
             <Link to="/academy/gestao-do-conhecimento">Ver programa de gestão</Link>
           </Card>
-          <Card kind="Curso" title="Design Inclusivo e Experiência do Usuário" state={program}>
-            <p>
-              Identifique barreiras em interfaces digitais. Parte das unidades ainda não tem página
-              própria.
-            </p>
-            <Link to="/cursoacessibilidade">Ver programa de design inclusivo</Link>
-          </Card>
+          {!courses.some((c) => c.published && c.slug === "design-inclusivo-e-experiencia-do-usuario") && (
+            <Card kind="Curso" title="Design Inclusivo e Experiência do Usuário" state={neutral}>
+              <p>O programa está em preparação. Consulte a equipe sobre sua disponibilidade.</p>
+              <Link to="/contato">Consultar sobre design inclusivo</Link>
+            </Card>
+          )}
         </div>
       </section>
       <section className="p-tint p-section" id="workshops">

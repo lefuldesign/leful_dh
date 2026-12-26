@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
 import type { ReactNode } from "react";
 import type { Course } from "@/lib/course-validation";
+import inclusive from "../../../../.lovable/content/design-inclusivo.json";
 import Academy from "./Academy";
 import { CourseLanding, CourseUnitPage } from "./Course";
 import { game, lessonMinutes, status, neutral, root, program, pilot } from "./catalog";
@@ -52,14 +53,22 @@ describe("Academy pública", () => {
     expect(status(c)).toBe(program);
     expect(catalog().container.textContent).not.toMatch(/inscrições abertas|certificado/i);
   });
-  it("mantém URLs legadas", () => {
+  it("mantém URLs dos demais cursos e publicações", () => {
     const { container } = catalog();
     for (const path of [
-      "/cursoacessibilidade",
       "/academy/gestao-do-conhecimento",
       "/academy/artigowebagentica",
     ])
       expect(container.querySelector('a[href="' + path + '"]')).toBeTruthy();
+  });
+  it("apresenta uma só ficha para a nova edição de Design Inclusivo", () => {
+    const course = { ...inclusive.course, units: [] };
+    render(<Academy courses={[c, course]} content={{}} />);
+    expect(screen.getAllByRole("heading", { name: course.title })).toHaveLength(1);
+    expect(screen.getByRole("link", { name: `Consultar ${course.title}` })).toHaveAttribute(
+      "href", `/academy/cursos/${course.slug}`,
+    );
+    expect(screen.queryByText("Ver programa de design inclusivo")).toBeNull();
   });
   it("separa jogo aberto de consulta CADUX", () => {
     catalog();
